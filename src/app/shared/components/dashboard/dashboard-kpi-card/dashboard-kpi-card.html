@@ -1,0 +1,32 @@
+
+<article class="kpi-card" [class]="variant()">
+
+  <div class="kpi-top">
+    <div class="kpi-icon">
+      {{ icon() }}
+    </div>
+
+    <div class="kpi-heading">
+      <h3>{{ title() }}</h3>
+
+      @if (arabicLabel()) {
+        <span class="arabic-label" dir="rtl">
+          {{ arabicLabel() }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="kpi-value">
+    {{ value() }}
+  </div>
+
+  <div class="kpi-bottom">
+    <span>{{ subtitle() }}</span>
+
+    @if (trend()) {
+      <strong>{{ trend() }}</strong>
+    }
+  </div>
+
+</article>

@@ -1,0 +1,261 @@
+/* =========================================
+   PAGE PRINCIPALE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.details-page {
+  min-height: 100%;
+  padding: 18px;
+  background: #f4f7f4;
+  font-family: inherit;
+}
+
+/* =========================================
+   EN-TÊTE
+========================================= */
+
+app-page-header {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   SECTIONS DE FORMULAIRE
+========================================= */
+
+app-form-section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+/* Anciennes cartes éventuellement utilisées ailleurs */
+
+.form-card {
+  margin-bottom: 16px;
+  padding: 22px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+}
+
+/* =========================================
+   GRILLES DES FORMULAIRES
+========================================= */
+
+.form-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 16px 14px;
+  margin-bottom: 18px;
+}
+
+.form-grid:last-child {
+  margin-bottom: 0;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Composants de formulaire */
+
+.form-grid app-form-field,
+.form-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   ANCIENS CHAMPS HTML
+========================================= */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.field label,
+.upload-section > label {
+  color: #344239;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #dce3de;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #354239;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #397451;
+  box-shadow: 0 0 0 3px rgb(57 116 81 / 9%);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #89948d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field select {
+  cursor: pointer;
+}
+
+/* =========================================
+   TÉLÉVERSEMENT DE DOCUMENTS
+========================================= */
+
+.upload-section {
+  margin-top: 20px;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid #e7ece8;
+  color: #657168;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   TABLEAU DES DOSSIERS
+========================================= */
+
+.dossiers-card {
+  padding-bottom: 18px;
+}
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+app-data-table {
+  display: block;
+  min-width: 580px;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 4px 26px;
+}
+
+/* =========================================
+   PIED DE PAGE
+========================================= */
+
+.page-footer {
+  padding: 14px 2px;
+  color: #89948d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .details-page {
+    padding: 16px;
+  }
+
+  .three-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .details-page {
+    padding: 12px;
+  }
+
+  .form-card {
+    padding: 14px;
+  }
+
+  .two-columns,
+  .three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    gap: 14px;
+  }
+
+  .field label,
+  .upload-section > label {
+    font-size: 13px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 14px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .upload-row {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stat-label {
+  color: #77817a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-value {
+  color: #26332b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stat-description {
+  color: #8a938d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 550px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .stat-label,
+  .stat-description {
+    font-size: 12px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+}

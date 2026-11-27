@@ -1,0 +1,91 @@
+<div class="document-list">
+
+  <h3>{{ title() }}</h3>
+
+  <div class="table-scroll">
+
+    <table class="documents-table">
+
+      <thead>
+        <tr>
+          <th>DOCUMENT</th>
+          <th>TAILLE</th>
+          <th>AJOUTÉ LE</th>
+          <th>STATUT</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (document of documents(); track document.name) {
+
+          <tr>
+
+            <td class="document-name">
+              {{ document.name }}
+            </td>
+
+            <td>{{ formatFileSize(document.size) }}</td>
+
+            <td>{{ document.date }}</td>
+
+            <td>
+              <span
+                class="document-status"
+                [class.success]="document.status === 'Envoyé'"
+                [class.error]="document.status === 'Échec'"
+              >
+                {{ document.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="document-actions">
+
+                <button
+                  type="button"
+                  (click)="view.emit(document)"
+                >
+                  Voir
+                </button>
+
+                @if (document.status === 'Échec') {
+                  <button
+                    type="button"
+                    (click)="retry.emit(document)"
+                  >
+                    Réessayer
+                  </button>
+                }
+
+                <button
+                  type="button"
+                  class="remove-button"
+                  (click)="remove.emit(document)"
+                >
+                  Supprimer
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+            <td colspan="5" class="empty-row">
+              Aucun document ajouté pour le moment.
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

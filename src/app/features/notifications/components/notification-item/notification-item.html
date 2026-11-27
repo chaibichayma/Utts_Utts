@@ -1,0 +1,98 @@
+
+<article
+  class="notification-item"
+  [class.unread]="item().unread"
+>
+
+  <!-- Icône -->
+  <div
+    class="notification-icon"
+    [class.icon-warning]="item().icon === 'warning' || item().icon === 'clock'"
+    [class.icon-success]="item().icon === 'check'"
+    [class.icon-info]="item().icon === 'edit' || item().icon === 'info'"
+    [class.icon-calendar]="item().icon === 'calendar'"
+  >
+
+    @switch (item().icon) {
+
+      @case ('calendar') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M16 3v4M8 3v4M3 10h18M12 13v4M10 15h4"/>
+          <circle cx="17" cy="16" r="3"/>
+        </svg>
+      }
+
+      @case ('warning') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.3 3.8 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0Z"/>
+          <path d="M12 9v4M12 16.5h.01"/>
+        </svg>
+      }
+
+      @case ('check') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12 2.5 2.5L16 9"/>
+        </svg>
+      }
+
+      @case ('clock') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+      }
+
+      @case ('edit') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>
+          <path d="m15 5 4 4M10 14l8.5-8.5a2.1 2.1 0 0 1 3 3L13 17l-4 1 1-4Z"/>
+        </svg>
+      }
+
+      @case ('info') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 11v5M12 8h.01"/>
+        </svg>
+      }
+
+    }
+  </div>
+
+  <!-- Contenu -->
+  <div class="notification-content">
+    <h3>{{ item().title }}</h3>
+    <p>{{ item().description }}</p>
+  </div>
+
+  <!-- Heure et statut -->
+  <div class="notification-meta">
+    <span class="notification-time">
+      {{ item().time }}
+    </span>
+
+    @if (item().unread) {
+      <span
+        class="unread-dot"
+        aria-label="Notification non lue"
+      ></span>
+    }
+  </div>
+
+  <!-- Action -->
+  @if (item().dossierRoute) {
+    <button
+      type="button"
+      class="open-dossier"
+      (click)="openDossier()"
+    >
+      Ouvrir le dossier
+      <span aria-hidden="true">→</span>
+    </button>
+  } @else {
+    <span class="system-label">Information</span>
+  }
+
+</article>

@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.document-list h3 {
+  margin: 0 0 16px;
+  color: #26332b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e9e6;
+  border-radius: 8px;
+}
+
+.documents-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: white;
+  text-align: left;
+}
+
+.documents-table th {
+  padding: 13px 12px;
+  background: #f6f7f8;
+  color: #69746d;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.documents-table td {
+  padding: 13px 12px;
+  border-top: 1px solid #e9ecef;
+  color: #354139;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.document-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.document-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.document-status.success {
+  background: #e5f1e9;
+  color: #287447;
+}
+
+.document-status.error {
+  background: #fde9e7;
+  color: #d94b42;
+}
+
+.document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.document-actions button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #285642;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.document-actions .remove-button {
+  color: #d94b42;
+}
+
+.empty-row {
+  padding: 24px !important;
+  text-align: center;
+  color: #78837c !important;
+  font-size: 14px !important;
+  font-weight: 600;
+}

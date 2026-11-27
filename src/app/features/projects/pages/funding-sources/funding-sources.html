@@ -1,0 +1,142 @@
+
+<div class="funding-sources-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Source de financement"
+    description="3.1 - Source bilingue, type, procédure de saisie, bailleur de fonds et règle de bailleur."
+  />
+
+  <!-- Formulaire -->
+  <app-card
+    title="Source"
+    subtitle="Les libellés sont saisis en français et en arabe."
+  >
+
+    <div class="source-form">
+
+  <!-- Première ligne -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Code"
+      placeholder="Ex. SRC-FDS"
+      [value]="code()"
+      (valueChange)="updateCodeValue($event)"
+    />
+
+    <app-select-field
+      label="Type de source"
+      [value]="type()"
+      [options]="['Fonds', 'Coopération', 'Régional', 'Subvention']"
+      (valueChange)="updateTypeValue($event)"
+    />
+
+  </div>
+
+  <!-- Deuxième ligne -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Libellé - FR"
+      placeholder="Libellé en français"
+      [value]="labelFr()"
+      (valueChange)="updateLabelFrValue($event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      placeholder="التسمية باللغة العربية"
+      [value]="labelAr()"
+      direction="rtl"
+      (valueChange)="updateLabelArValue($event)"
+    />
+
+  </div>
+
+  <!-- Troisième ligne -->
+  <div class="form-grid three-columns">
+
+    <app-select-field
+      label="Procédure de saisie"
+      [value]="procedure()"
+      [options]="[
+        '1 - Étude par le bureau local',
+        '2 - Étude par le bureau régional',
+        '3 - Étude par l’administrateur central',
+        '4 - Étude par le comité central'
+      ]"
+      (valueChange)="updateProcedureValue($event)"
+    />
+
+    <app-select-field
+      label="Bailleur de fonds"
+      [value]="funder()"
+      [options]="[
+        'Banque Tunisienne de Solidarité',
+        'Ministère des Affaires Sociales',
+        'Union Européenne',
+        'Autre bailleur'
+      ]"
+      (valueChange)="updateFunderValue($event)"
+    />
+
+    <app-select-field
+      label="Règle de bailleur"
+      [value]="funderRule()"
+      [options]="[
+        'Remboursement sans intérêts',
+        'Remboursement avec intérêts',
+        'Sans remboursement'
+      ]"
+      (valueChange)="updateFunderRuleValue($event)"
+    />
+
+  </div>
+
+  <!-- Activation -->
+  <app-toggle-field
+    label="Source active"
+    [checked]="isActive()"
+    (checkedChange)="updateActiveValue($event)"
+  />
+
+</div>
+
+  </app-card>
+
+  <!-- Tableau -->
+  <app-card
+    title="Sources de financement existantes"
+    [subtitle]="sourceCount() + ' sources.'"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="sources()"
+      [enableSorting]="false"
+      emptyMessage="Aucune source de financement disponible."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la source"
+      variant="primary"
+      size="md"
+      (clicked)="saveSource()"
+    />
+
+  </div>
+
+</div>

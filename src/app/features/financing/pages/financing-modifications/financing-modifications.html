@@ -1,0 +1,102 @@
+
+<main class="modifications-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Demandes de modification"
+    description="5.5 · Modification d'un dossier soumise à la validation de l'administrateur."
+  />
+
+  <!-- ALERTE DE VALIDATION -->
+  <app-info-alert
+    title="Validation requise"
+    message="Les modifications ne sont prises en compte qu'après validation de l'administrateur."
+    type="info"
+  />
+
+  <!-- NOUVELLE DEMANDE -->
+  <app-card>
+
+    <app-form-section
+      title="Nouvelle demande"
+      subtitle="Les données avant et après la modification sont conservées."
+      [columns]="2"
+      variant="plain"
+    >
+
+      <!-- Dossier -->
+      <app-select-field
+        label="Dossier de financement"
+        [options]="dossiers().map(dossier => dossier.reference)"
+        [value]="selectedDossier()"
+        placeholder="Choisir un dossier"
+        (valueChange)="onDossierChange($event)"
+      />
+
+      <!-- Champ à modifier -->
+      <app-select-field
+        label="Champ à modifier"
+        [options]="availableFields"
+        [value]="selectedField()"
+        placeholder="Choisir un champ"
+        (valueChange)="onFieldChange($event)"
+      />
+
+      <!-- Valeur actuelle -->
+      <app-readonly-field
+        label="Valeur actuelle · Lecture seule"
+        [value]="currentOldValue()"
+      />
+
+      <!-- Nouvelle valeur -->
+      <app-form-field
+        label="Nouvelle valeur"
+        type="text"
+        placeholder="Saisir la nouvelle valeur"
+        [value]="newValue()"
+        (valueChange)="onNewValueChange($event)"
+      />
+
+    </app-form-section>
+
+  </app-card>
+
+  <!-- HISTORIQUE DES DEMANDES -->
+  <app-card>
+
+    <app-summary-header
+      [title]="'Demandes du dossier ' + selectedDossier()"
+      [description]="requests().length + ' demandes.'"
+    />
+
+    <div class="table-wrapper">
+      <app-data-table
+        [columns]="columns"
+        [rows]="requests()"
+        emptyMessage="Aucune demande de modification"
+        [enableSorting]="false"
+      />
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Soumettre la demande"
+      variant="primary"
+      size="md"
+      (clicked)="submitRequest()"
+    />
+
+  </div>
+
+</main>

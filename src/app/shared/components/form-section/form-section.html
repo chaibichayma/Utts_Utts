@@ -1,0 +1,16 @@
+<section class="form-section" [class.plain]="variant() === 'plain'">
+  <header class="section-header">
+    <h2>{{ title() }}</h2>
+
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </header>
+
+  <div
+    class="section-content"
+    [style.grid-template-columns]="'repeat(' + columns() + ', minmax(0, 1fr))'"
+  >
+    <ng-content></ng-content>
+  </div>
+</section>

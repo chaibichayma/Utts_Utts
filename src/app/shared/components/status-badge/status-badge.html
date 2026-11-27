@@ -1,0 +1,13 @@
+<span
+  class="status-badge"
+  [class.success]="statusClass() === 'success'"
+  [class.warning]="statusClass() === 'warning'"
+  [class.neutral]="statusClass() === 'neutral'"
+  [class.pink]="statusClass() === 'pink'"
+  [class.followed]="statusClass() === 'followed'"
+  [class.sent]="statusClass() === 'sent'"
+  [class.failed]="statusClass() === 'failed'"
+  [class.default]="statusClass() === 'default'"
+>
+  {{ status() }}
+</span>

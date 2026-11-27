@@ -1,0 +1,84 @@
+
+<div class="visit-planning-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Planning des visites"
+    description="8.1 - Visites planifiées selon la fréquence de visite de la campagne."
+  />
+
+  <!-- Formulaire -->
+  <app-card
+    title="Planifier une visite"
+    subtitle="La date proposée suit la fréquence de visite de la campagne (60 jours)."
+  >
+
+    <div class="visit-form">
+
+  <div class="form-grid three-columns">
+
+    <!-- Dossier -->
+    <app-select-field
+      label="Dossier de financement"
+      [value]="selectedDossierId().toString()"
+      [options]="dossiers().map(d => d.id.toString())"
+      (valueChange)="updateDossierValue($event)"
+    />
+
+    <!-- Date -->
+    <app-form-field
+      label="Date prévue"
+      type="date"
+      [value]="plannedDate()"
+      (valueChange)="updateDateValue($event)"
+    />
+
+    <!-- Statut -->
+    <app-select-field
+      label="Statut"
+      [value]="selectedStatus()"
+      [options]="['Planifiée', 'Reportée']"
+      (valueChange)="updateStatusValue($event)"
+    />
+
+  </div>
+
+</div>
+
+  </app-card>
+
+  <!-- Tableau des visites -->
+  <app-card
+    title="Visites planifiées"
+    [subtitle]="visitCount() + ' visites à venir ou en retard.'"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="visits()"
+      [enableSorting]="false"
+      emptyMessage="Aucune visite planifiée."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="visit-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Planifier la visite"
+      variant="primary"
+      size="md"
+      (clicked)="planVisit()"
+    />
+
+  </div>
+
+</div>

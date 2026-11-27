@@ -1,0 +1,44 @@
+<div class="funding-distribution">
+
+  <div class="funding-heading">
+    <h3>Répartition du financement</h3>
+
+    <span>
+      Total : {{ formatAmount(totalAmount()) }}
+    </span>
+  </div>
+
+  @for (item of calculatedItems(); track item.label) {
+
+    <div class="funding-item">
+
+      <div class="funding-information">
+        <div>
+          <strong>{{ item.label }}</strong>
+          <span>{{ item.percentage }} %</span>
+        </div>
+
+        <small>{{ formatAmount(item.amount) }}</small>
+      </div>
+
+      <div class="allocation-track">
+        <div
+          class="allocation-fill"
+          [style.width.%]="item.percentage"
+        ></div>
+      </div>
+
+    </div>
+
+  } @empty {
+    <p class="empty-message">
+      Aucune source de financement définie.
+    </p>
+  }
+
+  <div class="funding-footer">
+    <span>Pourcentage total</span>
+    <strong>{{ totalPercentage() }} %</strong>
+  </div>
+
+</div>

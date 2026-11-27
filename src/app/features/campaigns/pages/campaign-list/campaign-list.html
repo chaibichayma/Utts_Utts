@@ -1,0 +1,105 @@
+
+<div class="campaign-page">
+
+  <!-- En-tête -->
+  <div class="campaign-header">
+    <app-page-header
+      title="Campagnes"
+      description="2.1 - Consultation, recherche et filtre par statut."
+    />
+
+    <app-button
+      label="+ Nouvelle campagne"
+      variant="primary"
+      size="md"
+      (clicked)="goToNewCampaign()"
+    />
+  </div>
+
+  <!-- Recherche et filtres -->
+  <app-card
+    title="Rechercher et filtrer"
+    subtitle="Recherchez par code ou par libellé, puis affinez les résultats."
+  >
+
+    <div class="campaign-search">
+
+      <app-search-field
+        label="Code ou libellé de la campagne"
+        placeholder="Saisir un code ou un libellé"
+        buttonLabel="Rechercher"
+        [value]="searchTerm()"
+        (valueChange)="updateSearch($event)"
+        (search)="onSearch($event)"
+      />
+
+      <div class="campaign-filters">
+
+  <app-select-field
+    label="Statut"
+    [value]="selectedStatus()"
+    [options]="['Tous', 'Ouverte', 'Brouillon', 'Clôturée']"
+    (valueChange)="updateStatusValue($event)"
+  />
+
+  <app-select-field
+    label="Source"
+    [value]="selectedSource()"
+    [options]="[
+      'Tous',
+      'Fonds de soutien',
+      'Financement régional',
+      'Subvention du programme',
+      'Projet de coopération'
+    ]"
+    (valueChange)="updateSourceValue($event)"
+  />
+
+</div>
+
+    </div>
+
+  </app-card>
+
+  <!-- Liste des campagnes -->
+  <app-card
+    [title]="filteredCampaigns().length + ' campagnes'"
+    [subtitle]="
+      openCount() + ' ouvertes · ' +
+      draftCount() + ' brouillons · ' +
+      closedCount() + ' clôturées'
+    "
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="paginatedCampaigns()"
+      [enableSorting]="false"
+      emptyMessage="Aucune campagne ne correspond à votre recherche."
+    />
+
+    @if (filteredCampaigns().length === 0) {
+      <div class="empty-actions">
+        <app-button
+          label="Réinitialiser les filtres"
+          variant="outline"
+          size="md"
+          (clicked)="resetFilters()"
+        />
+      </div>
+    }
+
+    <app-data-table-pagination
+      [totalItems]="filteredCampaigns().length"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage()"
+      (pageChange)="onPageChange($event)"
+    />
+
+  </app-card>
+
+  <app-info-note
+  message="Données fictives de démonstration · Situation au 17 octobre 2026"
+/>
+
+</div>

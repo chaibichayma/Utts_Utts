@@ -1,0 +1,193 @@
+/* ================================
+   PAGE
+================================ */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.alerts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: #26342d;
+  font-family: inherit;
+}
+
+/* ================================
+   BARRE DE FILTRES
+================================ */
+
+.alerts-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Onglets */
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 47px;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 9px;
+  background: #f4f7f5;
+  flex-shrink: 0;
+}
+
+.filter-tab {
+  height: 100%;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #52645a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-tab.active {
+  background: #e5eee8;
+  color: #285c40;
+  font-weight: 700;
+}
+
+/* Select */
+
+.alerts-toolbar app-select-field {
+  display: block;
+  width: 220px;
+  min-width: 180px;
+}
+
+/* Bouton */
+
+.alerts-toolbar app-button {
+  display: block;
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+/* ================================
+   CARTE DES NOTIFICATIONS
+================================ */
+
+.notifications-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid #e2e9e4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(31 55 40 / 7%);
+}
+
+/* ================================
+   ÉTAT VIDE
+================================ */
+
+.empty-notifications {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f1eb;
+  color: #397451;
+  font-size: 22px;
+}
+
+.empty-notifications h3 {
+  margin: 0 0 8px;
+  color: #344139;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.empty-notifications p {
+  margin: 0;
+  color: #87928a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+  .alerts-toolbar {
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-tab {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .alerts-toolbar app-select-field {
+    width: 100%;
+  }
+
+  .alerts-toolbar app-button {
+    width: 100%;
+  }
+
+  .notifications-card {
+    padding: 12px 9px;
+    gap: 14px;
+  }
+
+  .empty-notifications h3 {
+    font-size: 16px;
+  }
+
+  .empty-notifications p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .alerts-page {
+    gap: 13px;
+  }
+
+  .filter-tab {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

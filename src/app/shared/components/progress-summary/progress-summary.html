@@ -1,0 +1,17 @@
+
+<div class="progress-summary">
+  <div
+    class="progress-track"
+    role="progressbar"
+    [attr.aria-label]="label()"
+    [attr.aria-valuenow]="safePercentage()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
+    <div
+      class="progress-fill"
+      [style.width.%]="safePercentage()"
+      [style.background]="color()"
+    ></div>
+  </div>
+</div>

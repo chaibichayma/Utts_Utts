@@ -1,0 +1,90 @@
+
+<main class="financing-guarantors-page">
+
+  <!-- En-tête -->
+  <app-page-header
+  title="Garants du dossier"
+  description="5.3 · Rattachement des garants à un dossier, avec la date d'engagement."
+/>
+
+
+   <app-card>
+
+  <app-summary-header
+    title="Rattacher un garant"
+    description="Un dossier peut avoir plusieurs garants."
+  />
+
+  <div class="form-grid three-columns">
+
+    <!-- Dossier -->
+    <app-select-field
+      label="Dossier de financement"
+      [options]="dossiers().map(dossier => dossier.reference)"
+      [value]="selectedDossier()"
+      placeholder="Choisir un dossier"
+      (valueChange)="onDossierChange($event)"
+    />
+
+    <!-- Garant -->
+    <app-select-field
+      label="Garant"
+      [options]="availableGuarantors().map(
+        guarantor => guarantor.fullName + ' - CIN ' + guarantor.cin
+      )"
+      [value]="selectedGuarantor()"
+      placeholder="Choisir un garant"
+      (valueChange)="onGuarantorChange($event)"
+    />
+
+    <!-- Date d'engagement -->
+    <app-form-field
+      label="Date d'engagement"
+      type="date"
+      [value]="commitmentDate()"
+      (valueChange)="onDateChange($event)"
+    />
+
+  </div>
+
+</app-card>
+
+ <app-card>
+  <app-summary-header
+  [title]="'Garants du dossier ' + selectedDossier()"
+  [description]="
+    attachedGuarantors().length + ' garant(s) rattaché(s).'
+  "
+/>
+
+  <div class="table-wrapper">
+    <app-data-table
+      [columns]="columns"
+      [rows]="attachedGuarantors()"
+      emptyMessage="Aucun garant rattaché à ce dossier"
+      [enableSorting]="false"
+    />
+  </div>
+</app-card>
+
+  <!-- Actions -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Rattacher le garant"
+      variant="primary"
+      size="md"
+      (clicked)="attachGuarantor()"
+    />
+
+  </div>
+
+
+</main>

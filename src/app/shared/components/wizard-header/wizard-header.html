@@ -1,0 +1,18 @@
+<header class="wizard-header">
+  <div class="header-content">
+    <h1>{{ title() }}</h1>
+
+    <p>
+      Étape {{ currentStep() }} sur {{ totalSteps() }}
+      @if (description()) {
+        · {{ description() }}
+      }
+    </p>
+  </div>
+
+  @if (status()) {
+    <span class="draft-badge">
+      {{ status() }}
+    </span>
+  }
+</header>

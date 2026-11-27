@@ -1,0 +1,31 @@
+
+<div class="campaign-row">
+
+  <div class="campaign-name">
+    <strong>{{ name() }}</strong>
+
+    <div
+      class="campaign-progress"
+      role="progressbar"
+      [attr.aria-valuenow]="rate()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-label]="'Taux de ' + name()"
+    >
+      <div [style.width.%]="rate()"></div>
+    </div>
+  </div>
+
+  <span class="campaign-amount">
+    {{ amount() }}
+  </span>
+
+  <span class="campaign-dossiers">
+    {{ dossiers() }} projets
+  </span>
+
+  <strong class="campaign-rate">
+    {{ rate() }}%
+  </strong>
+
+</div>

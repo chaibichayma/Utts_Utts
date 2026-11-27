@@ -1,0 +1,138 @@
+
+@if (hasChildren) {
+
+  <div class="nav-group">
+
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="expanded()"
+      [class.collapsed]="collapsed()"
+      [attr.aria-expanded]="expanded()"
+      (click)="toggle()"
+    >
+
+      @switch (item().icon) {
+        @case ('folder') {
+          <svg lucideFolder class="nav-icon"></svg>
+        }
+        @case ('users') {
+          <svg lucideUsers class="nav-icon"></svg>
+        }
+        @case ('layers') {
+          <svg lucideLayers class="nav-icon"></svg>
+        }
+        @case ('chart-pie') {
+          <svg lucideChartPie class="nav-icon"></svg>
+        }
+        @case ('flag') {
+          <svg lucideFlag class="nav-icon"></svg>
+        }
+        @default {
+          <svg lucideFolder class="nav-icon"></svg>
+        }
+      }
+
+      @if (!collapsed()) {
+        <span class="nav-label">
+          {{ item().label }}
+        </span>
+
+        @if (expanded()) {
+          <svg lucideChevronDown class="nav-chevron"></svg>
+        } @else {
+          <svg lucideChevronRight class="nav-chevron"></svg>
+        }
+      }
+
+    </button>
+
+    @if (expanded() && !collapsed()) {
+
+      <div class="nav-children">
+
+        @for (child of item().children; track child.route) {
+
+          <a
+            class="nav-child"
+            [routerLink]="child.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            {{ child.label }}
+          </a>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+} @else {
+
+  <a
+    class="nav-link"
+    [class.collapsed]="collapsed()"
+    [routerLink]="item().route"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    [title]="collapsed() ? item().label : ''"
+  >
+
+    @switch (item().icon) {
+      @case ('chart-pie') {
+        <svg lucideChartPie class="nav-icon"></svg>
+      }
+      @case ('flag') {
+        <svg lucideFlag class="nav-icon"></svg>
+      }
+      @case ('layers') {
+        <svg lucideLayers class="nav-icon"></svg>
+      }
+      @case ('users') {
+        <svg lucideUsers class="nav-icon"></svg>
+      }
+      @case ('folder') {
+        <svg lucideFolder class="nav-icon"></svg>
+      }
+      @case ('clipboard-check') {
+        <svg lucideClipboardCheck class="nav-icon"></svg>
+      }
+      @case ('file-text') {
+        <svg lucideFileText class="nav-icon"></svg>
+      }
+      @case ('map-pin') {
+        <svg lucideMapPin class="nav-icon"></svg>
+      }
+      @case ('credit-card') {
+        <svg lucideCreditCard class="nav-icon"></svg>
+      }
+      @case ('scale') {
+        <svg lucideScale class="nav-icon"></svg>
+      }
+      @case ('files') {
+        <svg lucideFiles class="nav-icon"></svg>
+      }
+      @case ('bell') {
+        <svg lucideBell class="nav-icon"></svg>
+      }
+      @case ('shield') {
+        <svg lucideShield class="nav-icon"></svg>
+      }
+      @default {
+        <svg lucideFolder class="nav-icon"></svg>
+      }
+    }
+
+    @if (!collapsed()) {
+      <span class="nav-label">
+        {{ item().label }}
+      </span>
+    }
+
+  </a>
+
+}
+

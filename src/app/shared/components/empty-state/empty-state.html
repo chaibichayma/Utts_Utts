@@ -1,0 +1,13 @@
+<div class="empty-state" [class.compact]="compact()">
+
+  <div class="empty-icon">
+    <svg lucideCircleX></svg>
+  </div>
+
+  <h3>{{ title() }}</h3>
+
+  @if (description()) {
+    <p>{{ description() }}</p>
+  }
+
+</div>

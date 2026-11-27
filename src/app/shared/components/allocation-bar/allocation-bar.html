@@ -1,0 +1,22 @@
+
+<section class="allocation">
+  <h3>{{ title() }}</h3>
+
+  @for (item of items(); track item.label) {
+    <div class="allocation-item">
+      <div class="allocation-information">
+        <strong>
+          {{ item.label }} · {{ item.percentage }} %
+        </strong>
+        <span>{{ item.amount }}</span>
+      </div>
+
+      <div class="allocation-track">
+        <div
+          class="allocation-fill"
+          [style.width.%]="item.percentage"
+        ></div>
+      </div>
+    </div>
+  }
+</section>

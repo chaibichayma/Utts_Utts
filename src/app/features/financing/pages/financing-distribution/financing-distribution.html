@@ -1,0 +1,120 @@
+
+<main class="distribution-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Répartition du financement"
+    description="5.4 · Ventilation du montant du dossier par ligne de financement."
+  />
+
+  <!-- VENTILER LE MONTANT -->
+  <app-form-section
+    title="Ventiler le montant"
+    subtitle="Le pourcentage et le montant sont liés au montant du dossier."
+    [columns]="1"
+  >
+
+    <!-- Dossier et montant -->
+    <div class="form-grid dossier-grid">
+
+      <app-select-field
+        label="Dossier de financement"
+        [options]="dossiers().map(dossier => dossier.reference)"
+        [value]="selectedDossier()"
+        placeholder="Choisir un dossier"
+        (valueChange)="onDossierChange($event)"
+      />
+
+      <app-readonly-field
+        label="Montant du dossier · Lecture seule"
+        [value]="currentDossier().amount.toLocaleString('fr-FR') + ' DT'"
+      />
+
+    </div>
+
+    <!-- Ligne, pourcentage et montant calculé -->
+    <div class="form-grid financing-grid">
+
+      <app-select-field
+        label="Ligne de financement"
+        [options]="['Prêt sans intérêt', 'Subvention']"
+        [value]="selectedLine()"
+        placeholder="Choisir une ligne"
+        (valueChange)="onLineChange($event)"
+      />
+
+      <div class="percentage-field">
+        <app-form-field
+          label="Pourcentage (%)"
+          type="number"
+          [value]="percentage().toString()"
+          (valueChange)="onPercentageChange($event)"
+        />
+      </div>
+
+      <app-readonly-field
+        label="Montant calculé · DT"
+        [value]="calculatedAmount().toLocaleString('fr-FR') + ' DT'"
+      />
+
+    </div>
+
+  </app-form-section>
+
+  <!-- TABLEAU DE RÉPARTITION -->
+  <app-card>
+
+    <app-summary-header
+      [title]="'Répartition du dossier ' + selectedDossier()"
+      [description]="
+        'Total ventilé : ' + totalPercentage() + ' % · ' +
+        totalAmount().toLocaleString('fr-FR') + ' DT.'
+      "
+    />
+
+    <div class="table-wrapper">
+
+      <app-data-table
+        [columns]="columns"
+        [rows]="tableRows()"
+        emptyMessage="Aucune ligne de financement"
+        [enableSorting]="false"
+      />
+
+    </div>
+
+    <p
+      class="distribution-warning"
+      [class.complete]="totalPercentage() === 100"
+    >
+      @if (totalPercentage() === 100) {
+        La répartition est complète : 100 %.
+      } @else {
+        Pourcentage restant à répartir :
+        {{ remainingPercentage() }} %.
+      }
+    </p>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Ajouter la ligne"
+      variant="primary"
+      size="md"
+      (clicked)="addLine()"
+    />
+
+  </div>
+
+
+</main>

@@ -1,0 +1,100 @@
+
+<div class="convention-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Générer une convention"
+    description="7.1 - Génération de la convention d'un dossier accordé."
+  />
+
+  <!-- Information -->
+  <app-info-alert
+  title="Convention générée à partir du dossier"
+  message="Le bénéficiaire, les garants, le montant approuvé et l'échéancier sont repris automatiquement."
+  type="info"
+/>
+
+  <!-- Informations de la convention -->
+  <app-card
+    title="Convention"
+    subtitle="Le numéro et la date de génération sont attribués automatiquement."
+  >
+
+    <div class="convention-form">
+
+  <!-- Première ligne -->
+  <div class="form-grid three-columns">
+
+    <app-select-field
+      label="Dossier accordé"
+      [value]="selectedDossierId().toString()"
+      [options]="dossiers().map(d => d.id.toString())"
+      (valueChange)="updateDossierValue($event)"
+    />
+
+    <app-readonly-field
+      label="Numéro de convention"
+      [value]="conventionNumber()"
+    />
+
+    <app-readonly-field
+      label="Date de génération"
+      [value]="generationDate()"
+    />
+
+  </div>
+
+  <!-- Deuxième ligne -->
+  <div class="form-grid three-columns">
+
+    <app-readonly-field
+      label="Bénéficiaire"
+      [value]="beneficiary()"
+    />
+
+    <app-readonly-field
+      label="Montant approuvé"
+      [value]="approvedAmount()"
+    />
+
+    <app-readonly-field
+      label="Garants"
+      [value]="guarantors()"
+    />
+
+  </div>
+
+  @if (feedback()) {
+    <p
+      class="convention-feedback"
+      [class.success]="generated()"
+      role="status"
+    >
+      {{ feedback() }}
+    </p>
+  }
+
+</div>
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="convention-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Générer la convention"
+      variant="primary"
+      size="md"
+      (clicked)="generateConvention()"
+    />
+
+  </div>
+
+</div>

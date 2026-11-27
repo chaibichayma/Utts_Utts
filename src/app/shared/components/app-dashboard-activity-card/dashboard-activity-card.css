@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-activity-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.activity-heading p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.activity-arabic {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.count-badge {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+}

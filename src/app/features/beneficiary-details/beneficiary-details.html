@@ -1,0 +1,412 @@
+
+<main class="details-page">
+
+  <!-- PAGE HEADER -->
+  <app-page-header
+  title="Fiche bénéficiaire"
+  [description]="beneficiaryName() + ' · CIN ' + form().cin + ' · Création et modification de la fiche'"
+/>
+
+  <!-- IDENTITÉ -->
+  
+
+<app-form-section
+  title="Identité"
+  subtitle="Les noms, prénoms et adresses sont saisis en français et en arabe."
+  [columns]="1"
+>
+
+  <!-- CIN -->
+  <div class="form-grid three-columns">
+
+    <app-form-field
+      label="CIN"
+      [value]="form().cin"
+      (valueChange)="updateField('cin', $event)"
+    />
+
+    <app-form-field
+      label="Date de délivrance du CIN"
+      type="date"
+      [value]="form().cinDeliveryDate"
+      (valueChange)="updateField('cinDeliveryDate', $event)"
+    />
+
+    <app-form-field
+      label="Lieu de délivrance"
+      [value]="form().cinDeliveryPlace"
+      (valueChange)="updateField('cinDeliveryPlace', $event)"
+    />
+
+  </div>
+
+  <!-- Noms et prénoms -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Nom · FR"
+      [value]="form().lastNameFr"
+      (valueChange)="updateField('lastNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Nom · AR"
+      [value]="form().lastNameAr"
+      direction="rtl"
+      (valueChange)="updateField('lastNameAr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · FR"
+      [value]="form().firstNameFr"
+      (valueChange)="updateField('firstNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · AR"
+      [value]="form().firstNameAr"
+      direction="rtl"
+      (valueChange)="updateField('firstNameAr', $event)"
+    />
+
+  </div>
+
+  <!-- Informations personnelles -->
+  <div class="form-grid two-columns">
+
+    <app-select-field
+      label="Sexe"
+      [value]="form().sex"
+      [options]="['Féminin', 'Masculin']"
+      (valueChange)="updateField('sex', $event)"
+    />
+
+    <app-form-field
+      label="Date de naissance"
+      type="date"
+      [value]="form().birthDate"
+      (valueChange)="updateField('birthDate', $event)"
+    />
+
+    <app-form-field
+      label="Téléphone"
+      type="tel"
+      [value]="form().phone"
+      (valueChange)="updateField('phone', $event)"
+    />
+
+    <app-form-field
+      label="Adresse électronique"
+      type="email"
+      [value]="form().email"
+      (valueChange)="updateField('email', $event)"
+    />
+
+    <app-form-field
+      label="Adresse · FR"
+      [value]="form().addressFr"
+      (valueChange)="updateField('addressFr', $event)"
+    />
+
+    <app-form-field
+      label="Adresse · AR"
+      [value]="form().addressAr"
+      direction="rtl"
+      (valueChange)="updateField('addressAr', $event)"
+    />
+
+  </div>
+
+  <!-- Localisation -->
+  <div class="form-grid three-columns">
+
+    <app-select-field
+      label="Gouvernorat"
+      [value]="form().governorate"
+      [options]="['Sfax', 'Sousse', 'Monastir', 'Tunis']"
+      (valueChange)="updateField('governorate', $event)"
+    />
+
+    <app-select-field
+      label="Délégation"
+      [value]="form().delegation"
+      [options]="['Sfax Sud', 'Sfax Ville', 'Sakiet Ezzit', 'Agareb']"
+      (valueChange)="updateField('delegation', $event)"
+    />
+
+    <app-select-field
+      label="Localité"
+      [value]="form().locality"
+      [options]="['El Ain', 'Centre ville', 'Sakiet Ezzit']"
+      (valueChange)="updateField('locality', $event)"
+    />
+
+  </div>
+
+</app-form-section>
+
+
+  <!-- SITUATION SOCIALE -->
+<app-form-section
+  title="Situation sociale"
+  subtitle="Informations sociales du bénéficiaire."
+  [columns]="3"
+>
+
+  <app-select-field
+    label="Handicap"
+    [value]="form().handicap"
+    [options]="['Non renseigné', 'Oui', 'Non']"
+    (valueChange)="updateField('handicap', $event)"
+  />
+
+  <app-select-field
+    label="Niveau d'instruction"
+    [value]="form().educationLevel"
+    [options]="['Non renseigné', 'Primaire', 'Secondaire', 'Universitaire']"
+    (valueChange)="updateField('educationLevel', $event)"
+  />
+
+  <app-select-field
+    label="Couverture sociale"
+    [value]="form().socialCoverage"
+    [options]="['Non renseigné', 'CNSS', 'CNRPS', 'Aucune']"
+    (valueChange)="updateField('socialCoverage', $event)"
+  />
+
+</app-form-section>
+
+  
+<!-- CONJOINT -->
+<app-form-section
+  title="Conjoint"
+  subtitle="À renseigner si le bénéficiaire est marié(e)."
+  [columns]="1"
+>
+
+  <!-- Nom et prénom -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Nom · FR"
+      placeholder="Saisir le nom"
+      [value]="form().spouseLastNameFr"
+      (valueChange)="updateField('spouseLastNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Nom · AR"
+      placeholder="أدخل اللقب"
+      direction="rtl"
+      [value]="form().spouseLastNameAr"
+      (valueChange)="updateField('spouseLastNameAr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · FR"
+      placeholder="Saisir le prénom"
+      [value]="form().spouseFirstNameFr"
+      (valueChange)="updateField('spouseFirstNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · AR"
+      placeholder="أدخل الاسم"
+      direction="rtl"
+      [value]="form().spouseFirstNameAr"
+      (valueChange)="updateField('spouseFirstNameAr', $event)"
+    />
+
+  </div>
+
+  <!-- Informations personnelles -->
+  <div class="form-grid three-columns">
+
+    <app-form-field
+      label="CIN"
+      placeholder="Saisir le CIN"
+      [value]="form().spouseCin"
+      (valueChange)="updateField('spouseCin', $event)"
+    />
+
+    <app-form-field
+      label="Date de naissance"
+      type="date"
+      [value]="form().spouseBirthDate"
+      (valueChange)="updateField('spouseBirthDate', $event)"
+    />
+
+    <app-form-field
+      label="Téléphone"
+      type="tel"
+      placeholder="Saisir le téléphone"
+      [value]="form().spousePhone"
+      (valueChange)="updateField('spousePhone', $event)"
+    />
+
+  </div>
+
+  <!-- Profession -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Profession · FR"
+      placeholder="Saisir la profession"
+      [value]="form().spouseProfessionFr"
+      (valueChange)="updateField('spouseProfessionFr', $event)"
+    />
+
+    <app-form-field
+      label="Profession · AR"
+      placeholder="أدخل المهنة"
+      direction="rtl"
+      [value]="form().spouseProfessionAr"
+      (valueChange)="updateField('spouseProfessionAr', $event)"
+    />
+
+  </div>
+
+</app-form-section>
+
+
+ <!-- OBSERVATION ET FICHE DE RISQUE -->
+<app-form-section
+  title="Observation et fiche de risque de la Banque centrale"
+  subtitle="Observations bilingues et consultation de la fiche de risque."
+  [columns]="1"
+>
+  <!-- Observations bilingues -->
+  <div class="form-grid two-columns">
+
+    <app-textarea-field
+      label="Observation · FR"
+      placeholder="Saisir une observation en français..."
+      [value]="form().observationFr"
+      [rows]="4"
+      (valueChange)="updateField('observationFr', $event)"
+    />
+
+    <app-textarea-field
+      label="Observation · AR"
+      placeholder="أدخل الملاحظات بالعربية..."
+      direction="rtl"
+      [value]="form().observationAr"
+      [rows]="4"
+      (valueChange)="updateField('observationAr', $event)"
+    />
+
+  </div>
+
+  <!-- Fiche de risque -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Date de consultation de la fiche de risque"
+      type="date"
+      [value]="form().riskConsultationDate"
+      (valueChange)="updateField('riskConsultationDate', $event)"
+    />
+
+    <app-select-field
+      label="Résultat de la consultation"
+      [value]="form().riskResult"
+      [options]="[
+        'Non consultée',
+        'Sans incident',
+        'Avec incident'
+      ]"
+      (valueChange)="updateField('riskResult', $event)"
+    />
+
+  </div>
+
+  <!-- Document joint -->
+  <div class="upload-section">
+
+    <label class="upload-label">Document joint · Fiche de risque</label>
+
+    <div class="upload-row">
+
+      <span class="file-name">
+        {{ selectedFile()?.name || 'Aucun fichier joint' }}
+      </span>
+
+      <div class="upload-actions">
+
+        @if (selectedFile()) {
+          <app-button
+            label="Supprimer"
+            variant="danger"
+            size="sm"
+            (clicked)="removeFile(riskFileInput)"
+          />
+        }
+
+        <app-button
+          label="Téléverser"
+          variant="outline"
+          size="sm"
+          (clicked)="riskFileInput.click()"
+        />
+
+      </div>
+
+      <input
+        #riskFileInput
+        type="file"
+        accept=".pdf,.jpg,.jpeg,.png"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+
+    </div>
+
+  </div>
+
+  <!-- Information -->
+  <app-info-alert
+    title="Consultation avant validation"
+    message="La fiche de risque est consultée auprès de la Banque centrale avant la validation du dossier."
+    type="warning"
+  />
+
+</app-form-section>
+
+
+    <!-- DOSSIERS DU BÉNÉFICIAIRE -->
+<app-card
+  title="Dossiers du bénéficiaire"
+  subtitle="Financements rattachés à ce CIN."
+>
+
+  <div class="table-wrapper">
+    <app-data-table
+      [columns]="dossierColumns"
+      [rows]="dossiers()"
+      [enableSorting]="false"
+      emptyMessage="Aucun dossier associé à ce bénéficiaire"
+    />
+  </div>
+
+</app-card>
+
+  <!-- ACTIONS -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer les modifications"
+      variant="primary"
+      size="md"
+      (clicked)="save()"
+    />
+
+  </div>
+
+</main>

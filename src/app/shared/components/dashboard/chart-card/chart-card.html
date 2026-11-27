@@ -1,0 +1,35 @@
+
+<section class="chart-card">
+
+  <header class="chart-header">
+
+    <div>
+      <h3>{{ title() }}</h3>
+
+      @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+      }
+    </div>
+
+    <div class="chart-header-right">
+
+      @if (arabicLabel()) {
+        <span dir="rtl">{{ arabicLabel() }}</span>
+      }
+
+      @if (helpText()) {
+        <span class="help-icon" [title]="helpText()">ⓘ</span>
+      }
+
+    </div>
+
+  </header>
+
+  <div
+    class="chart-content"
+    [style.min-height]="minHeight()"
+  >
+    <ng-content />
+  </div>
+
+</section>

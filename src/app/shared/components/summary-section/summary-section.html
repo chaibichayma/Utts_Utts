@@ -1,0 +1,20 @@
+
+<section class="summary-section">
+
+  <div class="summary-section-heading">
+    <h3>{{ title() }}</h3>
+
+    <button type="button" (click)="edit.emit()">
+      Modifier
+    </button>
+  </div>
+
+  <div
+    class="summary-grid"
+    [class.two-columns]="columns() === 2"
+    [class.three-columns]="columns() === 3"
+  >
+    <ng-content></ng-content>
+  </div>
+
+</section>

@@ -1,0 +1,32 @@
+
+<div class="bar-chart">
+
+  @for (item of items(); track item.label) {
+    <div class="bar-column">
+
+      <strong class="bar-value">
+        {{ item.value }}{{ valueSuffix() }}
+      </strong>
+
+      <div class="bar-track">
+        <div
+          class="bar-fill"
+          [style.height.%]="getBarHeight(item.value)"
+          [style.background]="item.color || barColor()"
+        ></div>
+      </div>
+
+      <span class="bar-label">
+        {{ item.label }}
+      </span>
+
+    </div>
+  }
+
+  @if (items().length === 0) {
+    <p class="empty-message">
+      Aucune donnée disponible.
+    </p>
+  }
+
+</div>

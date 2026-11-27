@@ -1,0 +1,1149 @@
+
+<main class="new-dossier-page">
+
+  @if (!submitted()) {
+
+    <!-- PAGE HEADER -->
+
+    
+<header class="wizard-header">
+  <app-page-header
+    [title]="'Nouveau dossier'"
+    [description]="
+      'Étape ' + currentStep() + ' sur 8 · ' +
+      [
+        'Choisissez la source de financement et la campagne.',
+        'Renseignez l’identité du demandeur.',
+        'Décrivez le projet financé.',
+        'Précisez le financement demandé.',
+        'Définissez les modalités de remboursement.',
+        'Renseignez le garant du financement.',
+        'Ajoutez les pièces justificatives.',
+        'Vérifiez les informations avant de soumettre.'
+      ][currentStep() - 1]
+    "
+  />
+
+  <app-status-badge status="Brouillon" />
+</header>
+
+
+    <!-- STEPPER -->
+
+    <app-wizard-stepper
+      [steps]="steps"
+      [currentStep]="currentStep()"
+    />
+
+    @if (validationMessage()) {
+      <app-info-alert
+  title="Ce CIN est déjà enregistré"
+  message="Ce demandeur a 2 projets enregistrés. Consultez ses financements avant de poursuivre la saisie."
+  type="warning"
+/>
+    }
+
+    <!-- STEP 1 : SOURCE -->
+
+    @if (currentStep() === 1) {
+
+      <app-form-section
+        title="Source de financement"
+        subtitle="Le circuit de saisie dépend de la source choisie."
+        [columns]="1"
+      >
+        <div class="choice-grid">
+          <app-choice-card
+            title="Projet de coopération"
+            description="Règles définies par le bailleur de fonds. Saisie après approbation du comité technique."
+            badge="Saisie directe"
+            value="cooperation"
+            [selectedValue]="form().source"
+            (selectedChange)="selectSource($event)"
+          />
+
+          <app-choice-card
+            title="Financement régional"
+            description="Règles définies par le bailleur régional. Saisie après approbation du comité technique."
+            badge="Saisie directe"
+            value="regional"
+            [selectedValue]="form().source"
+            (selectedChange)="selectSource($event)"
+          />
+
+          <app-choice-card
+            title="Fonds de soutien"
+            description="Dossier envoyé à l'administrateur central pour étude, puis suivi."
+            badge="Étude centrale"
+            value="support"
+            [selectedValue]="form().source"
+            (selectedChange)="selectSource($event)"
+          />
+
+          <app-choice-card
+            title="Subvention du programme"
+            description="Dossier envoyé à l'administrateur central pour étude, puis suivi."
+            badge="Étude centrale"
+            value="grant"
+            [selectedValue]="form().source"
+            (selectedChange)="selectSource($event)"
+          />
+        </div>
+      </app-form-section>
+
+      <app-form-section
+        title="Campagne et ligne de financement"
+        subtitle="Les champs spécifiques du dossier dépendent de la campagne."
+        [columns]="2"
+      >
+        <app-select-field
+  label="Campagne"
+  [options]="[
+    'Artisanat 2026',
+    'Entrepreneuriat 2026',
+    'Agriculture 2026'
+  ]"
+  [value]="form().campaign"
+  (valueChange)="update('campaign', $event)"
+/>
+
+<app-select-field
+  label="Ligne de financement"
+  [options]="[
+    'Remboursable (sans intérêts)',
+    'Hybride',
+    'Subvention non remboursable'
+  ]"
+  [value]="form().financingLine"
+  (valueChange)="update('financingLine', $event)"
+/>
+
+        <div class="full-span">
+          <app-info-alert
+            type="info"
+            title="Dossier soumis à l'étude de l'administrateur central"
+            message="Pour cette source, le montant final et la répartition par source de financement seront validés après l'étude terrain."
+          />
+        </div>
+      </app-form-section>
+    }
+
+
+    <!-- STEP 2 : IDENTITY -->
+
+@if (currentStep() === 2) {
+
+  <app-form-section
+    title="Identité du demandeur"
+    subtitle="Les champs de texte libre sont saisis en français et en arabe."
+    [columns]="6"
+  >
+
+    <!-- ALERTE -->
+    <div class="full-span">
+      <app-info-alert
+        type="warning"
+        title="Ce CIN est déjà enregistré"
+        message="Ce demandeur a 2 projets enregistrés. Consultez ses financements avant de poursuivre la saisie."
+      />
+    </div>
+
+    <!-- NOM ET PRÉNOM -->
+    <div class="half-span">
+      <app-form-field
+        label="Nom et prénom · FR"
+        [value]="form().lastName + ' ' + form().firstName"
+        [required]="true"
+        (valueChange)="update('lastName', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Nom et prénom · AR"
+        direction="rtl"
+        [value]="form().firstNameAr"
+        (valueChange)="update('firstNameAr', $event)"
+      />
+    </div>
+
+    <!-- SEXE / DATE DE NAISSANCE / CIN -->
+
+<div class="third-span">
+  <app-select-field
+    label="Sexe"
+    [options]="['Féminin', 'Masculin']"
+    [value]="form().sex"
+    (valueChange)="update('sex', $event)"
+  />
+</div>
+
+<div class="third-span">
+  <app-form-field
+    label="Date de naissance"
+    type="date"
+    [value]="form().birthDate"
+    (valueChange)="update('birthDate', $event)"
+  />
+</div>
+
+<div class="third-span">
+  <app-form-field
+    label="CIN"
+    [value]="form().cin"
+    [required]="true"
+    (valueChange)="update('cin', $event)"
+  />
+</div>
+
+    <!-- TÉLÉPHONE / EMAIL -->
+    <div class="half-span">
+      <app-form-field
+        label="Téléphone"
+        type="tel"
+        [value]="form().phone"
+        [required]="true"
+        (valueChange)="update('phone', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Adresse électronique"
+        type="email"
+        [value]="form().email"
+        (valueChange)="update('email', $event)"
+      />
+    </div>
+
+    <!-- ADRESSES -->
+    <div class="half-span">
+      <app-form-field
+        label="Adresse postale · FR"
+        [value]="form().address"
+        (valueChange)="update('address', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Adresse postale · AR"
+        direction="rtl"
+        [value]="form().addressAr"
+        (valueChange)="update('addressAr', $event)"
+      />
+    </div>
+
+    <!-- LOCALISATION -->
+    <div class="third-span">
+      <app-select-field
+  label="Gouvernorat"
+  [options]="['Sfax', 'Tunis', 'Sousse', 'Monastir', 'Nabeul']"
+  [value]="form().governorate"
+  (valueChange)="update('governorate', $event)"
+/>
+    </div>
+
+    <div class="third-span">
+      <app-form-field
+        label="Délégation"
+        [value]="form().delegation"
+        (valueChange)="update('delegation', $event)"
+      />
+    </div>
+
+    <div class="third-span">
+      <app-form-field
+        label="Localité"
+        [value]="form().locality"
+        (valueChange)="update('locality', $event)"
+      />
+    </div>
+
+  </app-form-section>
+}
+
+   
+<!-- STEP 3 : PROJECT -->
+
+@if (currentStep() === 3) {
+
+  <!-- SECTION PROJET -->
+  <app-form-section
+    title="Projet"
+    subtitle="Campagne Artisanat 2026 · Fonds de soutien"
+    [columns]="6"
+  >
+
+    <!-- TITRES FR / AR -->
+    <div class="half-span">
+      <app-form-field
+        label="Titre du projet · FR"
+        [value]="form().projectTitle"
+        [required]="true"
+        (valueChange)="update('projectTitle', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Titre du projet · AR"
+        direction="rtl"
+        [value]="form().projectTitleAr"
+        (valueChange)="update('projectTitleAr', $event)"
+      />
+    </div>
+
+    <!-- SECTEUR / SPÉCIALITÉ / AXE -->
+    <div class="third-span">
+  <app-select-field
+    label="Secteur d'activité"
+    [options]="['Artisanat', 'Agriculture', 'Commerce', 'Services']"
+    [value]="form().activitySector"
+    (valueChange)="update('activitySector', $event)"
+  />
+</div>
+
+<div class="third-span">
+  <app-select-field
+    label="Spécialité"
+    [options]="['Menuiserie', 'Tissage', 'Couture', 'Poterie']"
+    [value]="form().specialty"
+    (valueChange)="update('specialty', $event)"
+  />
+</div>
+
+<div class="third-span">
+  <app-select-field
+    label="Axe d'intervention"
+    [options]="interventionAxisOptions"
+    [value]="form().interventionAxis"
+    (valueChange)="update('interventionAxis', $event)"
+  />
+</div>
+
+    <!-- OBSERVATIONS FR / AR -->
+    <div class="half-span">
+      <app-form-field
+        label="Observation · FR"
+        [value]="form().observation"
+        (valueChange)="update('observation', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Observation · AR"
+        direction="rtl"
+        [value]="form().observationAr"
+        (valueChange)="update('observationAr', $event)"
+      />
+    </div>
+
+  </app-form-section>
+
+
+  <!-- SECTION CHAMPS SPÉCIFIQUES -->
+  <app-form-section
+    title="Champs spécifiques · Artisanat"
+    subtitle="Champs définis par l'administrateur système pour cette campagne."
+    [columns]="6"
+  >
+
+    <!-- ÉQUIPEMENTS FR / AR -->
+    <div class="half-span">
+      <app-form-field
+        label="Équipements à acquérir · FR"
+        [value]="form().equipment"
+        (valueChange)="update('equipment', $event)"
+      />
+    </div>
+
+    <div class="half-span">
+      <app-form-field
+        label="Équipements à acquérir · AR"
+        direction="rtl"
+        [value]="form().equipmentAr"
+        (valueChange)="update('equipmentAr', $event)"
+      />
+    </div>
+
+    <!-- EMPLOIS / SURFACE / EXPÉRIENCE -->
+    <div class="third-span">
+      <app-form-field
+        label="Emplois prévus"
+        type="number"
+        [value]="form().expectedJobs"
+        (valueChange)="update('expectedJobs', $event)"
+      />
+    </div>
+
+    <div class="third-span">
+      <app-form-field
+        label="Surface de l'atelier"
+        type="number"
+        [value]="form().workshopSurface"
+        (valueChange)="update('workshopSurface', $event)"
+      />
+    </div>
+
+    <div class="third-span">
+      <app-form-field
+        label="Années d'expérience"
+        type="number"
+        [value]="form().experienceYears"
+        (valueChange)="update('experienceYears', $event)"
+      />
+    </div>
+
+  </app-form-section>
+
+}
+
+
+   
+<!-- STEP 4 : FINANCING -->
+
+@if (currentStep() === 4) {
+
+  <app-form-section
+    title="Financement"
+    subtitle="Montant, ligne de financement et répartition du budget."
+    [columns]="6"
+  >
+
+    <!-- MONTANT / TAUX / LIGNE -->
+    <div class="third-span">
+      <app-form-field
+        label="Montant demandé"
+        type="number"
+        [value]="form().requestedAmount"
+        (valueChange)="update('requestedAmount', $event)"
+      />
+    </div>
+
+    <div class="third-span">
+      <app-form-field
+        label="Taux d'intérêt"
+        [value]="form().interestRate"
+        (valueChange)="update('interestRate', $event)"
+      />
+    </div>
+
+    <div class="third-span">
+      <app-select-field
+  label="Ligne de financement"
+  [options]="financingLineOptions"
+  [value]="form().financingLine"
+  (valueChange)="update('financingLine', $event)"
+/>
+    </div>
+
+    <!-- SOURCE / CAMPAGNE -->
+    <div class="half-span">
+      
+<app-readonly-field
+  label="Source de financement"
+  [value]="form().source"
+/>
+
+    </div>
+
+    <div class="half-span">
+     
+<app-readonly-field
+  label="Campagne"
+  [value]="form().campaign"
+/>
+
+    </div>
+
+    <!-- ALERTE -->
+    <div class="full-span">
+      <app-info-alert
+        type="info"
+        title="Montant final fixé après l'étude"
+        message="L'administrateur central peut ajuster le montant approuvé dans un champ distinct : le montant demandé est conservé pour la transparence."
+      />
+    </div>
+
+    <!-- RÉPARTITION -->
+    <div class="full-span funding-distribution">
+
+      <app-summary-header
+  title="Répartition du budget par source de financement"
+  description="Sources de financement · Total 100 %"
+/>
+
+      @for (item of fundingPercentage(); track item.label) {
+
+        <div class="allocation-row">
+
+          <div class="allocation-information">
+            <strong>
+              {{ item.label }} · {{ item.percentage }} %
+            </strong>
+
+            <small>
+              @if (item.label === 'BTS / UTSS') {
+                Part remboursable :
+              } @else {
+                Subvention non remboursable :
+              }
+
+              {{ formatAmount(item.amount) }}
+            </small>
+          </div>
+
+          <div class="allocation-track">
+            <div
+              class="allocation-fill"
+              [style.width.%]="item.percentage"
+            ></div>
+          </div>
+
+        </div>
+
+      }
+
+      <app-info-note
+  message="Répartition indicative : elle est validée par l'administrateur central lors de l'étude du dossier."
+/>
+
+    </div>
+
+  </app-form-section>
+
+}
+
+
+   
+<!-- STEP 5 : REPAYMENT -->
+
+@if (currentStep() === 5) {
+
+  <!-- SECTION REMBOURSEMENT -->
+  <app-form-section
+    title="Remboursement"
+    subtitle="Durée, échéances et traites. Le montant de chaque traite est calculé automatiquement."
+    [columns]="6"
+  >
+
+    <!-- DURÉE ANNÉES -->
+    <!-- DURÉE ANNÉES -->
+<div class="third-span">
+  <app-select-field
+    label="Durée — années"
+    [options]="repaymentYearOptions"
+    [value]="form().repaymentYears"
+    (valueChange)="update('repaymentYears', $event)"
+  />
+</div>
+
+<!-- DURÉE MOIS -->
+<div class="third-span">
+  <app-select-field
+    label="Durée — mois"
+    [options]="repaymentMonthOptions"
+    [value]="form().repaymentMonths"
+    (valueChange)="update('repaymentMonths', $event)"
+  />
+</div>
+
+    <!-- PREMIER MOIS -->
+    <div class="third-span">
+      <app-form-field
+        label="Premier mois de remboursement"
+        type="date"
+        [value]="form().firstPaymentDate"
+        (valueChange)="update('firstPaymentDate', $event)"
+      />
+    </div>
+
+    <!-- NOMBRE D'ÉCHÉANCES -->
+    <div class="third-span">
+      <app-form-field
+        label="Nombre d'échéances"
+        type="number"
+        [value]="form().installmentsCount"
+        (valueChange)="update('installmentsCount', $event)"
+      />
+    </div>
+
+    <!-- NOMBRE DE TRAITES -->
+    <div class="third-span">
+      <app-form-field
+        label="Nombre de traites"
+        type="number"
+        [value]="form().installmentsCount"
+       
+      />
+    </div>
+
+    <!-- MONTANT PAR TRAITE -->
+    <div class="third-span">
+      
+<app-readonly-field
+  label="Montant de chaque traite"
+  [value]="formatAmount(monthlyPayment())"
+ 
+/>
+
+    </div>
+
+    <!-- POURCENTAGE -->
+    <div class="half-span">
+      <app-form-field
+        label="Pourcentage de remboursement (%)"
+        type="number"
+        [value]="form().repaymentPercentage"
+        (valueChange)="update('repaymentPercentage', $event)"
+      />
+    </div>
+
+    <!-- MONTANT REMBOURSABLE -->
+    <div class="half-span">
+      
+<app-readonly-field
+  label="Montant remboursable"
+  [value]="formatAmount(refundableAmount())"
+
+/>
+
+    </div>
+
+    <!-- ALERTE -->
+    <div class="full-span">
+      <app-info-alert
+        type="info"
+        title="Durée maximale : 5 ans"
+        message="La durée ne peut pas dépasser la durée maximale prévue pour la campagne. Les montants sont répartis sur le nombre de traites saisi."
+      />
+    </div>
+
+  </app-form-section>
+
+
+  <!-- SECTION ÉCHÉANCIER -->
+  <app-form-section
+  title="Échéancier généré"
+  subtitle="Aperçu des premières traites (montant remboursable : 12 000 DT)."
+  [columns]="1"
+>
+  <div class="table-scroll">
+  <app-data-table
+    [columns]="repaymentColumns"
+    [rows]="repaymentTableRows()"
+    [enableSorting]="false"
+    emptyMessage="Aucune traite disponible"
+  />
+</div>
+
+  <p class="repayment-total">
+    Total remboursable : {{ formatAmount(refundableAmount()) }}
+    · {{ installmentCount() }} traites de
+    {{ formatAmount(monthlyPayment()) }}
+    · Dernière échéance : {{ lastPaymentDate() }}
+  </p>
+</app-form-section>
+
+}
+
+
+    <!-- STEP 6 : GUARANTOR -->
+
+@if (currentStep() === 6) {
+
+  <app-form-section
+    title="Garant"
+    subtitle="Étape conditionnelle : elle dépend du type de financement."
+    [columns]="2"
+  >
+
+    <!-- Activation du garant -->
+    <div class="full-span">
+  <app-toggle-field
+    label="Ce financement exige un garant"
+    [checked]="form().hasGuarantor"
+    (checkedChange)="update('hasGuarantor', $event)"
+  />
+</div>
+
+    @if (form().hasGuarantor) {
+
+      <!-- Alerte -->
+      <div class="full-span">
+        <app-info-alert
+          type="warning"
+          title="Ce garant garantit déjà 1 projet"
+          message="Vérifiez le nombre de projets garantis par cette personne avant de poursuivre (liste ci-dessous)."
+        />
+      </div>
+
+      <!-- Identité du garant -->
+      <app-form-field
+        label="Nom et prénom du garant · FR"
+        [value]="form().guarantorName"
+        (valueChange)="update('guarantorName', $event)"
+      />
+
+      <app-form-field
+        label="Nom et prénom du garant · AR"
+        direction="rtl"
+        [value]="form().guarantorNameAr"
+        (valueChange)="update('guarantorNameAr', $event)"
+      />
+
+      <app-form-field
+        label="CIN"
+        [value]="form().guarantorCin"
+        (valueChange)="update('guarantorCin', $event)"
+      />
+
+      <app-form-field
+        label="Téléphone"
+        type="tel"
+        [value]="form().guarantorPhone"
+        (valueChange)="update('guarantorPhone', $event)"
+      />
+
+      <app-form-field
+        label="Adresse · FR"
+        [value]="form().guarantorAddress"
+        (valueChange)="update('guarantorAddress', $event)"
+      />
+
+      <app-form-field
+        label="Adresse · AR"
+        direction="rtl"
+        [value]="form().guarantorAddressAr"
+        (valueChange)="update('guarantorAddressAr', $event)"
+      />
+
+      <div class="full-span guarantor-professional-fields">
+
+  <app-form-field
+    label="Profession"
+    [value]="form().guarantorProfession"
+    (valueChange)="update('guarantorProfession', $event)"
+  />
+
+  <app-form-field
+    label="Employeur"
+    [value]="form().guarantorEmployer"
+    (valueChange)="update('guarantorEmployer', $event)"
+  />
+
+  <app-form-field
+    label="Lieu de travail"
+    [value]="form().guarantorWorkplace"
+    (valueChange)="update('guarantorWorkplace', $event)"
+  />
+
+</div>
+
+      <div class="full-span">
+        <app-form-field
+          label="RIB"
+          [value]="form().guarantorRib"
+          (valueChange)="update('guarantorRib', $event)"
+        />
+      </div>
+
+      <!-- Ajouter un garant -->
+      <div class="full-span">
+        <app-button
+          label="Ajouter un garant"
+          variant="outline"
+          size="sm"
+          (clicked)="addGuarantor()"
+        >
+          <span button-icon>+</span>
+        </app-button>
+      </div>
+
+    } @else {
+
+      <div class="full-span">
+        <app-info-alert
+  type="info"
+  title="Information"
+  message="Aucun garant n'est requis pour ce type de financement."
+/>
+      </div>
+
+    }
+
+  </app-form-section>
+
+  <!-- Projets déjà garantis -->
+  <app-form-section
+  title="Projets déjà garantis par cette personne"
+  subtitle="Vérification du nombre de projets par garant (recherche par CIN)."
+  [columns]="1"
+>
+  <div class="table-scroll">
+   <app-data-table
+  [columns]="guarantorProjectsColumns"
+  [rows]="guarantorProjectsRows"
+  [enableSorting]="false"
+  emptyMessage="Aucun projet garanti trouvé"
+/>
+  </div>
+</app-form-section>
+}
+<!-- STEP 7 : DOCUMENTS -->
+
+@if (currentStep() === 7) {
+
+  <app-form-section
+    title="Documents"
+    subtitle="Pièces scannées enregistrées dans le dossier de partage du demandeur."
+    [columns]="1"
+  >
+
+    <!-- Alerte document non envoyé -->
+    @if (hasFailedFiles()) {
+      <div class="full-span">
+        <app-info-alert
+          type="warning"
+          title="Un fichier n'a pas pu être envoyé"
+          message="L'engagement du garant n'a pas été téléversé. Relancez l'envoi pour pouvoir soumettre le dossier."
+        />
+      </div>
+    }
+
+    <!-- Zone de téléversement -->
+    <div class="full-span upload-area">
+      <app-file-upload
+        (filesChange)="onFilesChange($event)"
+      />
+    </div>
+
+    <!-- Liste des documents -->
+    <div class="full-span">
+
+      <app-summary-header title="Fichiers du dossier" />
+
+      <div class="table-scroll">
+  <app-data-table
+    [columns]="documentsColumns"
+    [rows]="documentsRows()"
+    [enableSorting]="false"
+    emptyMessage="Aucun document ajouté pour le moment."
+  />
+</div>
+    </div>
+
+  </app-form-section>
+}
+
+
+<!-- STEP 8 : SUMMARY -->
+
+@if (currentStep() === 8) {
+
+  <!-- Alert -->
+  <div class="summary-alert">
+    <app-info-alert
+      type="info"
+      title="Vérifiez le dossier avant l'envoi"
+      message="Une fois soumis, le dossier est transmis à l'administrateur central pour étude. Vous pouvez encore modifier chaque section."
+    />
+  </div>
+
+  <!-- Summary card -->
+  <div class="summary-card">
+
+    <app-summary-header
+  title="Récapitulatif du dossier"
+  description="Toutes les informations saisies, en lecture seule."
+/>
+
+   <app-summary-section
+  title="Source de financement"
+  [columns]="3"
+  (edit)="goToStep(1)"
+>
+  <div class="summary-item">
+    <span>Source</span>
+    <strong>{{ summarySource() }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Campagne</span>
+    <strong>{{ form().campaign }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Ligne de financement</span>
+    <strong>{{ form().financingLine }}</strong>
+  </div>
+</app-summary-section>
+
+<app-summary-section
+  title="Identité du demandeur"
+  [columns]="3"
+  (edit)="goToStep(2)"
+>
+  <div class="summary-item">
+    <span>Nom et prénom · FR</span>
+    <strong>{{ form().firstName }} {{ form().lastName }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Nom et prénom · AR</span>
+    <strong class="arabic-value">{{ form().firstNameAr }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>CIN</span>
+    <strong>{{ form().cin }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Sexe</span>
+    <strong>{{ form().sex }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Date de naissance</span>
+    <strong>{{ form().birthDate | date:'dd/MM/yyyy' }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Téléphone</span>
+    <strong>{{ form().phone }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Gouvernorat</span>
+    <strong>{{ form().governorate }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Délégation</span>
+    <strong>{{ form().delegation }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Localité</span>
+    <strong>{{ form().locality }}</strong>
+  </div>
+</app-summary-section>
+
+<app-summary-section
+  title="Projet"
+  [columns]="3"
+  (edit)="goToStep(3)"
+>
+  <div class="summary-item">
+    <span>Titre · FR</span>
+    <strong>{{ form().projectTitle }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Titre · AR</span>
+    <strong class="arabic-value">{{ form().projectTitleAr }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Secteur d'activité</span>
+    <strong>{{ form().activitySector }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Spécialité</span>
+    <strong>{{ form().specialty }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Emplois prévus</span>
+    <strong>{{ form().expectedJobs }}</strong>
+  </div>
+</app-summary-section>
+
+<app-summary-section
+  title="Financement"
+  [columns]="3"
+  (edit)="goToStep(4)"
+>
+  <div class="summary-item">
+    <span>Montant demandé</span>
+    <strong>{{ formatAmount(amount()) }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Taux d'intérêt</span>
+    <strong>{{ form().interestRate }} %</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Répartition</span>
+    <strong>{{ summaryFunding() }}</strong>
+  </div>
+</app-summary-section>
+
+<app-summary-section
+  title="Remboursement"
+  [columns]="3"
+  (edit)="goToStep(5)"
+>
+  <div class="summary-item">
+    <span>Durée</span>
+    <strong>{{ summaryDuration() }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Premier mois</span>
+    <strong>{{ form().firstPaymentDate | date:'dd/MM/yyyy' }}</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Traites</span>
+    <strong>
+      {{ installmentCount() }} traites de {{ formatAmount(monthlyPayment()) }}
+    </strong>
+  </div>
+</app-summary-section>
+
+<app-summary-section
+  title="Garant"
+  [columns]="2"
+  (edit)="goToStep(6)"
+>
+  @if (form().hasGuarantor) {
+    <div class="summary-item">
+      <span>Nom et prénom</span>
+      <strong>{{ form().guarantorName }} · {{ form().guarantorNameAr }}</strong>
+    </div>
+
+    <div class="summary-item">
+      <span>CIN</span>
+      <strong>{{ form().guarantorCin }}</strong>
+    </div>
+
+    <div class="summary-item">
+      <span>Profession</span>
+      <strong>{{ form().guarantorProfession }}</strong>
+    </div>
+  } @else {
+    <div class="summary-item">
+      <span>Garant</span>
+      <strong>Aucun garant requis</strong>
+    </div>
+  }
+</app-summary-section>
+
+<app-summary-section
+  title="Documents"
+  [columns]="2"
+  (edit)="goToStep(7)"
+>
+  <div class="summary-item">
+    <span>Pièces jointes</span>
+    <strong>{{ sentDocumentsCount() }} documents envoyés</strong>
+  </div>
+
+  <div class="summary-item">
+    <span>Pièce en échec</span>
+
+    @if (failedDocuments().length) {
+      @for (file of failedDocuments(); track file.name) {
+        <strong>{{ file.name }}</strong>
+      }
+    } @else {
+      <strong>Aucune</strong>
+    }
+  </div>
+</app-summary-section>
+
+
+
+  </div>
+}
+
+
+    <!-- NAVIGATION -->
+
+<footer class="wizard-actions">
+
+  <div class="wizard-actions-left">
+    @if (currentStep() > 1) {
+      <app-button
+        label="Précédent"
+        variant="outline"
+        (clicked)="previousStep()"
+      />
+    }
+  </div>
+
+  <div class="wizard-actions-right">
+
+    <app-button
+      label="Enregistrer le brouillon"
+      variant="secondary"
+      (clicked)="saveDraft()"
+    />
+
+    @if (currentStep() < 8) {
+      <app-button
+        label="Suivant"
+        variant="primary"
+        (clicked)="nextStep()"
+      />
+    } @else {
+      <app-button
+        label="Soumettre le dossier"
+        variant="primary"
+        (clicked)="submitDossier()"
+      />
+    }
+
+  </div>
+</footer>
+
+  } @else {
+
+    <!-- CONFIRMATION -->
+
+    <header class="wizard-header">
+  <app-page-header
+    title="Dossier soumis"
+    description="Confirmation de l'envoi du dossier"
+  />
+</header>
+
+    <section class="submission-card">
+      <div class="submission-icon">✓</div>
+
+      <h2>Le dossier a été soumis</h2>
+
+      <p>Il est transmis à l'administrateur central pour étude.</p>
+
+      <span class="submission-reference">N° DOS-2026-0148</span>
+
+      <div class="next-actions">
+        <strong>Prochaines étapes</strong>
+        <p>1. Étude du dossier et rapport de l'étude terrain</p>
+        <p>2. Validation du montant final et de la répartition par source</p>
+        <p>3. Lancement de la phase de suivi du remboursement</p>
+      </div>
+
+      <div class="submission-buttons">
+        <app-button
+          label="Retour à la liste des demandeurs"
+          variant="primary"
+          (clicked)="cancel()"
+        />
+
+        <app-button
+          label="Saisir un nouveau dossier"
+          variant="outline"
+          (clicked)="newDossier()"
+        />
+      </div>
+    </section>
+  }
+
+</main>

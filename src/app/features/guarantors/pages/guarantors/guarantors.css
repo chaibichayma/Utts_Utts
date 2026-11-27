@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  color: #1f2b25;
+  font-family: inherit;
+}
+
+.guarantors-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 24px;
+  background: #f4f7f4;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.page-header app-page-header {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.page-header app-button {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ================================
+   CONTEXTE RÉGIONAL
+================================ */
+
+.page-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: #77837b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ================================
+   CARTES
+================================ */
+
+.content-card {
+  width: 100%;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e5eae6;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+}
+
+.filter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================================
+   RECHERCHE
+================================ */
+
+app-search-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ================================
+   FILTRES
+================================ */
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.filters-row app-readonly-field,
+.filters-row app-select-field {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+/* ================================
+   TABLEAU
+================================ */
+
+.table-card {
+  padding-bottom: 18px;
+}
+
+.table-heading {
+  margin-bottom: 18px;
+}
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table-wrapper app-data-table {
+  display: block;
+  min-width: 680px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .guarantors-page {
+    padding: 18px;
+  }
+
+  .filters-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .guarantors-page {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-header app-button {
+    width: 100%;
+  }
+
+  .content-card {
+    padding: 15px;
+  }
+
+  .filters-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .table-footer {
+    justify-content: center;
+  }
+
+  .table-wrapper app-data-table {
+    min-width: 600px;
+  }
+
+  .page-context {
+    font-size: 12px;
+  }
+}

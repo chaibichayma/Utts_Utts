@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 145px;
+  padding: 16px;
+  border: 1px solid #dce3de;
+  border-radius: 8px;
+  background: #fff;
+  color: #26332b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.choice-card:hover {
+  border-color: #8cae98;
+}
+
+.choice-card.selected {
+  border: 1px solid #285642;
+  background: #edf4ef;
+}
+
+.choice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.choice-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #cbd5ce;
+  border-radius: 50%;
+}
+
+.selected .choice-radio {
+  border-color: #285642;
+}
+
+.choice-radio span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #285642;
+}
+
+.choice-badge {
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: #e7f0ea;
+  color: #285642;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.choice-card strong {
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.choice-card p {
+  margin: 0;
+  color: #77817a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}

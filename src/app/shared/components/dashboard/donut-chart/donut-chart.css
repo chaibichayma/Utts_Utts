@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.donut-chart-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.donut-visual {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.donut-visual svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.donut-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  color: #26392e;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.donut-center span {
+  margin-top: 4px;
+  color: #849087;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.donut-legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.legend-label {
+  flex: 1;
+  overflow: hidden;
+  color: #56645a;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-item strong {
+  color: #35463b;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.empty-message {
+  color: #87928a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 450px) {
+  .donut-chart-layout {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .donut-legend {
+    width: 100%;
+  }
+}

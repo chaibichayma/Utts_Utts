@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.funding-sources-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #26342d;
+  min-width: 0;
+}
+
+/* Formulaire */
+
+.source-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field label {
+  color: #39473e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dce4df;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #35443a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #5b7a5a;
+  box-shadow: 0 0 0 2px rgb(91 122 90 / 10%);
+}
+
+.form-field input::placeholder {
+  color: #a0aaa3;
+  font-weight: 500;
+}
+
+/* Toggle */
+
+.active-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.active-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.toggle-track {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  border-radius: 20px;
+  background: #b8c2bb;
+  transition: background 0.2s;
+}
+
+.toggle-track::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+  transition: transform 0.2s;
+}
+
+.active-toggle input:checked + .toggle-track {
+  background: #285c43;
+}
+
+.active-toggle input:checked + .toggle-track::after {
+  transform: translateX(17px);
+}
+
+.active-toggle input:focus-visible + .toggle-track {
+  outline: 2px solid #5b7a5a;
+  outline-offset: 3px;
+}
+
+.toggle-label {
+  color: #35443a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Actions */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .three-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .two-columns,
+  .three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    gap: 14px;
+  }
+
+  .form-field label {
+    font-size: 13px;
+  }
+
+  .form-field input,
+  .form-field select {
+    height: 43px;
+    font-size: 13px;
+  }
+
+  .toggle-label {
+    font-size: 13px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

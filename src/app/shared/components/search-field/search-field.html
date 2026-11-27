@@ -1,0 +1,31 @@
+
+<div class="search-field">
+
+  <label>{{ label() }}</label>
+
+  <div class="search-controls">
+
+    <div class="input-wrapper">
+
+      <svg lucideSearch class="search-icon"></svg>
+
+      <input
+        type="text"
+        [value]="value()"
+        [placeholder]="placeholder()"
+        (input)="onInput($event)"
+        (keydown.enter)="onSearch()"
+      />
+
+    </div>
+
+    <app-button
+      [label]="buttonLabel()"
+      variant="primary"
+      size="md"
+      (clicked)="onSearch()"
+    />
+
+  </div>
+
+</div>

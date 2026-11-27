@@ -1,0 +1,16 @@
+<section class="app-card">
+  @if (title() || subtitle()) {
+    <header class="card-header">
+      @if (title()) {
+        <h2>{{ title() }}</h2>
+      }
+      @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+      }
+    </header>
+  }
+
+  <div class="card-content">
+    <ng-content />
+  </div>
+</section>

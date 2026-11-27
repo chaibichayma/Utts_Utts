@@ -1,0 +1,392 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   PAGE PRINCIPALE
+======================================== */
+
+.new-dossier-page {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.wizard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.wizard-header app-page-header {
+  flex: 1;
+  min-width: 0;
+}
+
+.wizard-header app-status-badge {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   GRILLE DU FORMULAIRE
+======================================== */
+
+.full-span {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.half-span {
+  grid-column: span 3;
+  min-width: 0;
+}
+
+.third-span {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+/* ========================================
+   CARTES DE CHOIX
+======================================== */
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ========================================
+   RÉPARTITION DU FINANCEMENT
+======================================== */
+
+.funding-distribution {
+  margin-top: 4px;
+}
+
+.allocation-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(120px, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.allocation-information {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.allocation-information strong {
+  color: #26332b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.allocation-information small {
+  color: #78837c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.allocation-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1ee;
+}
+
+.allocation-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #285642;
+  transition: width 0.3s ease;
+}
+
+/* ========================================
+   TABLEAUX
+======================================== */
+
+.table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.repayment-total {
+  margin: 14px 0 0;
+  color: #26332b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ========================================
+   GARANT
+======================================== */
+
+.guarantor-professional-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   NAVIGATION DU WIZARD
+======================================== */
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.wizard-actions-left {
+  display: flex;
+  align-items: center;
+}
+
+.wizard-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========================================
+   RÉCAPITULATIF
+======================================== */
+
+.summary-alert {
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eae6;
+  border-radius: 11px;
+  box-shadow: 0 3px 9px rgba(25, 45, 35, 0.08);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.summary-item span {
+  color: #78847d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.summary-item strong {
+  color: #26352e;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.arabic-value {
+  direction: rtl;
+  text-align: left;
+  align-self: flex-start;
+  width: 100%;
+}
+
+/* ========================================
+   DOCUMENTS
+======================================== */
+
+.upload-area {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CONFIRMATION DE SOUMISSION
+======================================== */
+
+.submission-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 22px;
+  border: 1px solid #e5e9e6;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 3px 9px rgba(30, 60, 43, 0.07);
+  text-align: center;
+}
+
+.submission-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e6f1e9;
+  color: #285642;
+  font-size: 25px;
+}
+
+.submission-card h2 {
+  margin: 14px 0 7px;
+  color: #26332b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.submission-card > p {
+  margin: 0;
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.submission-reference {
+  margin-top: 14px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #e6f1e9;
+  color: #287448;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.next-actions {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f7f8fa;
+  text-align: left;
+}
+
+.next-actions strong {
+  color: #26332b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.next-actions p {
+  margin: 10px 0 0;
+  color: #354139;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.submission-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .half-span {
+    grid-column: span 6;
+  }
+
+  .third-span {
+    grid-column: span 3;
+  }
+
+  .allocation-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .guarantor-professional-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .wizard-actions-right {
+    justify-content: stretch;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+
+  .submission-card {
+    padding: 26px 16px;
+  }
+
+  .submission-card h2 {
+    font-size: 18px;
+  }
+
+  .submission-card > p,
+  .next-actions p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .half-span,
+  .third-span {
+    grid-column: 1 / -1;
+  }
+
+  .guarantor-professional-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-item span {
+    font-size: 12px;
+  }
+
+  .summary-item strong {
+    font-size: 13px;
+  }
+}

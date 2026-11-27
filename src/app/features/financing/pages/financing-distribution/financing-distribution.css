@@ -1,0 +1,199 @@
+/* ================================
+   PAGE
+================================ */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  font-family: inherit;
+}
+
+.distribution-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 20px;
+  background: #f4f7f4;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.distribution-page > app-page-header {
+  display: block;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+/* ================================
+   FORM SECTION
+================================ */
+
+.distribution-page > app-form-section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ================================
+   FORM GRIDS
+================================ */
+
+.form-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 18px;
+  align-items: end;
+}
+
+.dossier-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.financing-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ================================
+   FORM COMPONENTS
+================================ */
+
+.form-grid app-select-field,
+.form-grid app-readonly-field,
+.form-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Pourcentage */
+
+.percentage-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+}
+
+.percentage-field app-form-field {
+  width: 100%;
+}
+
+.field-hint {
+  color: #89948d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ================================
+   TABLE CARD
+================================ */
+
+.distribution-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ================================
+   TABLE
+================================ */
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table-wrapper app-data-table {
+  display: block;
+  min-width: 550px;
+}
+
+/* ================================
+   WARNING / STATUS
+================================ */
+
+.distribution-warning {
+  margin: 16px 0 0;
+  color: #9a6b20;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.distribution-warning.complete {
+  color: #286342;
+  font-weight: 700;
+}
+
+/* ================================
+   ACTIONS
+================================ */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  margin: 2px 2px 14px;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.distribution-page > app-footer {
+  display: block;
+  width: 100%;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 850px) {
+  .distribution-page {
+    padding: 16px;
+  }
+
+  .financing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .distribution-page {
+    gap: 15px;
+    padding: 12px;
+  }
+
+  .dossier-grid,
+  .financing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    gap: 14px;
+  }
+
+  .field-hint,
+  .distribution-warning {
+    font-size: 13px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+}

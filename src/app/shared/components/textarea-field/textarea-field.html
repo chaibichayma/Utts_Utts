@@ -1,0 +1,18 @@
+<div class="textarea-field">
+  <label>
+    {{ label() }}
+    @if (required()) {
+      <span class="required-star">*</span>
+    }
+  </label>
+
+  <textarea
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    [readOnly]="readonly()"
+    [rows]="rows()"
+    [attr.dir]="direction()"
+    (input)="onChange($event)"
+  ></textarea>
+</div>

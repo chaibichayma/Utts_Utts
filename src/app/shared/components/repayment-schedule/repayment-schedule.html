@@ -1,0 +1,76 @@
+<div class="repayment-schedule">
+
+  <header class="schedule-header">
+    <div>
+      <h3>{{ title() }}</h3>
+      <p>{{ subtitle() }}</p>
+    </div>
+  </header>
+
+  <div class="table-scroll">
+
+    <table class="schedule-table">
+
+      <thead>
+        <tr>
+          <th>N° DE TRAITE</th>
+          <th>DATE</th>
+          <th>MONTANT</th>
+          <th>STATUT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (item of visibleInstallments; track item.number) {
+          <tr>
+            <td>
+              {{ item.number.toString().padStart(2, '0') }}
+            </td>
+
+            <td>{{ item.date }}</td>
+
+            <td class="amount">
+              {{ formatAmount(item.amount) }}
+            </td>
+
+            <td>
+              <span
+                class="installment-status"
+                [class.paid]="item.status === 'Réglée'"
+                [class.pending]="item.status !== 'Réglée'"
+              >
+                {{ item.status }}
+              </span>
+            </td>
+          </tr>
+        }
+
+        @if (remainingCount > 0) {
+          <tr class="remaining-row">
+            <td>…</td>
+            <td>{{ remainingCount }} traites supplémentaires</td>
+            <td colspan="2">—</td>
+          </tr>
+        }
+
+        @if (installments().length === 0) {
+          <tr>
+            <td colspan="4" class="empty-row">
+              Aucun échéancier disponible.
+            </td>
+          </tr>
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <footer class="schedule-footer">
+    <span>Total remboursable</span>
+    <strong>{{ formatAmount(totalAmount()) }}</strong>
+  </footer>
+
+</div>

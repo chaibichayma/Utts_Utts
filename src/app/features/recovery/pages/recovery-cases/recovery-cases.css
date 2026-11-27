@@ -1,0 +1,66 @@
+/* =========================================
+   PAGE PRINCIPALE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.recovery-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  color: #26342d;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.recovery-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .recovery-page {
+    gap: 15px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .recovery-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+}

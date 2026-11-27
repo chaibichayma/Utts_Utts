@@ -1,0 +1,35 @@
+
+<div class="file-upload">
+
+  <label class="upload-zone">
+    <input
+      type="file"
+      multiple
+      accept=".pdf,.jpg,.jpeg,.png"
+      (change)="addFiles($event)"
+    />
+
+    <span class="upload-icon">↑</span>
+    <strong>Glissez-déposez les pièces scannées ici</strong>
+    <p>PDF, JPG ou PNG · 10 Mo maximum par fichier</p>
+    <span class="browse-button">Parcourir les fichiers</span>
+  </label>
+
+  @if (files().length > 0) {
+    <div class="uploaded-files">
+      @for (file of files(); track file.name; let i = $index) {
+        <div class="uploaded-file">
+          <div>
+            <strong>{{ file.name }}</strong>
+            <small>{{ formatSize(file.size) }}</small>
+          </div>
+
+          <button type="button" (click)="removeFile(i)" aria-label="Supprimer">
+            ×
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+</div>

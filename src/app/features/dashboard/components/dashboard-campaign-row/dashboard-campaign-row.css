@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 1fr 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.campaign-name {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.campaign-name strong {
+  overflow: hidden;
+  color: #35443a;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.campaign-progress {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf1ed;
+}
+
+.campaign-progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: #5b7a5a;
+}
+
+.campaign-amount,
+.campaign-dossiers {
+  color: #69786f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campaign-rate {
+  color: #285c40;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .campaign-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 12px 0;
+  }
+
+  .campaign-name strong {
+    font-size: 13px;
+  }
+
+  .campaign-amount,
+  .campaign-dossiers,
+  .campaign-rate {
+    grid-row: 2;
+    font-size: 12px;
+  }
+}

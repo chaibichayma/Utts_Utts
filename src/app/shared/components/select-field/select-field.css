@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.select-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.select-field label {
+  display: block;
+  color: #35443a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.required {
+  color: #c83225;
+  margin-left: 3px;
+}
+
+.select-field select {
+  display: block;
+  width: 100%;
+  height: 46px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #dce4df;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26332b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.select-field select:focus {
+  border-color: #285642;
+  box-shadow: 0 0 0 2px rgba(40, 86, 66, 0.08);
+}
+
+.select-field select:disabled {
+  background: #f5f6f7;
+  color: #858f88;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .select-field label {
+    font-size: 13px;
+  }
+
+  .select-field select {
+    height: 44px;
+    font-size: 13px;
+  }
+}

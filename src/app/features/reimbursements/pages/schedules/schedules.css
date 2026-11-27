@@ -1,0 +1,79 @@
+/* =========================================
+   PAGE PRINCIPALE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.schedules-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  color: #26342d;
+}
+
+/* =========================================
+   FORMULAIRE
+========================================= */
+
+.schedule-form {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Composants réutilisables */
+
+.form-grid app-form-field,
+.form-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.schedule-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .three-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .three-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .schedule-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+}

@@ -1,0 +1,17 @@
+
+<section class="notification-group">
+
+  <h2 class="group-title">
+    {{ group().name }}
+  </h2>
+
+  <div class="group-items">
+    @for (item of group().items; track item.id) {
+      <app-notification-item
+        [item]="item"
+        (open)="onNotificationOpen($event)"
+      />
+    }
+  </div>
+
+</section>

@@ -1,0 +1,23 @@
+
+<header class="profile-header">
+  <div class="avatar">
+    {{ displayedInitials() }}
+  </div>
+
+  <div class="profile-information">
+    <h1>{{ name() }}</h1>
+
+    <p>
+      @if (cin()) {
+        CIN : {{ cin() }}
+      }
+
+      @if (cin() && subtitle()) {
+        ·
+      }
+
+      {{ subtitle() }}
+    </p>
+  </div>
+
+</header>

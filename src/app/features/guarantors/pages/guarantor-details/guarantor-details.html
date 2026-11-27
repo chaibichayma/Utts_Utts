@@ -1,0 +1,243 @@
+
+<main class="details-page">
+
+  <!-- EN-TÊTE -->
+  <header class="page-header">
+    <app-page-header
+  title="Fiche garant"
+  [description]="
+    guarantorName() +
+    ' · CIN ' + form().cin +
+    ' · Création et modification de la fiche'
+  "
+/>
+  </header>
+
+  <!-- IDENTITÉ -->
+  
+<section class="form-card">
+
+  <app-form-section
+  title="Identité"
+  subtitle="Les noms, prénoms, adresses et professions sont saisis en français et en arabe."
+  [columns]="3"
+  variant="plain"
+/>
+
+  <!-- CIN -->
+  <div class="form-grid three-columns">
+
+    <app-form-field
+      label="CIN"
+      type="text"
+      [value]="form().cin"
+      (valueChange)="updateField('cin', $event)"
+    />
+
+    <app-form-field
+      label="Date de délivrance du CIN"
+      type="date"
+      [value]="form().cinDeliveryDate"
+      (valueChange)="updateField('cinDeliveryDate', $event)"
+    />
+
+    <app-form-field
+      label="Lieu de délivrance"
+      type="text"
+      [value]="form().cinDeliveryPlace"
+      (valueChange)="updateField('cinDeliveryPlace', $event)"
+    />
+
+  </div>
+
+  <!-- Noms et prénoms -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Nom · FR"
+      type="text"
+      [value]="form().lastNameFr"
+      (valueChange)="updateField('lastNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Nom · AR"
+      type="text"
+      direction="rtl"
+      [value]="form().lastNameAr"
+      (valueChange)="updateField('lastNameAr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · FR"
+      type="text"
+      [value]="form().firstNameFr"
+      (valueChange)="updateField('firstNameFr', $event)"
+    />
+
+    <app-form-field
+      label="Prénom · AR"
+      type="text"
+      direction="rtl"
+      [value]="form().firstNameAr"
+      (valueChange)="updateField('firstNameAr', $event)"
+    />
+
+    <app-form-field
+      label="Date de naissance"
+      type="date"
+      [value]="form().birthDate"
+      (valueChange)="updateField('birthDate', $event)"
+    />
+
+    <app-form-field
+      label="Téléphone"
+      type="tel"
+      [value]="form().phone"
+      (valueChange)="updateField('phone', $event)"
+    />
+
+    <app-form-field
+      label="Adresse · FR"
+      type="text"
+      [value]="form().addressFr"
+      (valueChange)="updateField('addressFr', $event)"
+    />
+
+    <app-form-field
+      label="Adresse · AR"
+      type="text"
+      direction="rtl"
+      [value]="form().addressAr"
+      (valueChange)="updateField('addressAr', $event)"
+    />
+
+  </div>
+
+  <!-- Localisation -->
+  <div class="form-grid three-columns">
+
+    <app-select-field
+      label="Gouvernorat"
+      [options]="['Sfax', 'Sousse', 'Monastir', 'Tunis']"
+      [value]="form().governorate"
+      placeholder="Choisir un gouvernorat"
+      (valueChange)="updateField('governorate', $event)"
+    />
+
+    <app-select-field
+      label="Délégation"
+      [options]="['Sfax Ville', 'Sfax Sud', 'Sakiet Ezzit', 'Agareb']"
+      [value]="form().delegation"
+      placeholder="Choisir une délégation"
+      (valueChange)="updateField('delegation', $event)"
+    />
+
+    <app-select-field
+      label="Localité"
+      [options]="['Centre-ville', 'El Ain', 'Sakiet Ezzit']"
+      [value]="form().locality"
+      placeholder="Choisir une localité"
+      (valueChange)="updateField('locality', $event)"
+    />
+
+  </div>
+
+</section>
+
+
+ 
+<app-form-section
+  title="Situation professionnelle et bancaire"
+  subtitle="Informations qui garantissent le remboursement."
+  [columns]="2"
+>
+
+  <app-form-field
+    label="Profession · FR"
+    type="text"
+    [value]="form().professionFr"
+    (valueChange)="updateField('professionFr', $event)"
+  />
+
+  <app-form-field
+    label="Profession · AR"
+    type="text"
+    direction="rtl"
+    [value]="form().professionAr"
+    (valueChange)="updateField('professionAr', $event)"
+  />
+
+  <app-form-field
+    label="Employeur"
+    type="text"
+    [value]="form().employer"
+    (valueChange)="updateField('employer', $event)"
+  />
+
+  <app-form-field
+    label="Adresse du lieu de travail"
+    type="text"
+    [value]="form().workplaceAddress"
+    (valueChange)="updateField('workplaceAddress', $event)"
+  />
+
+  <app-form-field
+    label="Numéro de compte"
+    type="text"
+    [value]="form().bankAccount"
+    (valueChange)="updateField('bankAccount', $event)"
+  />
+
+  <app-form-field
+    label="Numéro de sécurité sociale"
+    type="text"
+    [value]="form().socialSecurityNumber"
+    (valueChange)="updateField('socialSecurityNumber', $event)"
+  />
+
+</app-form-section>
+
+
+  <!-- DOSSIERS GARANTIS -->
+  <section class="form-card dossiers-card">
+
+  <app-form-section
+    title="Dossiers garantis"
+    subtitle="Projets garantis par cette personne, avec la date d'engagement."
+    [columns]="1"
+    variant="plain"
+  />
+
+  <div class="table-wrapper">
+    <app-data-table
+      [columns]="dossierColumns"
+      [rows]="dossiers()"
+      emptyMessage="Aucun dossier garanti par cette personne"
+      [enableSorting]="false"
+    />
+  </div>
+
+</section>
+
+  <!-- ACTIONS -->
+  <div class="form-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer les modifications"
+      variant="primary"
+      size="md"
+      (clicked)="save()"
+    />
+
+  </div>
+
+
+</main>

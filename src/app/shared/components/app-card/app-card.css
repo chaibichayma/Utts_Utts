@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.app-card {
+  width: 100%;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e8ede9;
+  border-radius: 10px;
+  box-shadow: 0 3px 9px rgba(26, 54, 39, .07);
+}
+
+.card-header {
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  margin: 0;
+  color: #202b25;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.card-header p {
+  margin: 6px 0 0;
+  color: #77817a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-content {
+  min-width: 0;
+}

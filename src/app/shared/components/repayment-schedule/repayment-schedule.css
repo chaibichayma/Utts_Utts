@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.repayment-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule-header h3 {
+  margin: 0;
+  color: #26332b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.schedule-header p {
+  margin: 6px 0 0;
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e9e6;
+  border-radius: 8px;
+}
+
+.schedule-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  background: white;
+  text-align: left;
+}
+
+.schedule-table th {
+  padding: 13px 12px;
+  background: #f6f7f8;
+  color: #69746d;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: 13px 12px;
+  border-top: 1px solid #e9ecef;
+  color: #354139;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.schedule-table .amount {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.installment-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.installment-status.paid {
+  background: #e6f1e9;
+  color: #287448;
+}
+
+.installment-status.pending {
+  background: #e5f1f7;
+  color: #28739a;
+}
+
+.remaining-row td {
+  color: #78837c;
+  font-weight: 600;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 24px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+.schedule-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e8ede9;
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.schedule-footer strong {
+  color: #285642;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .schedule-header h3 {
+    font-size: 16px;
+  }
+
+  .schedule-header p {
+    font-size: 13px;
+  }
+
+  .schedule-table th {
+    font-size: 12px;
+  }
+
+  .schedule-table td {
+    font-size: 13px;
+  }
+}

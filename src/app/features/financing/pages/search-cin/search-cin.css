@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.result-section {
+  margin-top: 18px;
+}
+
+.person-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.person-information {
+  min-width: 0;
+}
+
+.person-information h3 {
+  margin: 0;
+  color: #26332b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.person-information p {
+  margin: 6px 0 0;
+  color: #768179;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.result-count {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #e6f1e9;
+  color: #39744f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.person-contact {
+  margin: 16px 0;
+  color: #77817a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.result-section h4 {
+  margin: 0 0 12px;
+  color: #26332b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.guarantor-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 14px;
+}
+
+.guarantor-summary strong {
+  color: #27342c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.guarantor-summary span {
+  color: #77817a;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.validation-message {
+  margin: 14px 0 0;
+  color: #b45309;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .person-header,
+  .guarantor-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .person-information h3 {
+    font-size: 16px;
+  }
+
+  .person-information p,
+  .person-contact {
+    font-size: 13px;
+  }
+
+  .guarantor-summary span {
+    font-size: 12px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .result-count {
+    align-self: flex-start;
+    font-size: 12px;
+  }
+
+  .validation-message {
+    font-size: 13px;
+  }
+}

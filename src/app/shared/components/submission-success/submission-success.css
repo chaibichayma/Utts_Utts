@@ -1,0 +1,168 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 20px;
+}
+
+.success-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.success-title {
+  margin: 0 0 12px;
+  color: #344054;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.success-description {
+  max-width: 480px;
+  margin: 0;
+  color: #667085;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.reference-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px dashed #a8c49a;
+  border-radius: 10px;
+  background: #f7faf6;
+}
+
+.reference-label {
+  color: #667085;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reference-value {
+  color: #5b7a5a;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.next-steps {
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.next-steps h3 {
+  margin: 0 0 18px;
+  color: #344054;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eaf3e8;
+  color: #5b7a5a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.step-content strong {
+  color: #344054;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.step-content p {
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+@media (max-width: 576px) {
+  .success-container {
+    padding: 28px 16px;
+  }
+
+  .success-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .success-title {
+    font-size: 23px;
+  }
+
+  .success-description {
+    font-size: 14px;
+  }
+
+  .reference-value {
+    font-size: 20px;
+  }
+
+  .next-steps h3 {
+    font-size: 17px;
+  }
+
+  .step-content strong {
+    font-size: 14px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+  }
+
+  .success-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,60 @@
+
+<header class="topbar">
+
+  <div class="topbar-left">
+
+    <button type="button" class="icon-button" aria-label="Menu">
+      <svg lucideIcon="panel-left"></svg>
+    </button>
+
+    <button type="button" class="icon-button" aria-label="Favoris">
+      <svg lucideIcon="star"></svg>
+    </button>
+
+    <div class="breadcrumb">
+      {{ breadcrumb() }}
+    </div>
+
+  </div>
+
+  <div class="topbar-right">
+
+    <label class="global-search">
+      <svg lucideIcon="search"></svg>
+      <input
+        type="search"
+        placeholder="Rechercher"
+        aria-label="Recherche globale"
+      />
+    </label>
+
+    <button type="button" class="icon-button" aria-label="Thème">
+      <svg lucideIcon="sun"></svg>
+    </button>
+
+    <button type="button" class="icon-button" aria-label="Historique">
+      <svg lucideIcon="history"></svg>
+    </button>
+
+    <button
+      type="button"
+      class="icon-button notification-button"
+      aria-label="Notifications"
+    >
+      <svg lucideIcon="bell"></svg>
+      <span class="notification-dot"></span>
+    </button>
+
+    <button class="profile-button" type="button">
+      <span class="avatar">FA</span>
+
+      <span class="profile-info">
+        <strong>Foulen ben foulen</strong>
+        <small>Administrateur</small>
+      </span>
+    </button>
+
+  </div>
+
+</header>
+

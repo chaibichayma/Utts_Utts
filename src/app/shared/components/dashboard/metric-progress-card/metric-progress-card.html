@@ -1,0 +1,43 @@
+
+<article class="metric-card">
+
+  <header class="metric-header">
+
+    <div>
+      <h3>{{ title() }}</h3>
+
+      @if (description()) {
+        <p>{{ description() }}</p>
+      }
+    </div>
+
+    @if (arabicLabel()) {
+      <span class="arabic-label" dir="rtl">
+        {{ arabicLabel() }}
+      </span>
+    }
+
+  </header>
+
+  <div class="metric-value">
+    {{ value() }}
+  </div>
+
+  @if (target()) {
+    <p class="metric-target">{{ target() }}</p>
+  }
+
+  <div class="progress-information">
+    <span>{{ progressLabel() }}</span>
+    <strong>{{ safePercentage() }} %</strong>
+  </div>
+
+  <div class="progress-track">
+    <div
+      class="progress-fill"
+      [style.width.%]="safePercentage()"
+      [style.background]="color()"
+    ></div>
+  </div>
+
+</article>

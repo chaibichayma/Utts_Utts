@@ -1,0 +1,85 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.search-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #26332b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dce3de;
+  border-radius: 7px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.input-wrapper:focus-within {
+  border-color: #285642;
+  box-shadow: 0 0 0 2px rgba(40, 86, 66, .08);
+}
+
+.search-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #285642;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-left: 9px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #26332b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-wrapper input::placeholder {
+  color: #98a29b;
+  font-weight: 500;
+}
+
+app-button {
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .search-controls {
+    gap: 7px;
+  }
+
+  .input-wrapper {
+    height: 42px;
+  }
+
+  .search-field label {
+    font-size: 13px;
+  }
+
+  .input-wrapper input {
+    font-size: 13px;
+  }
+}

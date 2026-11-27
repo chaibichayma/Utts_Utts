@@ -1,0 +1,55 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Statuts existants */
+.success {
+  background: #e4f1e8;
+  color: #39744f;
+}
+
+.warning {
+  background: #fff1d9;
+  color: #a66a13;
+}
+
+.neutral {
+  background: #e9efeb;
+  color: #52635a;
+}
+
+.default {
+  background: #f0f1f2;
+  color: #606a63;
+}
+
+.status-badge.pink {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+/* Suivi */
+.followed {
+  background: #e8f1eb;
+  color: #39845a;
+}
+
+/* Envoyé */
+.sent {
+  background: #e5f0e9;
+  color: #348357;
+}
+
+/* Échec */
+.failed {
+  background: #fceae8;
+  color: #d94336;
+}

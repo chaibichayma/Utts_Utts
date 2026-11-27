@@ -1,0 +1,161 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: #1f2b25;
+}
+
+.beneficiaries-page {
+  min-height: 100%;
+  padding: 24px;
+  background: #f4f7f4;
+  font-family: inherit;
+}
+
+/* En-tête */
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.page-heading app-page-header {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Contexte régional */
+
+.page-context {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 14px;
+  margin-bottom: 22px;
+}
+
+.page-context app-status-badge,
+.page-context app-info-note {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* Cartes */
+
+.content-card {
+  padding: 22px;
+  border: 1px solid #e5eae6;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+}
+
+.filter-card {
+  margin-bottom: 22px;
+}
+
+/* Recherche */
+
+app-search-field {
+  display: block;
+}
+
+/* Filtres */
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.filters-row app-readonly-field,
+.filters-row app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tableau */
+
+.table-card {
+  padding-bottom: 18px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+app-data-table {
+  display: block;
+  min-width: 680px;
+}
+
+/* Pagination */
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 46px;
+  margin-top: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .beneficiaries-page {
+    padding: 18px;
+  }
+
+  .filters-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-row app-readonly-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 750px) {
+  .page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .beneficiaries-page {
+    padding: 12px;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+
+  .filters-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .filters-row app-readonly-field {
+    grid-column: auto;
+  }
+
+  .table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

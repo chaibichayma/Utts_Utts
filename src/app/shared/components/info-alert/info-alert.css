@@ -1,0 +1,87 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.info-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+
+.alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alert-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.alert-content strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.alert-content p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* WARNING */
+.info-alert.warning {
+  background: #fff3df;
+  color: #a65b00;
+}
+
+.warning .alert-icon {
+  color: #c87513;
+}
+
+/* SUCCESS */
+.info-alert.success {
+  background: #eaf6ed;
+  color: #287443;
+}
+
+.success .alert-icon {
+  color: #31945a;
+}
+
+/* ERROR */
+.info-alert.error {
+  background: #fff0ef;
+  color: #b83c35;
+}
+
+.error .alert-icon {
+  color: #d64b43;
+}
+
+/* INFO */
+.info-alert.info {
+  background: #edf4ff;
+  color: #3565a0;
+}
+
+.info .alert-icon {
+  color: #477fc0;
+}

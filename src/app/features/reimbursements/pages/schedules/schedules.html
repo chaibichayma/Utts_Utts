@@ -1,0 +1,85 @@
+
+<div class="schedules-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Échéanciers"
+    description="9.1 - Génération et consultation de l'échéancier d'un dossier."
+  />
+
+  <!-- Formulaire de génération -->
+  <app-card
+    title="Générer l'échéancier"
+    subtitle="Le montant de chaque échéance est calculé à partir du montant remboursable."
+  >
+
+    <div class="schedule-form">
+
+  <div class="form-grid three-columns">
+
+    <!-- Dossier -->
+    <app-select-field
+      label="Dossier de financement"
+      [value]="selectedDossierId().toString()"
+      [options]="dossiers().map(d => d.id.toString())"
+      (valueChange)="updateDossierValue($event)"
+    />
+
+    <!-- Nombre d'échéances -->
+    <app-form-field
+      label="Nombre d'échéances"
+      type="number"
+      [value]="installmentCount().toString()"
+      placeholder="Ex. : 12"
+      (valueChange)="updateInstallmentCountValue($event)"
+    />
+
+    <!-- Premier mois -->
+    <app-form-field
+      label="Premier mois de remboursement"
+      type="date"
+      [value]="firstRepaymentMonth()"
+      (valueChange)="updateFirstMonthValue($event)"
+    />
+
+  </div>
+
+</div>
+
+  </app-card>
+
+  <!-- Échéancier généré -->
+  <app-card
+    [title]="'Échéancier du dossier ' + selectedDossier().reference"
+    [subtitle]="scheduleSubtitle()"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="installments().slice(0, 6)"
+      [enableSorting]="false"
+      emptyMessage="Aucune échéance disponible."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="schedule-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Générer l'échéancier"
+      variant="primary"
+      size="md"
+      (clicked)="generateSchedule()"
+    />
+
+  </div>
+
+</div>

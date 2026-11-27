@@ -1,0 +1,33 @@
+
+<div class="pagination">
+
+  <span class="pagination-info">
+    {{ startItem() }}–{{ endItem() }}
+    sur {{ totalItems() }} éléments
+  </span>
+
+  <div class="pagination-controls">
+
+    <button
+      type="button"
+      [disabled]="currentPage() <= 1"
+      (click)="previous()"
+    >
+      ← Précédent
+    </button>
+
+    <span class="page-number">
+      {{ currentPage() }} / {{ totalPages() }}
+    </span>
+
+    <button
+      type="button"
+      [disabled]="currentPage() >= totalPages()"
+      (click)="next()"
+    >
+      Suivant →
+    </button>
+
+  </div>
+
+</div>

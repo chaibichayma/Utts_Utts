@@ -1,0 +1,15 @@
+
+<div class="info-alert" [class]=" 'info-alert ' + type()">
+
+  @if (showIcon()) {
+    <div class="alert-icon">
+      <svg lucideTriangleAlert></svg>
+    </div>
+  }
+
+  <div class="alert-content">
+    <strong>{{ title() }}</strong>
+    <p>{{ message() }}</p>
+  </div>
+
+</div>

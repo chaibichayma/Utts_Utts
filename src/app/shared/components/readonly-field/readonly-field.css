@@ -1,0 +1,202 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Conteneur principal */
+
+.readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.readonly-field.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Label */
+
+.readonly-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.readonly-label label {
+  color: #35443a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.readonly-label span {
+  color: #9aa49d;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Champ */
+
+.readonly-control {
+  position: relative;
+  width: 100%;
+}
+
+.readonly-control input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 40px 0 12px;
+  border: 1px solid #dce4df;
+  border-radius: 8px;
+  outline: none;
+  background: #f5f6f7;
+  color: #858f88;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+  cursor: not-allowed;
+}
+
+/* Cadenas */
+
+.lock-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #89928c;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lock-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Direction arabe */
+
+.readonly-field.rtl .readonly-control input {
+  padding: 0 12px 0 40px;
+  direction: rtl;
+  text-align: right;
+}
+
+.readonly-field.rtl .lock-icon {
+  right: auto;
+  left: 12px;
+}
+
+/* ===================================
+   GRANDE VARIANTE : SIZE LG
+=================================== */
+
+.readonly-field.large {
+  gap: 16px;
+}
+
+/* Grand label */
+
+.readonly-field.large .readonly-label label {
+  color: #26342d;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.readonly-field.large .readonly-label span {
+  color: #68736c;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Grand champ */
+
+.readonly-field.large .readonly-control input {
+  height: 86px;
+  padding: 0 65px 0 22px;
+  border: 2px solid #d9dce3;
+  border-radius: 20px;
+  background: #f7f7f9;
+  color: #69736e;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+/* Grand cadenas */
+
+.readonly-field.large .lock-icon {
+  right: 25px;
+}
+
+.readonly-field.large .lock-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.5;
+}
+
+/* Grande variante RTL */
+
+.readonly-field.large.rtl .readonly-control input {
+  padding: 0 22px 0 65px;
+}
+
+.readonly-field.large.rtl .lock-icon {
+  right: auto;
+  left: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .readonly-label label {
+    font-size: 13px;
+  }
+
+  .readonly-control input {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .readonly-field.large .readonly-label label {
+    font-size: 17px;
+  }
+
+  .readonly-field.large .readonly-label span {
+    font-size: 13px;
+  }
+
+  .readonly-field.large .readonly-control input {
+    height: 65px;
+    padding: 0 48px 0 16px;
+    font-size: 22px;
+    border-radius: 14px;
+  }
+
+  .readonly-field.large .lock-icon {
+    right: 16px;
+  }
+
+  .readonly-field.large .lock-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .readonly-field.large.rtl .readonly-control input {
+    padding: 0 16px 0 48px;
+  }
+
+  .readonly-field.large.rtl .lock-icon {
+    right: auto;
+    left: 16px;
+  }
+}

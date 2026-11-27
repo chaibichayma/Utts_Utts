@@ -1,0 +1,52 @@
+<aside
+  class="sidebar"
+  [class.sidebar-collapsed]="collapsed()"
+>
+
+  <div class="sidebar-brand">
+
+    <img
+  src="/assets/logo_application.jpeg"
+  alt="Logo UTSS"
+  class="brand-logo"
+/>
+
+    @if (!collapsed()) {
+      <p class="brand-name">
+        Union Tunisienne de Solidarité Sociale
+      </p>
+    }
+
+  </div>
+
+  <nav class="sidebar-navigation" aria-label="Navigation principale">
+
+    @for (item of navigationItems; track item.label) {
+      <app-sidebar-item
+        [item]="item"
+        [collapsed]="collapsed()"
+      />
+    }
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <button
+      type="button"
+      class="collapse-button"
+      (click)="toggleSidebar()"
+      [attr.aria-label]="collapsed() ? 'Développer le menu' : 'Réduire le menu'"
+    >
+      <span class="collapse-arrow">
+        {{ collapsed() ? '›' : '‹' }}
+      </span>
+
+      @if (!collapsed()) {
+        <span>Réduire le menu</span>
+      }
+    </button>
+
+  </div>
+
+</aside>

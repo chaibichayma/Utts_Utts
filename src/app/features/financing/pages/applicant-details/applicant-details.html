@@ -1,0 +1,454 @@
+
+<main class="applicant-page">
+
+  @if (person(); as person) {
+
+    <!-- EN-TÊTE DU DEMANDEUR -->
+
+    <div class="breadcrumb">
+      Demandeurs / Dossier {{ person.dossier }}
+    </div>
+
+    <section class="applicant-heading">
+
+  <!-- IDENTITÉ + AVANCEMENT -->
+  <div class="profile-progress-row">
+
+    <app-profile-header
+      [name]="person.fullName"
+      [cin]="person.cin"
+      [subtitle]="person.governorate + ' · Artisanat 2026'"
+    />
+
+    <div class="file-progress">
+
+  <app-status-badge status="Suivi" />
+
+  <app-repayment-progress
+    [value]="45"
+    note="Avancement du dossier"
+  />
+
+</div>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="heading-actions">
+
+    <app-button
+      label="Envoyer un SMS de rappel"
+      variant="primary"
+      size="md"
+      (clicked)="sendReminderSms()"
+    />
+
+    <app-button
+      label="Changer le statut"
+      variant="primary"
+      size="md"
+      (clicked)="changeStatus()"
+    />
+
+    <app-button
+      label="Envoyer un huissier"
+      variant="danger"
+      size="md"
+      (clicked)="sendWarning()"
+    />
+
+  </div>
+
+  <!-- NOTE -->
+  <app-info-note
+    [message]="'Dossier fictif · Créé le 20 avril 2026 · Mis à jour le 17 octobre 2026 · Gouvernorat : ' + person.governorate"
+  />
+
+</section>
+
+
+    
+<!-- 1. IDENTITÉ -->
+
+<app-form-section
+  title="Identité"
+  subtitle="Informations personnelles et coordonnées du demandeur."
+  [columns]="1"
+>
+  <!-- Nom et prénom -->
+  <div class="identity-grid identity-grid-2">
+    <app-readonly-field
+      label="Nom · FR"
+      [value]="person.lastName || 'Gharbi'"
+    />
+
+    <app-readonly-field
+      label="Nom · AR"
+      [value]="person.lastNameAr || 'الغربي'"
+      direction="rtl"
+    />
+
+    <app-readonly-field
+      label="Prénom · FR"
+      [value]="person.firstName || 'Salma'"
+    />
+
+    <app-readonly-field
+      label="Prénom · AR"
+      [value]="person.firstNameAr || 'سلمى'"
+      direction="rtl"
+    />
+  </div>
+
+  <!-- Sexe, date de naissance et CIN -->
+  <div class="identity-grid identity-grid-3">
+    <app-readonly-field
+      label="Sexe"
+      [value]="person.sex || 'Féminin'"
+    />
+
+    <app-readonly-field
+      label="Date de naissance"
+      [value]="person.birthDate || '14/03/1991'"
+    />
+
+    <app-readonly-field
+      label="CIN"
+      [value]="person.cin"
+    />
+  </div>
+
+  <!-- Téléphone et email -->
+  <div class="identity-grid identity-grid-2">
+    <app-readonly-field
+      label="Téléphone"
+      [value]="person.phone"
+    />
+
+    <app-readonly-field
+      label="Email"
+      [value]="person.email || 'salma.gharbi@example.com'"
+    />
+  </div>
+
+  <!-- Adresses -->
+  <div class="identity-grid identity-grid-2">
+    <app-readonly-field
+      label="Adresse postale · FR"
+      [value]="person.address || '18 rue des Jasmins, 3021 Sakiet Ezzit'"
+    />
+
+    <app-readonly-field
+      label="Adresse postale · AR"
+      [value]="person.addressAr || '18 نهج الياسمين، 3021 ساقية الزيت'"
+      direction="rtl"
+    />
+  </div>
+
+  <!-- Gouvernorat, délégation et localité -->
+  <div class="identity-grid identity-grid-3">
+    <app-readonly-field
+      label="Gouvernorat"
+      [value]="person.governorate"
+    />
+
+    <app-readonly-field
+      label="Délégation"
+      [value]="person.delegation"
+    />
+
+    <app-readonly-field
+      label="Localité"
+      [value]="person.locality || 'Chihia'"
+    />
+  </div>
+
+</app-form-section>
+
+
+    <!-- 2. PROJET -->
+
+    <app-form-section
+      title="Projet"
+      subtitle="Campagne Artisanat 2026 · Démarrage de l'activité en mai 2026."
+      [columns]="2"
+    >
+      <app-readonly-field label="Titre du projet · FR" [value]="person.projectTitle || 'Atelier de tissage'" />
+      <app-readonly-field label="Titre du projet · AR" [value]="person.projectTitleAr || 'ورشة نسيج'" direction="rtl" />
+
+      <app-readonly-field label="Secteur d'activité · FR" [value]="person.activitySector || 'Artisanat'" />
+      <app-readonly-field label="Secteur d'activité · AR" [value]="person.activitySectorAr || 'الصناعات التقليدية'" direction="rtl" />
+
+      <app-readonly-field label="Spécialité · FR" [value]="person.specialty || 'Tissage traditionnel et articles décoratifs'" />
+      <app-readonly-field label="Spécialité · AR" [value]="person.specialtyAr || 'النسيج التقليدي ومواد الزينة'" direction="rtl" />
+
+      <div class="full-width subsection-title">
+        Champs spécifiques · Artisanat 2026
+      </div>
+
+      <app-readonly-field label="Savoir-faire et expérience · FR" [value]="person.experience || 'Tissage manuel · 8 ans d’expérience'" />
+      <app-readonly-field label="Savoir-faire et expérience · AR" [value]="person.experienceAr || 'النسيج اليدوي · خبرة 8 سنوات'" direction="rtl" />
+
+      <app-readonly-field label="Équipements à acquérir · FR" [value]="person.equipment || 'Deux métiers à tisser et matériel de finition'" />
+      <app-readonly-field label="Équipements à acquérir · AR" [value]="person.equipmentAr || 'نولان للنسيج ومعدات التشطيب'" direction="rtl" />
+
+      
+<app-readonly-field
+  label="Emplois prévus"
+  [value]="(person.expectedJobs ?? 2).toString()"
+/>
+
+      <app-readonly-field label="Surface de l'atelier" [value]="person.workshopSurface || '45 m²'" />
+    </app-form-section>
+
+    <!-- 3. FINANCEMENT -->
+
+    <app-form-section
+      title="Financement"
+      subtitle="Le montant alloué inclut une part remboursable et une subvention non remboursable."
+      [columns]="3"
+    >
+      <app-readonly-field
+        label="Montant alloué"
+        [value]="formatAmount(allocatedAmount)"
+      />
+
+      <app-readonly-field
+        label="Ligne de financement"
+        [value]="person.financingLine || 'Hybride'"
+      />
+
+      <app-readonly-field
+        label="Taux d'intérêt"
+        [value]="person.interestRate || '0 %'"
+      />
+
+      <div class="full-width">
+        <app-allocation-bar
+          title="Sources de financement · Total 100 %"
+          [items]="fundingSources"
+        />
+      </div>
+    </app-form-section>
+
+    
+<!-- 4. REMBOURSEMENT -->
+
+<app-form-section
+  title="Remboursement"
+  subtitle="L'échéancier porte uniquement sur les 8 400 DT remboursables. La subvention de 3 600 DT est exclue des traites."
+  [columns]="1"
+>
+
+  <!-- INDICATEURS -->
+  <div class="full-width repayment-stats">
+    <app-stats-summary
+      [items]="repaymentStats()"
+      [columns]="4"
+    />
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="full-width repayment-progress">
+    <app-progress-summary
+      label="Remboursement"
+      [percentage]="repaymentPercentage()"
+    />
+  </div>
+
+  <!-- INFORMATIONS DE REMBOURSEMENT -->
+  <div class="full-width repayment-fields">
+
+    <div class="repayment-grid repayment-grid-4">
+      <app-readonly-field
+        label="Durée"
+        value="2 ans et 0 mois"
+      />
+
+      <app-readonly-field
+        label="Premier mois"
+        value="Mai 2026"
+      />
+
+      <app-readonly-field
+        label="Nombre de traites"
+        value="24"
+      />
+
+      <app-readonly-field
+        label="Montant par traite"
+        value="350 DT"
+      />
+    </div>
+
+    <div class="repayment-grid repayment-grid-2">
+      <app-readonly-field
+        label="Prochaine échéance"
+        value="01/11/2026 · 350 DT"
+      />
+
+      <app-readonly-field
+        label="Dernière échéance"
+        value="01/04/2028"
+      />
+    </div>
+
+  </div>
+
+  <!-- TABLEAU DES ÉCHÉANCES -->
+  <div class="full-width installment-section">
+
+    <h3>Échéancier · 24 traites</h3>
+
+    <div class="table-wrapper">
+
+  <app-data-table
+    [columns]="installmentColumns"
+    [rows]="installmentTableRows()"
+    [enableSorting]="false"
+    emptyMessage="Aucune traite disponible"
+  />
+
+</div>
+<app-data-table-pagination
+    [totalItems]="installments.length"
+    [pageSize]="pageSize"
+    [currentPage]="currentPage()"
+    (pageChange)="onPageChange($event)"
+  />
+
+  </div>
+
+
+</app-form-section>
+
+    <!-- 5. GARANT -->
+
+    <app-form-section
+      title="Garant"
+      subtitle="Engagement sur la part remboursable de 8 400 DT."
+      [columns]="2"
+    >
+      <app-readonly-field label="Nom et prénom · FR" [value]="person.guarantorName || 'Youssef Gharbi'" />
+      <app-readonly-field label="Nom et prénom · AR" [value]="person.guarantorNameAr || 'يوسف الغربي'" direction="rtl" />
+
+      <app-readonly-field label="CIN" [value]="person.guarantorCin || '08361495'" />
+      <app-readonly-field label="Téléphone" [value]="person.guarantorPhone || '+216 98 430 715'" />
+
+      <app-readonly-field label="Adresse · FR" [value]="person.guarantorAddress || '42 avenue de la Liberté, 3021 Sakiet Ezzit'" />
+      <app-readonly-field label="Adresse · AR" [value]="person.guarantorAddressAr || '42 شارع الحرية، 3021 ساقية الزيت'" direction="rtl" />
+
+      <app-readonly-field label="Profession · FR" [value]="person.guarantorProfession || 'Technicien de maintenance'" />
+      <app-readonly-field label="Profession · AR" [value]="person.guarantorProfessionAr || 'فني صيانة'" direction="rtl" />
+
+      <app-readonly-field label="Employeur · FR" [value]="person.guarantorEmployer || 'Société des équipements du Sahel'" />
+      <app-readonly-field label="Employeur · AR" [value]="person.guarantorEmployerAr || 'شركة تجهيزات الساحل'" direction="rtl" />
+
+      <div class="full-width">
+        <app-readonly-field label="RIB" [value]="person.guarantorRib || '10 001 1234567890123 45'" />
+      </div>
+    </app-form-section>
+
+    <!-- 6. SUIVI TERRAIN -->
+
+    <app-form-section
+      title="Suivi terrain"
+      subtitle="2 visites effectuées · 1 visite planifiée · Référente : Meriem Ben Amor / مريم بن عمر"
+      [columns]="2"
+    >
+      <div class="full-width field-progress-header">
+        <div>
+          <strong>Avancement de la réalisation · {{ fieldProgress }} %</strong>
+          <p>Installation en cours / التركيب جارٍ</p>
+        </div>
+
+        <app-progress-summary
+          label="Avancement terrain"
+          [percentage]="fieldProgress"
+        />
+      </div>
+
+      <div class="full-width visits-list">
+        @for (visit of fieldVisits; track visit.date) {
+          <div class="visit-row">
+            <strong>{{ visit.date }}</strong>
+            <span>{{ visit.description }}</span>
+            <span class="arabic-text" dir="rtl">{{ visit.descriptionAr }}</span>
+
+            <span
+              class="visit-status"
+              [class.completed]="visit.status === 'Effectuée'"
+              [class.scheduled]="visit.status === 'Planifiée'"
+            >
+              {{ visit.status }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <app-readonly-field
+        label="Constat de terrain · FR"
+        value="Deux métiers installés. Finitions et formation à poursuivre."
+      />
+
+      <app-readonly-field
+        label="Constat de terrain · AR"
+        value="تم تركيب نولين. تتواصل أعمال التشطيب والتكوين."
+        direction="rtl"
+      />
+    </app-form-section>
+
+    <!-- 7. DOCUMENTS -->
+
+    <app-form-section
+      title="Documents"
+      subtitle="6 pièces scannées · Dossier de financement et justificatifs."
+      [columns]="1"
+    >
+      <div class="full-width documents-list">
+        @for (document of documents; track document.title) {
+          <div class="document-row">
+            <div class="document-main">
+              <strong>{{ document.title }}</strong>
+              <small>{{ document.details }}</small>
+            </div>
+
+            <span class="document-arabic" dir="rtl">
+              {{ document.titleAr }}
+            </span>
+
+            <div class="document-action">
+              <small>Ajouté le {{ document.date }}</small>
+              <button type="button" (click)="viewDocument(document)">
+                Consulter ↗
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </app-form-section>
+
+    <app-info-note
+  message="Données et identités fictives de démonstration · Aucun envoi de SMS ni acte de recouvrement n'est déclenché."
+/>
+
+  } @else {
+
+    <div class="not-found">
+  <app-empty-state
+    title="Demandeur introuvable"
+    [description]="'Aucun demandeur n’est associé au CIN ' + cin + '.'"
+    icon="user-search"
+  />
+
+  <app-button
+    label="Retour à la recherche"
+    variant="primary"
+    size="md"
+    (clicked)="goBack()"
+  />
+</div>
+
+  }
+
+</main>

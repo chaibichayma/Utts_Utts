@@ -1,0 +1,39 @@
+<footer class="wizard-actions">
+
+  <div class="wizard-actions-left">
+    @if (currentStep() > 1) {
+      <app-button
+        label="Précédent"
+        variant="outline"
+        (clicked)="previous.emit()"
+      />
+    }
+  </div>
+
+  <div class="wizard-actions-right">
+
+    <app-button
+      label="Enregistrer le brouillon"
+      variant="secondary"
+      (clicked)="saveDraft.emit()"
+    />
+
+    @if (currentStep() < totalSteps()) {
+      <app-button
+        label="Suivant"
+        variant="primary"
+        [disabled]="!canContinue()"
+        (clicked)="next.emit()"
+      />
+    } @else {
+      <app-button
+        label="Soumettre le dossier"
+        variant="primary"
+        [disabled]="!canContinue()"
+        (clicked)="submit.emit()"
+      />
+    }
+
+  </div>
+
+</footer>

@@ -1,0 +1,79 @@
+
+<div class="donut-chart-layout">
+
+  <div class="donut-visual">
+
+    <svg
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label="Graphique circulaire"
+    >
+
+      <circle
+        cx="60"
+        cy="60"
+        r="50"
+        fill="none"
+        stroke="#edf1ed"
+        [attr.stroke-width]="strokeWidth()"
+      />
+
+      @for (segment of segments(); track segment.label) {
+        <circle
+          cx="60"
+          cy="60"
+          r="50"
+          fill="none"
+          [attr.stroke]="segment.color"
+          [attr.stroke-width]="strokeWidth()"
+          [attr.stroke-dasharray]="segment.dashArray"
+          [attr.stroke-dashoffset]="segment.dashOffset"
+          stroke-linecap="butt"
+          transform="rotate(-90 60 60)"
+        />
+      }
+
+    </svg>
+
+    <div class="donut-center">
+      <strong>{{ centerValue() }}</strong>
+
+      @if (centerLabel()) {
+        <span>{{ centerLabel() }}</span>
+      }
+    </div>
+
+  </div>
+
+  <div class="donut-legend">
+
+    @for (segment of segments(); track segment.label) {
+      <div class="legend-item">
+
+        <span
+          class="legend-dot"
+          [style.background]="segment.color"
+        ></span>
+
+        <span class="legend-label">
+          {{ segment.label }}
+        </span>
+
+        <strong>
+          {{ formatPercentage(segment.percentage) }}
+        </strong>
+
+      </div>
+    }
+
+    @if (items().length === 0) {
+      <p class="empty-message">
+        Aucune donnée disponible.
+      </p>
+    }
+
+  </div>
+
+</div>

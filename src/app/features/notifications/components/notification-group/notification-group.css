@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.notification-group {
+  width: 100%;
+  min-width: 0;
+}
+
+.group-title {
+  margin: 0 0 11px;
+  color: #344139;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.group-items {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}

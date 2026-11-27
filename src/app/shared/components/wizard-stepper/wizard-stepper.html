@@ -1,0 +1,22 @@
+
+<div class="wizard-stepper">
+  @for (step of steps(); track step; let i = $index) {
+    <div
+      class="wizard-step"
+      [class.active]="currentStep() === i + 1"
+      [class.completed]="currentStep() > i + 1"
+    >
+      <div class="step-line"></div>
+
+      <div class="step-circle">
+        @if (currentStep() > i + 1) {
+          <span>✓</span>
+        } @else {
+          {{ i + 1 }}
+        }
+      </div>
+
+      <span class="step-label">{{ step }}</span>
+    </div>
+  }
+</div>

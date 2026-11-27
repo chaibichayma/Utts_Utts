@@ -1,0 +1,169 @@
+
+<div class="applicants-page">
+
+  <!-- PAGE HEADER -->
+
+  <div class="page-heading">
+  <app-page-header
+    title="Demandeurs"
+    description="Consultez et suivez les dossiers de votre gouvernorat."
+  />
+
+  <app-button
+    label="+ Nouveau demandeur"
+    variant="primary"
+    size="md"
+    (clicked)="newApplicant()"
+  />
+</div>
+
+  <!-- ACCESS INFORMATION -->
+
+  <div class="access-information">
+    <app-status-badge status="Gouvernorat : Sfax" />
+
+    <span>
+      Administrateur régional · Périmètre en lecture seule
+    </span>
+  </div>
+
+  <!-- SEARCH AND FILTERS -->
+
+  <section class="content-card search-card">
+
+    <app-summary-header
+  title="Rechercher et filtrer"
+  description="Recherchez par CIN ou nom, puis affinez les résultats."
+/>
+
+    <!-- REUSABLE SEARCH FIELD -->
+
+    <app-search-field
+      label="CIN ou nom du demandeur"
+      placeholder="Saisir un CIN ou un nom"
+      buttonLabel="Rechercher"
+      [value]="searchTerm()"
+      (valueChange)="updateSearch($event)"
+      (search)="updateSearch($event)"
+    />
+
+    <!-- STATUS FILTERS -->
+
+    <div class="status-filters">
+  <strong>Statut</strong>
+
+  @for (status of statuses; track status) {
+    <app-button
+      [label]="status"
+      variant="outline"
+      size="sm"
+      [active]="selectedStatus() === status"
+      (clicked)="selectStatus(status)"
+    />
+  }
+</div>
+
+    <!-- ADVANCED FILTERS -->
+
+    <div class="advanced-filters">
+
+    <app-readonly-field
+  label=""
+  value="Gouvernorat : Sfax · verrouillé"
+  hint=""
+  [showLock]="false"
+/>
+
+<app-select-field
+  label=""
+  placeholder="Campagne : toutes"
+  [value]="selectedCampaign()"
+  [options]="[
+    'Toutes',
+    'Artisanat 2026',
+    'Initiative 2026',
+    'Initiative 2025',
+    'Initiative 2024'
+  ]"
+  (valueChange)="selectedCampaign.set($event)"
+/>
+
+<app-select-field
+  label=""
+  placeholder="Source de financement : toutes"
+  [value]="selectedSource()"
+  [options]="[
+    'Toutes',
+    'BTS / UTSS',
+    'Fonds UTSS'
+  ]"
+  (valueChange)="selectedSource.set($event)"
+/>
+
+    </div>
+
+   <app-info-note
+  message="Périmètre régional · Lecture seule"
+/>
+
+  </section>
+
+  <!-- APPLICANTS TABLE -->
+
+  <section class="content-card results-card">
+
+    <app-summary-header
+  [title]="filteredApplicants().length + ' demandeurs'"
+  [description]="filteredApplicants().length + ' demandeurs · ' + recouvrementCount() + ' contentieux ouverts'"
+/>
+
+    @if (visibleApplicants().length > 0) {
+
+     <div class="table-scroll">
+
+  <!-- TABLEAU -->
+  <app-data-table
+    [columns]="applicantColumns"
+    [rows]="applicantTableRows()"
+    [sortKey]="applicantSortKey()"
+    [sortDirection]="applicantSortDirection()"
+    [rowClickable]="true"
+    (sortChange)="onSortChange($event)"
+    (rowAction)="openApplicantRow($event)"
+  />
+
+  <!-- PAGINATION SOUS LE TABLEAU -->
+ 
+
+</div>
+ <app-data-table-pagination
+    [totalItems]="filteredApplicants().length"
+    [pageSize]="pageSize"
+    [currentPage]="currentPage()"
+    (pageChange)="onPageChange($event)"
+  />
+      
+
+    } @else {
+
+      <!-- REUSABLE EMPTY STATE -->
+
+      <div class="empty-state-wrapper">
+        <app-empty-state
+          title="Aucun demandeur trouvé"
+          description="Aucun demandeur ne correspond à votre recherche ou aux filtres sélectionnés. Essayez de modifier vos critères."
+          icon="search-x"
+        />
+      </div>
+
+    }
+
+  </section>
+
+  <!-- PAGE FOOTER -->
+
+  <app-info-note
+  message="Données fictives de démonstration · Situation au 17 octobre 2026"
+/>
+
+</div>

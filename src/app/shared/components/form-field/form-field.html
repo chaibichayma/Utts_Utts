@@ -1,0 +1,33 @@
+
+<div class="form-field">
+  <label>
+    {{ label() }}
+    @if (required()) {
+      <span class="required-star">*</span>
+    }
+  </label>
+
+  @if (type() === 'select') {
+    <select
+      [value]="value()"
+      [disabled]="readonly()"
+      [required]="required()"
+      (change)="onChange($event)"
+    >
+      <option value="">Sélectionner</option>
+      @for (option of options(); track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  } @else {
+    <input
+      [type]="type()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [readonly]="readonly()"
+      [required]="required()"
+      [attr.dir]="direction()"
+      (input)="onChange($event)"
+    />
+  }
+</div>

@@ -1,0 +1,115 @@
+
+<div class="study-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Dossiers en étude"
+    description="6.1 - Dossiers à étudier, avec saisie du montant proposé."
+  />
+
+  <!-- Formulaire de montant proposé -->
+  <app-card
+    title="Montant proposé"
+    subtitle="Le montant proposé est conservé à côté du montant demandé."
+  >
+
+    <div class="study-form">
+
+  <!-- Première ligne -->
+  <div class="form-grid four-columns">
+
+    <app-select-field
+      label="Dossier de financement"
+      [value]="selectedDossierId().toString()"
+      [options]="dossiers().map(d => d.id.toString())"
+      (valueChange)="updateSelectedDossierValue($event)"
+    />
+
+    <app-readonly-field
+      label="Montant demandé"
+      [value]="formatAmount(selectedDossier().requestedAmount) + ' DT'"
+    />
+
+    <app-form-field
+      label="Montant proposé (DT)"
+      type="number"
+      placeholder="Saisir le montant"
+      [value]="proposedAmount().toString()"
+      (valueChange)="updateProposedAmountValue($event)"
+    />
+
+    <app-readonly-field
+      label="Étape"
+      value="Étude"
+    />
+
+  </div>
+
+  <!-- Deuxième ligne -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Commentaire - FR"
+      placeholder="Saisir un commentaire en français"
+      [value]="commentFr()"
+      (valueChange)="updateCommentFrValue($event)"
+    />
+
+    <app-form-field
+      label="Commentaire - AR"
+      placeholder="أدخل تعليقًا باللغة العربية"
+      [value]="commentAr()"
+      direction="rtl"
+      (valueChange)="updateCommentArValue($event)"
+    />
+
+  </div>
+
+  @if (savedMessage()) {
+    <p
+      class="form-feedback"
+      [class.error]="savedMessage().startsWith('Veuillez')"
+      role="status"
+    >
+      {{ savedMessage() }}
+    </p>
+  }
+
+</div>
+  </app-card>
+
+  <!-- Liste des dossiers -->
+  <app-card
+    title="Dossiers à étudier"
+    [subtitle]="dossierCount() + ' dossiers en attente d’étude.'"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="tableRows()"
+      [enableSorting]="false"
+      emptyMessage="Aucun dossier en attente d'étude."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="study-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le montant proposé"
+      variant="primary"
+      size="md"
+      (clicked)="saveProposedAmount()"
+    />
+
+  </div>
+
+</div>

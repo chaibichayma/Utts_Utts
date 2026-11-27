@@ -1,0 +1,888 @@
+
+/* =========================================
+   PAGE PRINCIPALE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0 0;
+  color: #26372d;
+  font-family: inherit;
+}
+
+/* =========================================
+   EN-TÊTE
+========================================= */
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  min-width: 0;
+}
+
+.dashboard-header app-page-header {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.current-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding-top: 8px;
+  color: #65736a;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
+
+.top-filters {
+  width: 100%;
+  max-width: 470px;
+  min-width: 0;
+}
+
+.analysis-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-width: 0;
+}
+
+.analysis-toolbar > div:first-child {
+  min-width: 0;
+}
+
+.analysis-toolbar h2 {
+  margin: 0 0 5px;
+  color: #34443a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.analysis-toolbar p {
+  margin: 0;
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.analysis-filters {
+  width: min(380px, 100%);
+  min-width: 0;
+}
+
+/* =========================================
+   KPI
+========================================= */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+/* =========================================
+   TITRES DE SECTIONS
+========================================= */
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.section-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0effb;
+  color: #57518a;
+  font-size: 19px;
+}
+
+.section-title > div:last-of-type {
+  min-width: 0;
+}
+
+.section-title h2,
+.financial-heading h2 {
+  margin: 0 0 4px;
+  color: #34443a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-title p,
+.financial-heading p {
+  margin: 0;
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section-arabic {
+  margin-left: auto;
+  color: #8a958d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   GRAPHIQUES
+========================================= */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.charts-grid app-chart-card {
+  display: block;
+  min-width: 0;
+}
+
+/* =========================================
+   LISTE DES CAMPAGNES
+========================================= */
+
+.campaign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-table-header,
+.campaign-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.8fr 0.35fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.campaign-table-header {
+  padding: 10px;
+  border-radius: 7px;
+  background: #f5f7f5;
+  color: #68756c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.campaign-row {
+  color: #58665d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campaign-name {
+  min-width: 0;
+  color: #34443a;
+  font-weight: 700;
+}
+
+.campaign-row > span,
+.campaign-row > strong {
+  white-space: nowrap;
+}
+
+.campaign-row > strong {
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.campaign-progress {
+  width: 100%;
+  height: 6px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf1ed;
+}
+
+.campaign-progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: #285c40;
+}
+
+/* =========================================
+   INDICATEURS FINANCIERS
+========================================= */
+
+.financial-section {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e4eae5;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(20 45 30 / 4%);
+}
+
+.financial-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.financial-period {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 15px;
+  background: #e9f2f7;
+  color: #39718d;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.financial-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.financial-grid app-metric-progress-card {
+  display: block;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* =========================================
+   REMBOURSEMENTS
+========================================= */
+
+.campaign-repayments {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.repayment-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.repayment-heading h3 {
+  margin: 0;
+  color: #34443a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.repayment-heading span {
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.total-repaid {
+  margin: -5px 0 0;
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.repayment-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.repayment-row-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.repayment-row-heading strong {
+  color: #34443a;
+  font-weight: 700;
+}
+
+.repayment-row-heading span {
+  color: #748078;
+}
+
+.repayment-row-heading b {
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.repayment-track,
+.overall-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf1ed;
+}
+
+.repayment-track div,
+.overall-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: #285c40;
+}
+
+/* =========================================
+   REMBOURSEMENT GLOBAL
+========================================= */
+
+.overall-repayment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 11px;
+  border-radius: 9px;
+  background: #e9f2ec;
+}
+
+.overall-circle {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #315f43;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.overall-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.overall-content strong {
+  color: #34443a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.overall-content small {
+  color: #748078;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.overall-repayment > span {
+  color: #748078;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ACTIVITÉS TERRAIN
+========================================= */
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.visits-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3e9e4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 9px rgb(30 55 40 / 7%);
+}
+
+/* En-tête des activités */
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  margin-bottom: 15px;
+}
+
+.activity-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.activity-icon.purple {
+  background: #f0effb;
+  color: #57518a;
+}
+
+.activity-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-heading h2 {
+  margin: 0 0 5px;
+  color: #293a30;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.activity-heading p {
+  margin: 0;
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.activity-arabic {
+  color: #89958c;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count-badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.warning-badge {
+  background: #fff3df;
+  color: #b77b26;
+}
+
+.danger-badge {
+  background: #fcebea;
+  color: #c34f44;
+}
+
+/* Tableau des visites */
+
+.visits-card app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Action planning */
+
+.planning-action {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0;
+}
+
+.planning-action app-button {
+  display: block;
+}
+
+/* =========================================
+   CHARGE TERRAIN
+========================================= */
+
+.field-workload {
+  padding: 14px;
+  border-radius: 10px;
+  background: #f7f7f9;
+}
+
+.field-workload h3 {
+  margin: 0 0 16px;
+  color: #34443a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.workload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workload-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.workload-item span {
+  color: #68756c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workload-item strong {
+  color: #293a30;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.workload-arabic {
+  grid-column: 3;
+  grid-row: 1;
+  color: #87928a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ACTIVITÉS À DROITE
+========================================= */
+
+.right-activities {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Carte des paiements */
+
+.payments-card {
+  display: block;
+  min-width: 0;
+}
+
+/* Liste des paiements */
+
+.payments-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.payment-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.payment-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff0fb;
+  color: #43516a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.payment-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.payment-information strong {
+  overflow: hidden;
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payment-information small {
+  color: #87928a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.payment-date {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-date.danger {
+  background: #fcebea;
+  color: #c34f44;
+}
+
+.payment-date.warning {
+  background: #fff3df;
+  color: #b77b26;
+}
+
+.payment-date.info {
+  background: #e8f2f8;
+  color: #39718d;
+}
+
+/* Action rappels */
+
+.reminder-action {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 15px;
+}
+
+/* =========================================
+   CARTES STATISTIQUES
+========================================= */
+
+.small-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 110px;
+  padding: 15px;
+  border: 1px solid #e4eae5;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(20 45 30 / 4%);
+}
+
+.small-stat-value {
+  margin: 7px 0 3px;
+  color: #26392e;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.small-stat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.small-stat-bottom strong {
+  color: #34443a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+app-footer {
+  display: block;
+  margin-top: 5px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .financial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 950px) {
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .right-activities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+
+  .payments-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 750px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analysis-filters {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .current-time {
+    padding-top: 0;
+    font-size: 12px;
+  }
+
+  .section-arabic {
+    display: none;
+  }
+
+  .financial-section {
+    padding: 14px;
+  }
+
+  .financial-heading {
+    flex-wrap: wrap;
+  }
+
+  .financial-period {
+    font-size: 11px;
+  }
+
+  .repayment-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .overall-repayment > span {
+    display: none;
+  }
+
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .right-activities {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .payments-card {
+    grid-column: auto;
+  }
+
+  .activity-arabic {
+    display: none;
+  }
+
+  .workload-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workload-arabic {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .campaign-table-header,
+  .campaign-row {
+    grid-template-columns: 1.2fr 1fr 0.5fr;
+  }
+
+  .campaign-table-header span:nth-child(3),
+  .campaign-row span:nth-child(3) {
+    display: none;
+  }
+
+  .campaign-row {
+    font-size: 12px;
+  }
+
+  .campaign-table-header {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campaign-table-header,
+  .campaign-row {
+    grid-template-columns: 1.2fr 1fr 0.5fr;
+    gap: 5px;
+  }
+
+  .overall-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .small-stat-value {
+    font-size: 25px;
+  }
+}

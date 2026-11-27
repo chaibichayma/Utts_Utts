@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.repayment-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 85%;
+  max-width: 500px;
+  min-width: 0;
+}
+
+/* Libellé à gauche et pourcentage à droite */
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.progress-label {
+  color: #66746c;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.progress-header strong {
+  color: #1d2b24;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Barre de progression */
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1ee;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #285642;
+  transition: width 0.3s ease;
+}
+
+/* Non applicable */
+
+.not-applicable {
+  color: #78837c;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .repayment-progress {
+    width: 100%;
+  }
+
+  .progress-label {
+    font-size: 13px;
+  }
+
+  .progress-header strong {
+    font-size: 14px;
+  }
+
+  .progress-track {
+    height: 8px;
+  }
+}

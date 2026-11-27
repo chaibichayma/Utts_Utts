@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 18px;
+  color: #7b857e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-footer nav {
+  display: flex;
+  gap: 18px;
+}
+
+.app-footer a {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-footer a:hover {
+  color: #285642;
+  font-weight: 700;
+}

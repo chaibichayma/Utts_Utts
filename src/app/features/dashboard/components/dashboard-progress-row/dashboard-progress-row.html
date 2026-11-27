@@ -1,0 +1,24 @@
+
+<div class="repayment-row">
+
+  <div class="repayment-row-heading">
+    <strong>{{ title() }}</strong>
+    <span>{{ amount() }}</span>
+    <b>{{ percentage() }}%</b>
+  </div>
+
+  <div
+    class="repayment-track"
+    role="progressbar"
+    [attr.aria-valuenow]="percentage()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-label]="'Remboursement de ' + title()"
+  >
+    <div
+      class="repayment-fill"
+      [style.width.%]="percentage()"
+    ></div>
+  </div>
+
+</div>

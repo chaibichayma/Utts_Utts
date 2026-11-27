@@ -1,0 +1,23 @@
+
+<button
+  type="button"
+  class="choice-card"
+  [class.selected]="selectedValue() === value()"
+  [attr.aria-pressed]="selectedValue() === value()"
+  (click)="select()"
+>
+  <div class="choice-top">
+    <span class="choice-radio">
+      @if (selectedValue() === value()) {
+        <span></span>
+      }
+    </span>
+
+    @if (badge()) {
+      <span class="choice-badge">{{ badge() }}</span>
+    }
+  </div>
+
+  <strong>{{ title() }}</strong>
+  <p>{{ description() }}</p>
+</button>

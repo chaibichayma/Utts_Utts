@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.summary-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  color: #78847d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-value {
+  color: #26352e;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.field-value[dir="rtl"] {
+  text-align: right;
+}
+
+@media (max-width: 576px) {
+  .field-label {
+    font-size: 12px;
+  }
+
+  .field-value {
+    font-size: 13px;
+  }
+}

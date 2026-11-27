@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wizard-actions-left,
+.wizard-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wizard-actions-right {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .wizard-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .wizard-actions-left,
+  .wizard-actions-right {
+    justify-content: stretch;
+    flex-wrap: wrap;
+  }
+
+  .wizard-actions-left > *,
+  .wizard-actions-right > * {
+    flex: 1;
+  }
+}

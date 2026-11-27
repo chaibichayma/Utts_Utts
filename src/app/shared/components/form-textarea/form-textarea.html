@@ -1,0 +1,37 @@
+<div class="form-field">
+  <label class="form-label">
+    {{ label() }}
+
+    @if (required()) {
+      <span class="required-mark">*</span>
+    }
+  </label>
+
+  <textarea
+    class="form-textarea"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [rows]="rows()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [attr.maxlength]="maxLength()"
+    [attr.dir]="direction()"
+    [class.has-error]="!!error()"
+    (input)="onInput($event)"
+  ></textarea>
+
+  <div class="field-footer">
+    @if (error()) {
+      <span class="field-error">{{ error() }}</span>
+    } @else if (hint()) {
+      <span class="field-hint">{{ hint() }}</span>
+    }
+
+    @if (maxLength()) {
+      <span class="character-count">
+        {{ value().length }}/{{ maxLength() }}
+      </span>
+    }
+  </div>
+</div>

@@ -1,0 +1,123 @@
+
+<main class="beneficiaries-page">
+
+  <!-- En-tête de la page -->
+  <div class="page-heading">
+
+  <app-page-header
+    title="Bénéficiaires"
+    description="Consultez et gérez les fiches des bénéficiaires de votre gouvernorat."
+  />
+
+  <app-button
+    label="+ Nouveau bénéficiaire"
+    variant="primary"
+    size="md"
+    (clicked)="newBeneficiary()"
+  />
+
+</div>
+
+  <!-- Contexte régional -->
+  <div class="page-context">
+    <app-status-badge
+  [status]="'Gouvernorat : ' + governorate"
+/>
+    <app-info-note
+  message="Administrateur régional · Périmètre en lecture seule"
+/>
+  </div>
+
+  <!-- Recherche et filtres -->
+  <section class="content-card filter-card">
+
+    <app-summary-header
+  title="Rechercher et filtrer"
+  description="Recherchez par CIN ou par nom, puis affinez les résultats."
+/>
+
+    <!-- SearchField réutilisable -->
+    <app-search-field
+      label="CIN ou nom du bénéficiaire"
+      placeholder="Saisir un CIN ou un nom"
+      buttonLabel="Rechercher"
+      [value]="searchText()"
+      (valueChange)="onSearchChange($event)"
+      (search)="onSearch($event)"
+    />
+
+    <!-- Filtres -->
+    <div class="filters-row">
+
+    <app-readonly-field
+  label=""
+  hint=""
+  [value]="'Gouvernorat : ' + governorate + ' · verrouillé'"
+  [showLock]="false"
+/>
+
+      <app-select-field
+  label=""
+  placeholder="Sexe : tous"
+  [value]="selectedSex()"
+  [options]="['Tous', 'Féminin', 'Masculin']"
+  (valueChange)="selectedSex.set($event)"
+/>
+
+<app-select-field
+  label=""
+  placeholder="Délégation : toutes"
+  [value]="selectedDelegation()"
+  [options]="delegations()"
+  (valueChange)="selectedDelegation.set($event)"
+/>
+
+    </div>
+
+    <app-info-note
+  message="Périmètre régional · Lecture seule"
+/>
+
+  </section>
+
+  <!-- Tableau des bénéficiaires -->
+  <section class="content-card table-card">
+
+    <app-summary-header
+  [title]="filteredBeneficiaries().length + ' bénéficiaires'"
+  [description]="'Tous les bénéficiaires de ' + governorate + ' · ' +
+    femaleCount() + ' féminin · ' +
+    maleCount() + ' masculin'"
+/>
+
+    <!-- DataTable réutilisable -->
+    <div class="table-wrapper">
+  <app-data-table
+    [columns]="columns"
+    [rows]="paginatedBeneficiaries()"
+    [enableSorting]="false"
+    [rowClickable]="true"
+    emptyMessage="Aucun bénéficiaire trouvé"
+    (rowAction)="openBeneficiary($event)"
+  />
+</div>
+
+    <!-- Pagination réutilisable -->
+@if (filteredBeneficiaries().length > 0) {
+  <div class="table-footer">
+    <app-data-table-pagination
+      [totalItems]="filteredBeneficiaries().length"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage()"
+      (pageChange)="changePage($event)"
+    />
+  </div>
+}
+  </section>
+
+  <!-- Pied de page -->
+  <app-info-note
+  message="Données fictives de démonstration · Situation au 17 octobre 2026"
+/>
+
+</main>

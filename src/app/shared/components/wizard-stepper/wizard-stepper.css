@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.wizard-stepper {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: 18px 10px 14px;
+  background: #fff;
+  border: 1px solid #e6ebe7;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(30, 60, 43, .07);
+}
+
+.wizard-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.step-line {
+  position: absolute;
+  z-index: 0;
+  top: 13px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #dce3de;
+}
+
+.wizard-step:first-child .step-line {
+  display: none;
+}
+
+.step-circle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #dce3de;
+  border-radius: 50%;
+  background: #f7f8f9;
+  color: #65716a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.step-label {
+  color: #77817a;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.wizard-step.active .step-circle,
+.wizard-step.completed .step-circle {
+  border-color: #285642;
+  background: #285642;
+  color: white;
+}
+
+.wizard-step.active .step-label,
+.wizard-step.completed .step-label {
+  color: #26332b;
+  font-weight: 700;
+}
+
+.wizard-step.active .step-line,
+.wizard-step.completed .step-line {
+  background: #285642;
+}
+
+@media (max-width: 600px) {
+  .wizard-stepper {
+    overflow-x: auto;
+    grid-template-columns: repeat(8, minmax(75px, 1fr));
+    padding: 14px 8px 12px;
+  }
+
+  .wizard-step {
+    gap: 7px;
+  }
+
+  .step-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .step-label {
+    font-size: 11px;
+    white-space: normal;
+  }
+}

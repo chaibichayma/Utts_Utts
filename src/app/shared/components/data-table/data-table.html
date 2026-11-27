@@ -1,0 +1,158 @@
+
+<div class="table-container">
+
+  @if (rows().length > 0) {
+
+    <table>
+
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key) {
+
+            <th [style.width]="column.width || 'auto'">
+
+              @if (enableSorting() && column.sortable !== false) {
+  <button
+    type="button"
+    class="sort-button"
+    (click)="sortBy(column.key)"
+    [attr.aria-label]="'Trier par ' + column.label"
+  >
+    {{ column.label }}
+
+    <span class="sort-icon"
+      [class.active]="sortKey() === column.key">
+      ↕
+    </span>
+  </button>
+} @else {
+  {{ column.label }}
+}
+
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (row of sortedRows(); track trackRow($index, row)) {
+
+          <tr
+            [class.clickable-row]="rowClickable()"
+            [attr.tabindex]="rowClickable() ? 0 : null"
+            [attr.role]="rowClickable() ? 'button' : null"
+            (click)="onRowClick(row)"
+            (keydown.enter)="onRowClick(row)"
+          >
+
+            @for (column of columns(); track column.key) {
+
+              <td>
+
+                @switch (column.type) {
+
+                  @case ('applicant') {
+
+                    <div class="applicant-cell">
+
+                      <span class="avatar">
+                        {{ getText(row, 'initials') }}
+                      </span>
+
+                      <div class="applicant-information">
+
+                        <strong>
+                          {{ getText(row, column.key) }}
+                        </strong>
+
+                        <small>
+                          {{ getText(row, column.secondaryKey || 'subtitle') }}
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                  }
+
+                  @case ('amount') {
+
+                    <strong class="amount">
+                      {{ getAmount(row, column.key) }}
+                    </strong>
+
+                  }
+
+                  @case ('status') {
+
+                    <app-status-badge
+                      [status]="getText(row, column.key)"
+                    />
+
+                  }
+
+                  @case ('repayment') {
+
+                    <app-repayment-progress
+                      [value]="$any(getValue(row, column.key))"
+                      [note]="getText(row, 'repaymentNote')"
+                    />
+
+                  }
+
+                  @case ('action') {
+
+                    <button
+                      type="button"
+                      class="details-button"
+                      (click)="rowAction.emit(row); $event.stopPropagation()"
+                    >
+                      Voir la fiche <span>→</span>
+                    </button>
+
+                  }
+
+                  @default {
+
+                    <div class="cell-content">
+
+                      <span>
+                        {{ getText(row, column.key) }}
+                      </span>
+
+                      @if (column.secondaryKey) {
+
+                        <small>
+                          {{ getText(row, column.secondaryKey) }}
+                        </small>
+
+                      }
+
+                    </div>
+
+                  }
+
+                }
+
+              </td>
+
+            }
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  } @else {
+
+    <div class="table-empty">
+      {{ emptyMessage() }}
+    </div>
+
+  }
+
+</div>

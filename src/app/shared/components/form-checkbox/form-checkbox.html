@@ -1,0 +1,47 @@
+<label
+  class="checkbox-container"
+  [class.disabled]="disabled()"
+>
+  <input
+    type="checkbox"
+    class="checkbox-input"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [required]="required()"
+    (change)="onChange($event)"
+  />
+
+  <span class="custom-checkbox">
+    @if (checked()) {
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.5 8L6.5 11L12.5 4.5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    }
+  </span>
+
+  <span class="checkbox-content">
+    <span class="checkbox-label">
+      {{ label() }}
+
+      @if (required()) {
+        <span class="required-mark">*</span>
+      }
+    </span>
+
+    @if (description()) {
+      <span class="checkbox-description">
+        {{ description() }}
+      </span>
+    }
+  </span>
+</label>

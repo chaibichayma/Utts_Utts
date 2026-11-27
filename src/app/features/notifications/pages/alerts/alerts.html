@@ -1,0 +1,97 @@
+
+<div class="alerts-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Centre de notifications"
+    description="Retrouvez les échéances, les mises à jour de dossiers et les informations système."
+  />
+
+  <!-- Barre des filtres -->
+  <section class="alerts-toolbar">
+
+    <!-- Onglets -->
+    <div class="filter-tabs">
+
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="activeTab() === 'all'"
+        (click)="setTab('all')"
+      >
+        Toutes ({{ totalCount() }})
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="activeTab() === 'unread'"
+        (click)="setTab('unread')"
+      >
+        Non lues ({{ unreadCount() }})
+      </button>
+
+    </div>
+
+    <!-- Filtre par type -->
+    <app-select-field
+      label="Type de notification"
+      [options]="notificationTypeOptions"
+      [value]="selectedType()"
+      placeholder="Type : tous les types"
+      (valueChange)="onTypeValueChange($event)"
+    />
+
+    <!-- Tout marquer comme lu -->
+    <app-button
+      label="Tout marquer comme lu"
+      variant="primary"
+      size="md"
+      [disabled]="unreadCount() === 0"
+      (clicked)="markAllAsRead()"
+    />
+
+  </section>
+
+  <!-- Liste des notifications -->
+  <section class="notifications-card">
+
+    @for (group of groups(); track group.name) {
+
+      <app-notification-group
+        [group]="group"
+        (notificationOpen)="openNotification($event)"
+      />
+
+    }
+
+    <!-- Aucun résultat -->
+    @if (groups().length === 0) {
+
+      <div class="empty-notifications">
+
+        <div class="empty-icon">
+          ✓
+        </div>
+
+        <h3>Aucune notification</h3>
+
+        <p>
+          Il n’y a aucune notification correspondant à vos filtres.
+        </p>
+
+      </div>
+
+    }
+
+  </section>
+
+  <app-info-note
+  [message]="
+    totalCount() + ' notifications · ' +
+    unreadCount() + ' non lues · ' +
+    'Dernière actualisation : aujourd’hui à 09:45'
+  "
+/>
+
+</div>

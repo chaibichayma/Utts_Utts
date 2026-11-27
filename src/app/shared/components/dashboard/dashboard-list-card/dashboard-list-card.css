@@ -1,0 +1,184 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.list-card {
+  height: 100%;
+  padding: 18px;
+  border: 1px solid #e4eae5;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(20 45 30 / 4%);
+}
+
+.list-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.list-header h3 {
+  margin: 0 0 6px;
+  color: #2b3b30;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.list-header p {
+  margin: 0;
+  color: #87928a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.item-count {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 7px;
+  background: #edf3ee;
+  color: #32684a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.list-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.list-item:last-child {
+  border-bottom: 0;
+}
+
+.list-item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.list-item-main strong {
+  overflow: hidden;
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-item-main span,
+.list-item-main small {
+  color: #87928a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list-item-side {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.item-value {
+  color: #34443a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.success {
+  background: #e8f3eb;
+  color: #2c704b;
+}
+
+.status-badge.warning {
+  background: #fff3df;
+  color: #a87523;
+}
+
+.status-badge.danger {
+  background: #fcebea;
+  color: #ba554c;
+}
+
+.status-badge.info {
+  background: #e8f2f8;
+  color: #39718d;
+}
+
+.status-badge.neutral {
+  background: #f0f2f0;
+  color: #68756c;
+}
+
+.item-open {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: #f2f5f2;
+  color: #315d40;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.item-open:hover {
+  background: #e6eee8;
+}
+
+.list-empty {
+  padding: 24px 12px;
+  color: #87928a;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.list-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.list-footer button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: #24573b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.list-footer button:hover {
+  background: #19452e;
+}

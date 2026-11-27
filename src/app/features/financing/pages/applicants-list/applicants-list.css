@@ -1,0 +1,157 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #1d2b25;
+}
+
+/* PAGE */
+.applicants-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+}
+
+/* PAGE HEADER */
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.page-heading app-page-header {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ACCESS INFORMATION */
+.access-information {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #66736b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* CARDS */
+.content-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5eae6;
+  border-radius: 12px;
+  box-shadow: 0 3px 9px rgba(30, 55, 40, 0.08);
+}
+
+/* SEARCH CARD */
+.search-card app-search-field {
+  display: block;
+  width: 100%;
+}
+
+/* STATUS FILTERS */
+.status-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.status-filters strong {
+  margin-right: 3px;
+  color: #26332b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ADVANCED FILTERS */
+.advanced-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.advanced-filters app-readonly-field,
+.advanced-filters app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* RESULTS CARD */
+.results-card {
+  padding-bottom: 18px;
+}
+
+.results-card app-summary-header {
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* TABLE WRAPPER */
+.table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* EMPTY STATE */
+.empty-state-wrapper {
+  padding: 28px 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .advanced-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .applicants-page {
+    gap: 14px;
+  }
+
+  .content-card {
+    padding: 14px;
+  }
+
+  .access-information {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .status-filters {
+    gap: 6px;
+  }
+
+  .status-filters strong {
+    font-size: 13px;
+  }
+
+  .empty-state-wrapper {
+    padding: 20px 8px;
+  }
+}

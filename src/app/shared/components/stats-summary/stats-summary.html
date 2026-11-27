@@ -1,0 +1,18 @@
+
+<div
+  class="stats-grid"
+  [style.grid-template-columns]="'repeat(' + columns() + ', minmax(0, 1fr))'"
+>
+  @for (item of items(); track item.label) {
+    <div class="stat-item">
+      <span class="stat-label">{{ item.label }}</span>
+      <strong class="stat-value">{{ item.value }}</strong>
+
+      @if (item.description) {
+        <span class="stat-description">
+          {{ item.description }}
+        </span>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,30 @@
+<article class="dashboard-activity-card">
+
+  <header class="activity-header">
+
+    <div class="activity-icon" [class]="iconClass()">
+      <span>{{ icon() }}</span>
+    </div>
+
+    <div class="activity-heading">
+      <h2>{{ title() }}</h2>
+      <p>{{ subtitle() }}</p>
+    </div>
+
+    @if (arabic()) {
+      <span class="activity-arabic" dir="rtl">
+        {{ arabic() }}
+      </span>
+    }
+
+    @if (badge()) {
+      <span class="count-badge" [class]="badgeClass()">
+        {{ badge() }}
+      </span>
+    }
+
+  </header>
+
+  <ng-content />
+
+</article>

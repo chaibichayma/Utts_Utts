@@ -1,0 +1,147 @@
+<main class="search-page">
+
+  <!-- PAGE TITLE -->
+
+  <app-page-header
+    title="Résultat de recherche par CIN"
+    description="Consultez les projets d'un demandeur et vérifiez les engagements d'un garant."
+  />
+
+
+  <!-- APPLICANT -->
+
+  <app-card title="Rechercher un demandeur">
+
+    <app-search-field
+      label="Numéro de CIN du demandeur"
+      placeholder="Exemple : 07421863"
+      [value]="applicantCin()"
+      (valueChange)="applicantCin.set($event)"
+      (search)="searchApplicant($event)"
+    />
+
+    @if (applicantError()) {
+
+      <p class="validation-message">
+        {{ applicantError() }}
+      </p>
+
+    } @else if (applicantSearched()) {
+
+      @if (applicant(); as person) {
+
+        <section class="result-section">
+
+          <div class="person-header">
+
+            <div class="person-information">
+              <h3>{{ person.fullName }}</h3>
+
+              <p>
+                CIN : {{ person.cin }}
+                · Gouvernorat : {{ person.governorate }}
+                · Délégation : {{ person.delegation }}
+              </p>
+            </div>
+
+            <span class="result-count">
+              {{ applicantProjectCount() }} projets associés
+            </span>
+
+          </div>
+
+          <p class="person-contact">
+            Téléphone : {{ person.phone }}
+            · Dossier {{ person.dossier }}
+          </p>
+
+          <h4>Financements liés</h4>
+
+          <app-data-table
+  [columns]="financingColumns"
+  [rows]="person.financings"
+  (rowAction)="openApplicantDetails()"
+/>
+
+        </section>
+
+      } @else {
+
+        <app-empty-state
+          title="Aucun résultat pour ce CIN"
+          [description]="'Aucun demandeur ni financement n’est associé au CIN ' + applicantCin() + '. Vérifiez les 8 chiffres saisis ou recherchez un autre numéro.'"
+          icon="circle-x"
+        />
+
+      }
+
+    }
+
+  </app-card>
+
+
+  <!-- GUARANTOR -->
+
+  <app-card
+    title="Vérification du garant"
+    subtitle="Recherchez un garant par CIN pour consulter les projets qu'il garantit."
+  >
+
+    <app-search-field
+      label="Numéro de CIN du garant"
+      placeholder="Exemple : 05689214"
+      [value]="guarantorCin()"
+      (valueChange)="guarantorCin.set($event)"
+      (search)="searchGuarantor($event)"
+    />
+
+    @if (guarantorError()) {
+
+      <p class="validation-message">
+        {{ guarantorError() }}
+      </p>
+
+    } @else if (guarantorSearched()) {
+
+      @if (guarantor(); as person) {
+
+        <section class="result-section">
+
+          <div class="guarantor-summary">
+
+            <strong>
+              {{ person.fullName }}
+              · CIN : {{ person.cin }}
+              · {{ person.city }}
+            </strong>
+
+            <span>
+              {{ guarantorProjectCount() }} projets garantis
+              · Total : {{ formatAmount(guarantorTotal()) }}
+            </span>
+
+          </div>
+
+          <app-data-table
+            [columns]="financingColumns"
+            [rows]="person.financings"
+            (rowAction)="openFinancingDetails($event)"
+          />
+
+        </section>
+
+      } @else {
+
+        <app-empty-state
+          title="Aucun projet garanti trouvé"
+          [description]="'Aucun projet n’est associé au CIN ' + guarantorCin() + ' en tant que garant. Vérifiez le numéro ou lancez une nouvelle recherche.'"
+          [compact]="true"
+        />
+
+      }
+
+    }
+
+  </app-card>
+
+</main>

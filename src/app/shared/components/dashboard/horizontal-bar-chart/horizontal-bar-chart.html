@@ -1,0 +1,32 @@
+
+<div class="horizontal-chart">
+
+  @for (item of items(); track item.label) {
+    <div class="horizontal-item">
+
+      <div class="horizontal-heading">
+        <span>{{ item.label }}</span>
+
+        <strong>
+          {{ item.value }}{{ valueSuffix() }}
+        </strong>
+      </div>
+
+      <div class="horizontal-track">
+        <div
+          class="horizontal-fill"
+          [style.width.%]="getWidth(item.value)"
+          [style.background]="item.color || barColor()"
+        ></div>
+      </div>
+
+    </div>
+  }
+
+  @if (items().length === 0) {
+    <p class="empty-message">
+      Aucune donnée disponible.
+    </p>
+  }
+
+</div>

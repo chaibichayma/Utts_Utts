@@ -1,0 +1,14 @@
+<div class="summary-field">
+
+  <span class="field-label">
+    {{ label() }}
+  </span>
+
+  <strong
+    class="field-value"
+    [attr.dir]="direction()"
+  >
+    {{ value() || '—' }}
+  </strong>
+
+</div>

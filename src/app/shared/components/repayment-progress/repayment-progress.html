@@ -1,0 +1,22 @@
+@if (value() !== null) {
+  <div class="repayment-progress">
+
+    <div class="progress-header">
+      <span class="progress-label">
+        {{ note() }}
+      </span>
+
+      <strong>{{ value() }} %</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="value()"
+      ></div>
+    </div>
+
+  </div>
+} @else {
+  <span class="not-applicable">Non applicable</span>
+}

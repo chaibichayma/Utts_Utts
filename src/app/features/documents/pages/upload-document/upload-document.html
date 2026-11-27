@@ -1,0 +1,130 @@
+
+<div class="upload-document-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Déposer un document"
+    description="11.1 - Pièces du dossier, rapports d'étude, PV de visite, conventions, documents de litige."
+  />
+
+  <!-- Formulaire de dépôt -->
+ <!-- FORMULAIRE DE DÉPÔT -->
+<app-form-section
+  title="Document"
+  subtitle="Le fichier est enregistré dans le dossier de partage du dossier."
+  [columns]="1"
+>
+
+  <!-- Première ligne -->
+  <div class="form-grid three-columns">
+
+    <app-select-field
+      label="Dossier de financement"
+      [value]="selectedDossier()"
+      [options]="dossiers.map(d => d.reference + ' - ' + d.beneficiary)"
+      (valueChange)="updateDossierValue($event)"
+    />
+
+    <app-select-field
+      label="Visite de suivi"
+      [value]="selectedVisit()"
+      [options]="visits"
+      (valueChange)="updateVisitValue($event)"
+    />
+
+    <app-select-field
+      label="Contentieux"
+      [value]="selectedLitigation()"
+      [options]="litigationOptions"
+      (valueChange)="updateLitigationValue($event)"
+    />
+
+  </div>
+
+  <!-- Deuxième ligne -->
+  <div class="form-grid two-columns">
+
+    <app-select-field
+      label="Type de document"
+      [value]="selectedDocumentType()"
+      [options]="documentTypes"
+      (valueChange)="updateDocumentTypeValue($event)"
+    />
+
+    <app-form-field
+    label="Nom du fichier"
+    [value]="fileName()"
+    placeholder="Saisir le nom du fichier"
+    (valueChange)="fileName.set($event)"
+  />
+
+  </div>
+
+  <!-- Troisième ligne -->
+  <div class="form-grid three-columns">
+
+    <app-readonly-field
+      label="Chemin de partage"
+      [value]="sharingPath()"
+    />
+
+    <app-readonly-field
+      label="Date de dépôt"
+      [value]="depositedAt()"
+    />
+
+    <app-readonly-field
+      label="Utilisateur"
+      [value]="depositedBy()"
+    />
+
+  </div>
+
+  <!-- Feedback -->
+  @if (feedback()) {
+    <p
+      class="form-feedback"
+      [class.error]="isError()"
+      role="status"
+    >
+      {{ feedback() }}
+    </p>
+  }
+
+</app-form-section>
+
+  <!-- Documents déposés -->
+  <app-card
+    title="Derniers documents déposés"
+    [subtitle]="documentCount() + ' documents.'"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="documents()"
+      [enableSorting]="false"
+      emptyMessage="Aucun document déposé."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="document-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Déposer le document"
+      variant="primary"
+      size="md"
+      (clicked)="depositDocument()"
+    />
+
+  </div>
+
+</div>

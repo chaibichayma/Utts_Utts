@@ -1,0 +1,213 @@
+/* ================================
+   PAGE
+================================ */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  font-family: inherit;
+}
+
+.details-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 18px;
+  background: #f4f7f4;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 2px;
+}
+
+.page-header app-page-header {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================================
+   FORM CARDS
+================================ */
+
+.form-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+}
+
+.dossiers-card {
+  width: 100%;
+  min-width: 0;
+  padding: 22px;
+  padding-bottom: 18px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+}
+
+/* ================================
+   FORM SECTION
+================================ */
+
+app-form-section {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ================================
+   FORM GRIDS
+================================ */
+
+.form-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 20px 16px;
+  margin-bottom: 20px;
+  align-items: end;
+}
+
+.form-grid:last-child {
+  margin-bottom: 0;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ================================
+   REUSABLE FORM COMPONENTS
+================================ */
+
+.form-grid app-form-field,
+.form-grid app-select-field,
+.form-grid app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ================================
+   TABLE
+================================ */
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table-wrapper app-data-table {
+  display: block;
+  min-width: 600px;
+}
+
+/* ================================
+   FORM ACTIONS
+================================ */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 4px 26px;
+}
+
+/* ================================
+   INFORMATION NOTES
+================================ */
+
+app-info-note {
+  display: block;
+  width: 100%;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px;
+  color: #89948d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 850px) {
+  .three-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .details-page {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .form-card,
+  .dossiers-card {
+    padding: 14px;
+  }
+
+  .two-columns,
+  .three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    margin: 14px 0 20px;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 12px;
+  }
+}

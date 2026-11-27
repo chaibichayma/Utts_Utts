@@ -1,0 +1,143 @@
+
+<div class="users-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Utilisateurs"
+    description="13.1 - Comptes, gouvernorat de rattachement, activation et affectation du profil."
+  />
+
+  <!-- Formulaire utilisateur -->
+  <app-form-section
+  title="Compte utilisateur"
+  subtitle="Le mot de passe temporaire est communiqué à l'utilisateur, qui devra le changer à la première connexion."
+  [columns]="1"
+>
+
+  <!-- Première ligne -->
+  <div class="form-grid three-columns">
+
+    <app-form-field
+      label="Login"
+      placeholder="Ex. : a.mansour"
+      [value]="login()"
+      (valueChange)="updateLoginValue($event)"
+    />
+
+    <app-form-field
+      label="Mot de passe temporaire"
+      [value]="temporaryPassword()"
+      (valueChange)="updatePasswordValue($event)"
+    />
+
+    <app-select-field
+      label="Profil"
+      [value]="selectedProfile()"
+      [options]="profiles"
+      (valueChange)="updateProfileValue($event)"
+    />
+
+  </div>
+
+  <!-- Deuxième ligne -->
+  <div class="form-grid two-columns">
+
+    <app-form-field
+      label="Nom"
+      placeholder="Nom"
+      [value]="lastName()"
+      (valueChange)="updateLastNameValue($event)"
+    />
+
+    <app-form-field
+      label="Prénom"
+      placeholder="Prénom"
+      [value]="firstName()"
+      (valueChange)="updateFirstNameValue($event)"
+    />
+
+  </div>
+
+  <!-- Troisième ligne -->
+  <div class="form-grid three-columns">
+
+    <app-form-field
+      label="Adresse électronique"
+      type="email"
+      placeholder="nom@utss.tn"
+      [value]="email()"
+      (valueChange)="updateEmailValue($event)"
+    />
+
+    <app-form-field
+      label="Téléphone"
+      type="tel"
+      placeholder="+216 XX XXX XXX"
+      [value]="phone()"
+      (valueChange)="updatePhoneValue($event)"
+    />
+
+    <app-select-field
+      label="Gouvernorat de rattachement"
+      [value]="selectedGovernorate()"
+      [options]="governorates"
+      (valueChange)="updateGovernorateValue($event)"
+    />
+
+  </div>
+
+  <!-- Activation du compte -->
+  <app-toggle-field
+    label="Compte actif"
+    [checked]="isActive()"
+    (checkedChange)="updateActiveValue($event)"
+  />
+
+  <!-- Feedback -->
+  @if (feedback()) {
+    <p
+      class="form-feedback"
+      [class.error]="isError()"
+      role="status"
+    >
+      {{ feedback() }}
+    </p>
+  }
+
+</app-form-section>
+
+  <!-- Liste des utilisateurs -->
+  <app-card
+    title="Utilisateurs"
+    [subtitle]="userCount() + ' comptes.'"
+  >
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="users()"
+      [enableSorting]="false"
+      emptyMessage="Aucun utilisateur disponible."
+    />
+
+  </app-card>
+
+  <!-- Actions -->
+  <div class="users-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Créer le compte"
+      variant="primary"
+      size="md"
+      (clicked)="createUser()"
+    />
+
+  </div>
+
+</div>

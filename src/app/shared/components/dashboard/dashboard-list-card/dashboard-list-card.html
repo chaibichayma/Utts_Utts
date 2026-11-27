@@ -1,0 +1,93 @@
+
+<section class="list-card">
+
+  <header class="list-header">
+
+    <div>
+      <h3>{{ title() }}</h3>
+
+      @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+      }
+    </div>
+
+    <span class="item-count">
+      {{ items().length }}
+    </span>
+
+  </header>
+
+  <div class="list-content">
+
+    @for (item of displayedItems; track item.id) {
+      <div class="list-item">
+
+        <div class="list-item-main">
+
+          <strong>{{ item.title }}</strong>
+
+          @if (item.subtitle) {
+            <span>{{ item.subtitle }}</span>
+          }
+
+          @if (item.date) {
+            <small>{{ item.date }}</small>
+          }
+
+        </div>
+
+        <div class="list-item-side">
+
+          @if (item.value) {
+            <strong class="item-value">
+              {{ item.value }}
+            </strong>
+          }
+
+          @if (item.status) {
+            <span
+              class="status-badge"
+              [class.success]="item.statusType === 'success'"
+              [class.warning]="item.statusType === 'warning'"
+              [class.danger]="item.statusType === 'danger'"
+              [class.info]="item.statusType === 'info'"
+              [class.neutral]="!item.statusType || item.statusType === 'neutral'"
+            >
+              {{ item.status }}
+            </span>
+          }
+
+          <button
+            type="button"
+            class="item-open"
+            aria-label="Ouvrir cet élément"
+            (click)="onItemClick(item)"
+          >
+            →
+          </button>
+
+        </div>
+
+      </div>
+    }
+
+    @if (items().length === 0) {
+      <div class="list-empty">
+        {{ emptyMessage() }}
+      </div>
+    }
+
+  </div>
+
+  @if (actionLabel()) {
+    <footer class="list-footer">
+      <button
+        type="button"
+        (click)="onActionClick()"
+      >
+        {{ actionLabel() }} →
+      </button>
+    </footer>
+  }
+
+</section>

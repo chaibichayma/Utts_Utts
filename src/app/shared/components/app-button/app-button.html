@@ -1,0 +1,20 @@
+<button
+  [type]="type()"
+  [disabled]="disabled() || loading()"
+  [class]="'app-button ' + variant() + ' ' + size()"
+  [class.full-width]="fullWidth()"
+  [class.active]="active()"
+  (click)="onClick()"
+>
+  @if (loading()) {
+    <span class="button-spinner"></span>
+  }
+
+  @if (!loading()) {
+    <ng-content select="[button-icon]"></ng-content>
+  }
+
+  <span>{{ label() }}</span>
+
+  <ng-content select="[button-suffix]"></ng-content>
+</button>

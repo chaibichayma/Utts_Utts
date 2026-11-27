@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.funding-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.funding-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.funding-heading h3 {
+  margin: 0;
+  color: #26332b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.funding-heading > span {
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.funding-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.funding-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.funding-information > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.funding-information strong {
+  color: #354139;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.funding-information span {
+  color: #285642;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.funding-information small {
+  color: #354139;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.allocation-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1ee;
+}
+
+.allocation-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #285642;
+  transition: width 0.3s ease;
+}
+
+.funding-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid #e8ede9;
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.funding-footer strong {
+  color: #285642;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.empty-message {
+  color: #78837c;
+  font-size: 14px;
+  font-weight: 600;
+}

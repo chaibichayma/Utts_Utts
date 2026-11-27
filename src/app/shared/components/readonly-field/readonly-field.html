@@ -1,0 +1,36 @@
+
+<div
+  class="readonly-field"
+  [class.full-width]="fullWidth()"
+  [class.rtl]="direction() === 'rtl'"
+  [class.large]="size() === 'lg'"
+>
+  <!-- Label -->
+  <div class="readonly-label">
+    <label>{{ label() }}</label>
+
+    @if (hint()) {
+      <span>{{ hint() }}</span>
+    }
+  </div>
+
+  <!-- Champ en lecture seule -->
+  <div class="readonly-control">
+
+    <input
+      [type]="type()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      readonly
+      tabindex="-1"
+      [attr.aria-label]="label()"
+    />
+
+    @if (showLock()) {
+      <span class="lock-icon">
+        <svg lucideLock></svg>
+      </span>
+    }
+
+  </div>
+</div>
