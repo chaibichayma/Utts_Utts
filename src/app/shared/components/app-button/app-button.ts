@@ -10,7 +10,7 @@ import { Component, input, output } from '@angular/core';
 export class AppButton {
   readonly label = input('Valider');
   readonly type = input<'button' | 'submit' | 'reset'>('button');
-  readonly variant = input<'primary' | 'secondary' | 'outline' | 'danger'>('primary');
+  readonly variant = input<'primary' | 'secondary' | 'outline' | 'danger' | 'tab'>('primary');
   readonly size = input<'sm' | 'md' | 'lg'>('md');
   readonly disabled = input(false);
   readonly loading = input(false);

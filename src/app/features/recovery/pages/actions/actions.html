@@ -1,0 +1,147 @@
+
+<main class="recovery-actions-page">
+
+  <app-page-header
+    title="Actions de recouvrement"
+    description="10.1 · SMS au bénéficiaire ou au garant, intervention d’un huissier et frais associés."
+  />
+
+  <!-- FORMULAIRE -->
+  <app-card>
+    <div class="action-card-content">
+
+      <app-summary-header
+        title="Action"
+        description="Les frais d’huissier sont ajoutés au montant de l’échéance concernée."
+      />
+
+      <div class="action-form-grid">
+
+        <!-- PREMIÈRE LIGNE -->
+        <app-select-field
+          label="Dossier de financement"
+          [options]="dossierOptions"
+          [value]="selectedDossier()"
+          placeholder="Choisir un dossier"
+          (valueChange)="onDossierChange($event)"
+        />
+
+        <app-select-field
+          label="Échéance"
+          [options]="echeanceOptions"
+          [value]="selectedEcheance()"
+          placeholder="Choisir une échéance"
+          (valueChange)="onEcheanceChange($event)"
+        />
+
+        <app-select-field
+          label="Traité"
+          [options]="traiteOptions"
+          [value]="selectedTraite()"
+          (valueChange)="onTraiteChange($event)"
+        />
+
+        <!-- DEUXIÈME LIGNE : TROIS CHAMPS ALIGNÉS -->
+        <div class="action-fields-row">
+
+          <app-select-field
+            label="Type d'action"
+            [options]="typeActionOptions"
+            [value]="selectedTypeAction()"
+            (valueChange)="onTypeActionChange($event)"
+          />
+
+          <app-form-field
+            label="Date de l'action"
+            type="date"
+            [value]="dateAction()"
+            (valueChange)="onDateChange($event)"
+          />
+
+          <app-form-field
+            label="Frais d'huissier (DT)"
+            type="number"
+            [value]="fraisHuissier()"
+            placeholder="Saisir les frais"
+            (valueChange)="onFraisChange($event)"
+          />
+
+        </div>
+
+        <!-- TROISIÈME LIGNE : STATUT -->
+        <div class="full-width-field">
+          <app-select-field
+            label="Statut de l'action"
+            [options]="statutOptions"
+            [value]="selectedStatut()"
+            (valueChange)="onStatutChange($event)"
+          />
+        </div>
+
+        
+<!-- QUATRIÈME LIGNE : COMMENTAIRES -->
+<div class="comments-row">
+
+  <app-form-field
+    label="Commentaire - FR"
+    [value]="commentaireFr()"
+    placeholder="Saisir un commentaire en français"
+    (valueChange)="onCommentaireFrChange($event)"
+  />
+
+  <app-form-field
+    label="Commentaire - AR"
+    [value]="commentaireAr()"
+    placeholder="أدخل تعليقًا باللغة العربية"
+    (valueChange)="onCommentaireArChange($event)"
+  />
+
+</div>
+
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- HISTORIQUE DES ACTIONS -->
+  <app-card>
+    <div class="action-card-content">
+
+      <app-summary-header
+        [title]="'Actions du dossier ' + selectedDossier().split(' · ')[0]"
+        [description]="actionsDescription()"
+      />
+
+      <div class="actions-table-wrapper">
+        <app-data-table
+          [columns]="actionColumns"
+          [rows]="actions()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune action enregistrée pour ce dossier."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="action-buttons">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer l'action"
+      variant="primary"
+      size="md"
+      (clicked)="saveAction()"
+    />
+
+  </div>
+
+</main>

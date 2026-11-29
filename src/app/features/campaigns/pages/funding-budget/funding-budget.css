@@ -1,0 +1,97 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.funding-budget-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.funding-budget-page > app-page-header,
+.funding-budget-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.budget-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE : TROIS CHAMPS ALIGNÉS */
+.budget-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.budget-form-row app-select-field,
+.budget-form-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* TABLEAU */
+.budget-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.budget-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+}
+
+/* BOUTONS */
+.budget-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* TABLETTE */
+@media (max-width: 800px) {
+  .budget-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .budget-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .budget-actions app-button {
+    width: 100%;
+  }
+}

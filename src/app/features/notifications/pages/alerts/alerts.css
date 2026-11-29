@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  height: 47px;
+  height: 40px;
   box-sizing: border-box;
   padding: 3px;
   border-radius: 9px;
@@ -46,24 +46,8 @@
   flex-shrink: 0;
 }
 
-.filter-tab {
-  height: 100%;
-  padding: 0 18px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #52645a;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.filter-tab.active {
-  background: #e5eee8;
-  color: #285c40;
-  font-weight: 700;
+.filter-tabs app-button {
+  display: inline-flex;
 }
 
 /* Select */
@@ -74,13 +58,6 @@
   min-width: 180px;
 }
 
-/* Bouton */
-
-.alerts-toolbar app-button {
-  display: block;
-  flex-shrink: 0;
-  margin-bottom: 0;
-}
 
 /* ================================
    CARTE DES NOTIFICATIONS
@@ -190,4 +167,11 @@
     padding: 0 8px;
     font-size: 12px;
   }
+}
+
+/* Bouton Tout marquer comme lu aligné complètement à droite */
+.alerts-toolbar > app-button {
+  display: flex;
+  margin-left: auto;
+  flex-shrink: 0;
 }

@@ -108,6 +108,8 @@ export class CampaignList {
     },
   ]);
 
+  constructor(private router: Router) {}
+
   readonly columns: TableColumn[] = [
     { key: 'code', label: 'Code', width: '14%' },
     { key: 'labelFr', label: 'Libellé · FR', width: '16%' },
@@ -145,6 +147,8 @@ export class CampaignList {
     });
   });
 
+  
+
   readonly paginatedCampaigns = computed(() => {
     const start = (this.currentPage() - 1) * this.pageSize;
 
@@ -166,7 +170,6 @@ export class CampaignList {
     () => this.campaigns().filter((c) => c.status === 'Clôturée').length
   );
 
-  constructor(private readonly router: Router) {}
 
   updateSearch(value: string): void {
     this.searchTerm.set(value);
@@ -211,6 +214,6 @@ updateSourceValue(value: string): void {
   }
 
   goToNewCampaign(): void {
-    this.router.navigate(['/campaigns/new']);
-  }
+  this.router.navigate(['/campaigns/new']);
+}
 }

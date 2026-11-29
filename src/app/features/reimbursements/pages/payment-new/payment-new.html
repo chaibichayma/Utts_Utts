@@ -1,0 +1,157 @@
+
+<main class="payment-new-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Enregistrer un paiement"
+    description="9.3 · Paiement partiel ou total par espèces, chèque, virement ou traite."
+  />
+
+  <!-- FORMULAIRE DE PAIEMENT -->
+  <app-card>
+
+    <div class="payment-card-content">
+
+      <app-summary-header
+        title="Paiement"
+        description="Rattachez le paiement à une échéance ou à une traite."
+      />
+
+      <div class="payment-form-grid">
+
+        <!-- DOSSIER -->
+        <div class="payment-field">
+          <app-select-field
+            label="Dossier de financement"
+            [options]="dossierOptions"
+            [value]="selectedDossier()"
+            placeholder="Choisir un dossier"
+            (valueChange)="onDossierChange($event)"
+          />
+        </div>
+
+        <!-- ÉCHÉANCE -->
+        <div class="payment-field">
+          <app-select-field
+            label="Échéance"
+            [options]="echeanceOptions"
+            [value]="selectedEcheance()"
+            placeholder="Choisir une échéance"
+            (valueChange)="onEcheanceChange($event)"
+          />
+        </div>
+
+        <!-- TRAITE -->
+        <div class="payment-field">
+          <app-select-field
+            label="Traite"
+            [options]="traiteOptions"
+            [value]="selectedTraite()"
+            placeholder="Choisir une traite"
+            (valueChange)="onTraiteChange($event)"
+          />
+        </div>
+
+        <!-- MONTANT -->
+        <div class="payment-field">
+          <app-form-field
+            label="Montant (DT)"
+            type="number"
+            [value]="montant()"
+            (valueChange)="onMontantChange($event)"
+          />
+        </div>
+
+        <!-- DATE DE PAIEMENT -->
+        <div class="payment-field">
+          <app-form-field
+            label="Date de paiement"
+            type="date"
+            [value]="datePaiement()"
+            (valueChange)="onDateChange($event)"
+          />
+        </div>
+
+        <!-- TYPE DE REMBOURSEMENT -->
+        <div class="payment-field">
+          <app-select-field
+            label="Type de remboursement"
+            [options]="remboursementOptions"
+            [value]="selectedRemboursement()"
+            placeholder="Choisir le type"
+            (valueChange)="onRemboursementChange($event)"
+          />
+        </div>
+
+        <!-- MODE DE PAIEMENT -->
+        <div class="payment-field payment-field-wide">
+          <app-select-field
+            label="Mode de paiement"
+            [options]="paymentModes"
+            [value]="selectedMode()"
+            placeholder="Choisir un mode"
+            (valueChange)="onModeChange($event)"
+          />
+        </div>
+
+        <!-- RÉFÉRENCE -->
+        <div class="payment-field payment-field-wide">
+          <app-form-field
+            label="Référence"
+            [value]="reference()"
+            (valueChange)="onReferenceChange($event)"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- DERNIERS PAIEMENTS -->
+  <app-card>
+
+    <div class="payment-card-content">
+
+      <app-summary-header
+        [title]="tableTitle()"
+        [description]="paymentCount()"
+      />
+
+      <div class="payments-table-wrapper">
+
+        <app-data-table
+          [columns]="paymentColumns"
+          [rows]="tableRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun paiement enregistré."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="payment-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le paiement"
+      variant="primary"
+      size="md"
+      (clicked)="savePayment()"
+    />
+
+  </div>
+
+</main>

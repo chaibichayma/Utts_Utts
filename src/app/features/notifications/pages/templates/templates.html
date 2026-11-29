@@ -1,0 +1,138 @@
+
+<div class="templates-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Modèles de messages"
+    description="12.3 · Modèles de SMS et de courriels : type, libellé, objet, expéditeur, copie, texte français et arabe."
+  />
+
+  <!-- Formulaire du modèle -->
+  <app-card>
+    <div class="template-form-content">
+
+      <app-summary-header
+        title="Modèle"
+        description="Les textes sont rédigés en français et en arabe."
+      />
+
+      <div class="form-grid">
+
+        <!-- Type de modèle -->
+        <div class="form-field">
+          <app-select-field
+            label="Type de modèle"
+            [options]="typeOptions"
+            [value]="selectedType()"
+            (valueChange)="onTypeChange($event)"
+          />
+        </div>
+
+        <!-- Libellé -->
+        <div class="form-field">
+          <app-form-field
+            label="Libellé"
+            [value]="libelle()"
+            placeholder="Nom du modèle"
+            (valueChange)="libelle.set($event)"
+          />
+        </div>
+
+        <!-- Objet -->
+        <div class="form-field">
+          <app-form-field
+            label="Objet (courriel)"
+            [value]="objet()"
+            placeholder="Objet du courriel"
+            (valueChange)="objet.set($event)"
+          />
+        </div>
+
+        <!-- Expéditeur -->
+        <div class="form-field">
+          <app-form-field
+            label="E-mail expéditeur"
+            type="email"
+            [value]="expediteur()"
+            placeholder="notifications@utss.tn"
+            (valueChange)="expediteur.set($event)"
+          />
+        </div>
+
+        <!-- Copie -->
+        <div class="form-field">
+          <app-form-field
+            label="E-mail en copie"
+            type="email"
+            [value]="copie()"
+            placeholder="suivi@utss.tn"
+            (valueChange)="copie.set($event)"
+          />
+        </div>
+
+        <!-- Texte français -->
+        <div class="form-field">
+          <app-form-field
+            label="Texte · FR"
+            [value]="texteFR()"
+            placeholder="Rédigez le message en français..."
+            (valueChange)="texteFR.set($event)"
+          />
+        </div>
+
+        <!-- Texte arabe -->
+        <div class="form-field">
+          <app-form-field
+            label="Texte · AR"
+            [value]="texteAR()"
+            direction="rtl"
+            placeholder="اكتب الرسالة باللغة العربية..."
+            (valueChange)="texteAR.set($event)"
+          />
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Modèles existants -->
+  <app-card>
+    <div class="existing-templates-content">
+
+      <app-summary-header
+        title="Modèles existants"
+        [description]="totalCount() + ' modèles.'"
+      />
+
+      <div class="table-container">
+        <app-data-table
+          [columns]="columns"
+          [rows]="tableRows()"
+          [enableSorting]="false"
+          emptyMessage="Aucun modèle enregistré."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- Actions -->
+  <div class="templates-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="sm"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le modèle"
+      variant="primary"
+      size="sm"
+      (clicked)="saveTemplate()"
+    />
+
+  </div>
+
+</div>

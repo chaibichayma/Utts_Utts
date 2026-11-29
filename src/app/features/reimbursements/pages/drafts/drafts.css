@@ -1,0 +1,178 @@
+
+/* ========================================
+   PAGE TRAITES
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.drafts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.drafts-page > app-page-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CARTES
+======================================== */
+
+.drafts-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.drafts-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.drafts-card-content > app-summary-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   FORMULAIRE
+======================================== */
+
+.installment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.installment-field {
+  grid-column: span 2;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.installment-field:nth-child(4),
+.installment-field:nth-child(5) {
+  grid-column: span 3;
+}
+
+.installment-field app-select-field,
+.installment-field app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   TABLEAU
+======================================== */
+
+.installments-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.installments-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.drafts-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.drafts-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .installment-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .installment-field,
+  .installment-field:nth-child(4),
+  .installment-field:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .drafts-page {
+    gap: 14px;
+  }
+
+  .installment-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .installment-field,
+  .installment-field:nth-child(4),
+  .installment-field:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .drafts-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .drafts-actions app-button {
+    width: 100%;
+  }
+
+  .drafts-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

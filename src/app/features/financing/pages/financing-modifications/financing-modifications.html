@@ -71,11 +71,12 @@
 
     <div class="table-wrapper">
       <app-data-table
-        [columns]="columns"
-        [rows]="requests()"
-        emptyMessage="Aucune demande de modification"
-        [enableSorting]="false"
-      />
+  [columns]="columns"
+  [rows]="requests()"
+  [enableSorting]="false"
+  [rowClickable]="true"
+  (rowAction)="openModificationDetail($event)"
+/>
     </div>
 
   </app-card>

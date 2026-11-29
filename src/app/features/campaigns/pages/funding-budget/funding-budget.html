@@ -1,0 +1,88 @@
+
+<main class="funding-budget-page">
+
+  <app-page-header
+    title="Budget par ligne de financement"
+    description="2.4 · Enveloppe globale de la campagne pour chaque ligne de financement."
+  />
+
+  <!-- FORMULAIRE DU BUDGET -->
+  <app-card>
+    <div class="budget-card-content">
+
+      <app-summary-header
+        title="Enveloppe de la ligne"
+        description="Le montant global est ensuite ventilé entre les gouvernorats."
+      />
+
+      <div class="budget-form-row">
+
+        <app-select-field
+          label="Campagne"
+          [options]="campaignOptions"
+          [value]="selectedCampaign()"
+          (valueChange)="onCampaignChange($event)"
+        />
+
+        <app-select-field
+          label="Ligne de financement"
+          [options]="fundingLineOptions"
+          [value]="selectedFundingLine()"
+          (valueChange)="onFundingLineChange($event)"
+        />
+
+        <app-form-field
+          label="Montant global (DT)"
+          type="number"
+          [value]="globalAmount()"
+          placeholder="Saisir le montant global"
+          (valueChange)="onAmountChange($event)"
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES BUDGETS -->
+  <app-card>
+    <div class="budget-card-content">
+
+      <app-summary-header
+        [title]="'Budgets de la campagne ' + selectedCampaign()"
+        [description]="budgetDescription()"
+      />
+
+      <div class="budget-table-wrapper">
+
+        <app-data-table
+          [columns]="budgetColumns"
+          [rows]="budgetRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun budget enregistré pour cette campagne."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="budget-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le budget"
+      variant="primary"
+      size="md"
+      (clicked)="saveBudget()"
+    />
+
+  </div>
+
+</main>

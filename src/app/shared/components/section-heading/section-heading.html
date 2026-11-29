@@ -1,0 +1,22 @@
+
+<section class="section-heading">
+
+  <div class="section-icon">
+    {{ icon() }}
+  </div>
+
+  <div class="section-content">
+    <h2>{{ title() }}</h2>
+
+    @if (description()) {
+      <p>{{ description() }}</p>
+    }
+  </div>
+
+  @if (arabicLabel()) {
+    <span class="section-arabic" dir="rtl">
+      {{ arabicLabel() }}
+    </span>
+  }
+
+</section>

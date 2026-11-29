@@ -1,0 +1,134 @@
+
+<main class="final-validation-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Validation finale"
+    description="6.4 · Décision finale, montant approuvé, validateur et date de validation."
+  />
+
+  <!-- INFORMATION SUR LE MONTANT APPROUVÉ -->
+  <app-info-alert
+    title="Montant approuvé"
+    message="Le montant approuvé est enregistré dans un champ distinct : le montant demandé est conservé pour la transparence."
+    type="info"
+  />
+
+  <!-- FORMULAIRE DE VALIDATION -->
+  <app-card>
+
+    <app-summary-header
+      title="Décision finale"
+      description="La validation lance la phase de suivi du dossier."
+    />
+
+    <div class="final-form-grid">
+
+      <!-- Les trois champs sur la même ligne -->
+  <div class="financing-fields-row">
+
+  <div class="financing-field">
+    <app-select-field
+      label="Dossier de financement"
+      [options]="dossierOptions"
+      [value]="selectedDossier()"
+      placeholder="Choisir un dossier"
+      (valueChange)="onDossierChange($event)"
+    />
+  </div>
+
+  <div class="financing-field">
+    <app-readonly-field
+      label="Montant demandé"
+      [value]="requestedAmount"
+    />
+  </div>
+
+  <div class="financing-field">
+    <app-form-field
+      label="Montant approuvé (DT)"
+      type="number"
+      [value]="approvedAmount()"
+      (valueChange)="onAmountChange($event)"
+    />
+  </div>
+
+</div>
+
+      <!-- DEUXIÈME LIGNE : DÉCISION, VALIDATEUR ET DATE -->
+<div class="financing-fields-row">
+
+  <div class="financing-field">
+    <app-select-field
+      label="Décision finale"
+      [options]="decisionOptions"
+      [value]="selectedDecision()"
+      placeholder="Choisir une décision"
+      (valueChange)="onDecisionChange($event)"
+    />
+  </div>
+
+  <div class="financing-field">
+    <app-readonly-field
+      label="Validateur"
+      [value]="validator"
+    />
+  </div>
+
+  <div class="financing-field">
+    <app-form-field
+      label="Date de validation"
+      type="date"
+      [value]="validationDate()"
+      (valueChange)="onDateChange($event)"
+    />
+  </div>
+
+</div>
+
+      <!-- COMMENTAIRES FR / AR -->
+<div class="financing-fields-row comments-fields-row">
+
+  <div class="financing-field">
+    <app-form-field
+      label="Commentaire · FR"
+      [value]="commentFR()"
+      (valueChange)="onCommentFRChange($event)"
+    />
+  </div>
+
+  <div class="financing-field">
+    <app-form-field
+      label="Commentaire · AR"
+      direction="rtl"
+      [value]="commentAR()"
+      (valueChange)="onCommentARChange($event)"
+    />
+  </div>
+
+</div>
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="final-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Valider le dossier"
+      variant="primary"
+      size="md"
+      (clicked)="validateDossier()"
+    />
+
+  </div>
+
+
+</main>

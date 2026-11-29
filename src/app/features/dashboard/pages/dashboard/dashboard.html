@@ -1,32 +1,48 @@
-
 <main class="dashboard-page">
 
   <!-- En-tête -->
   <div class="dashboard-header">
-
   <app-page-header
     title="Tableau de bord"
     description="Vue consolidée des financements, remboursements et activités terrain"
   />
 
   <div class="current-time">
-    <span>↻</span>
-    Aujourd'hui, {{ currentDate }}
-  </div>
-
+  <span class="refresh-icon">↻</span>
+  <span>Aujourd'hui, {{ currentDate }}</span>
+</div>
 </div>
 
   <!-- Filtres principaux -->
-  <section class="top-filters">
+  <!-- Filtres principaux -->
+<section class="top-filters">
+
+  <div class="filters-content">
+
     <app-dashboard-filter-bar
       [filters]="topFilters()"
       (filterChange)="onTopFilterChange($event)"
     />
-  </section>
+
+    @if (isGovernorateMode) {
+      <span class="governorate-badge">
+        Gouvernorat : {{ currentGovernorate() }}
+      </span>
+    }
+
+  </div>
+
+  @if (isGovernorateMode) {
+    <p class="governorate-note">
+      {{ governorateNote() }}
+    </p>
+  }
+
+</section>
 
   <!-- KPI -->
   <section class="kpi-grid">
-    @for (kpi of kpis; track kpi.title) {
+    @for (kpi of kpis(); track kpi.title) {
       <app-dashboard-kpi-card
         [title]="kpi.title"
         [arabicLabel]="kpi.arabicLabel"
@@ -40,33 +56,47 @@
   </section>
 
   <!-- Périmètre d'analyse -->
-  <section class="analysis-toolbar">
-    <div>
-      <h2>Périmètre d'analyse</h2>
-      <p>Les graphiques et indicateurs sont mis à jour selon la sélection</p>
-    </div>
+<section
+  class="analysis-toolbar"
+  [class.governorate-mode]="isGovernorateMode"
+>
+  <div>
+    <h2>Périmètre d'analyse</h2>
+    <p>Les graphiques et indicateurs sont mis à jour selon la sélection</p>
+  </div>
 
-    <div class="analysis-filters">
-      <app-dashboard-filter-bar
-        [filters]="analysisFilters()"
-        (filterChange)="onAnalysisFilterChange($event)"
-      />
-    </div>
+  <div class="analysis-filters">
+    <app-dashboard-filter-bar
+      [filters]="analysisFilters()"
+      (filterChange)="onAnalysisFilterChange($event)"
+    />
+  </div>
+</section>
+
+  <!-- Avancement des dossiers -->
+  <section class="progress-section">
+    <app-card
+      title="Avancement des dossiers"
+      subtitle="Pourcentage moyen de réalisation des projets financés, par campagne."
+    >
+      <div class="campaign-progress-grid">
+        @for (campaign of campaignProgress; track campaign.name) {
+          <app-repayment-progress
+            [note]="campaign.name"
+            [value]="campaign.percentage"
+          />
+        }
+      </div>
+    </app-card>
   </section>
 
   <!-- Analyse des financements -->
-  <section class="section-title">
-    <div class="section-icon">▥</div>
-
-    <div>
-      <h2>Analyse des financements</h2>
-      <p>Répartition du portefeuille actif</p>
-    </div>
-
-    <span class="section-arabic" dir="rtl">
-      بيانات محفظة التمويل
-    </span>
-  </section>
+  <app-section-heading
+    title="Analyse des financements"
+    description="Répartition du portefeuille actif"
+    arabicLabel="بيانات محفظة التمويل"
+    icon="▥"
+  />
 
   <section class="charts-grid">
 
@@ -79,9 +109,9 @@
       minHeight="205px"
     >
       <app-donut-chart
-        [items]="fundingSources"
-        centerValue="482,5 k"
-        centerLabel="DT alloués"
+        [items]="fundingSources()"
+        [centerValue]="isGovernorateMode ? '100 %' : '482,5 k'"
+        [centerLabel]="isGovernorateMode ? 'répartition' : 'DT alloués'"
         [size]="150"
         [strokeWidth]="22"
       />
@@ -96,7 +126,7 @@
       minHeight="205px"
     >
       <app-bar-chart
-        [items]="interventionAxes"
+        [items]="interventionAxes()"
         [maxValue]="80"
       />
     </app-chart-card>
@@ -110,7 +140,7 @@
       minHeight="205px"
     >
       <app-donut-chart
-        [items]="genderDistribution"
+        [items]="genderDistribution()"
         centerValue="1 284"
         centerLabel="bénéficiaires"
         [size]="160"
@@ -127,7 +157,7 @@
       minHeight="205px"
     >
       <app-horizontal-bar-chart
-        [items]="delegations"
+        [items]="delegations()"
         [maxValue]="200"
       />
     </app-chart-card>
@@ -141,7 +171,7 @@
       minHeight="205px"
     >
       <app-horizontal-bar-chart
-        [items]="localities"
+        [items]="localities()"
         [maxValue]="180"
         valueSuffix=" projets"
       />
@@ -167,21 +197,33 @@
         @for (campaign of campaigns; track campaign.name) {
           <div class="campaign-row">
 
-            <div class="campaign-name">
-              {{ campaign.name }}
+            <div class="campaign-row-info">
+              <strong class="campaign-name">
+                {{ campaign.name }}
+              </strong>
 
-              <div class="campaign-progress">
-                <div [style.width.%]="campaign.rate"></div>
-              </div>
+              <span class="campaign-amount">
+                {{ campaign.amount }}
+              </span>
+
+              <span class="campaign-dossiers">
+                {{ campaign.dossiers }} projets
+              </span>
+
+              <strong class="campaign-rate">
+                {{ campaign.rate }}%
+              </strong>
             </div>
 
-            <span>{{ campaign.amount }}</span>
-            <span>{{ campaign.dossiers }} projets</span>
-            <strong>{{ campaign.rate }}%</strong>
-
+            <app-repayment-progress
+              [value]="campaign.rate"
+              [showHeader]="false"
+              size="compact"
+              barWidth="100%"
+              maxWidth="100%"
+            />
           </div>
         }
-
       </div>
     </app-chart-card>
 
@@ -191,29 +233,33 @@
   <section class="financial-section">
 
     <div class="financial-heading">
-      <div class="section-icon">▤</div>
+      <app-section-heading
+        title="Indicateurs financiers"
+        description="Situation budgétaire et performance de remboursement"
+        arabicLabel="المؤشرات المالية"
+        icon="▤"
+      />
 
-      <div>
-        <h2>Indicateurs financiers</h2>
-        <p>Situation budgétaire et performance de remboursement</p>
-      </div>
-
-      <span class="financial-period">Septembre 2026</span>
+      <span class="financial-period">
+        Septembre 2026
+      </span>
     </div>
 
     <div class="financial-grid">
 
+      <!-- Budget restant -->
       <app-metric-progress-card
         title="Budget total restant"
         description="Situation budgétaire"
         arabicLabel="إجمالي الميزانية المتبقية"
-        [value]="budgetRemaining"
+        [value]="budgetRemaining()"
         target="sur un budget initial de 740 000 DT"
         progressLabel="Budget consommé"
-        [percentage]="budgetPercentage"
+        [percentage]="budgetPercentage()"
         color="#285c40"
       />
 
+      <!-- Remboursements par campagne -->
       <div class="campaign-repayments">
 
         <div class="repayment-heading">
@@ -234,199 +280,193 @@
               <b>{{ campaign.percentage }}%</b>
             </div>
 
-            <div class="repayment-track">
-              <div [style.width.%]="campaign.percentage"></div>
-            </div>
-
+            <app-repayment-progress
+              [value]="campaign.percentage"
+              [showHeader]="false"
+              barWidth="100%"
+              maxWidth="none"
+            />
           </div>
         }
 
+        <!-- Remboursement global -->
         <div class="overall-repayment">
+
           <div class="overall-circle">
-            {{ overallRepayment }}%
+            {{ overallRepayment() }}%
           </div>
 
           <div class="overall-content">
             <strong>Pourcentage de remboursement total</strong>
-            <div class="overall-track">
-              <div [style.width.%]="overallRepayment"></div>
-            </div>
+
+            <app-repayment-progress
+              [value]="overallRepayment()"
+              [showHeader]="false"
+              barWidth="100%"
+              maxWidth="none"
+            />
+
             <small>+2,4 points par rapport au mois précédent</small>
           </div>
 
-          <span dir="rtl">نسبة السداد الإجمالية</span>
+          <span class="overall-arabic" dir="rtl">
+            نسبة السداد الإجمالية
+          </span>
         </div>
 
       </div>
-
     </div>
-
   </section>
 
   <!-- Activités terrain -->
-  
-<section class="activities-grid">
+  <section class="activities-grid">
 
-  <!-- Colonne gauche : visites planifiées -->
-  <div class="visits-card">
+    <!-- Visites planifiées -->
+    <div class="visits-card">
 
-    <header class="activity-header">
-      <div class="activity-icon purple">
-        <span>♙</span>
+      <div class="activity-section-heading">
+        <app-section-heading
+          title="Visites planifiées par campagne"
+          description="Programme des équipes terrain"
+          arabicLabel="الزيارات الميدانية"
+          icon="♙"
+        />
+
+        <span class="count-badge warning-badge">
+          12 visites à venir
+        </span>
       </div>
 
-      <div class="activity-heading">
-        <h2>Visites planifiées par campagne</h2>
-        <p>Programme des équipes terrain</p>
+      <app-data-table
+        [columns]="visitColumns"
+        [rows]="plannedVisits"
+        [enableSorting]="false"
+        emptyMessage="Aucune visite planifiée."
+      />
+
+      <div class="planning-action">
+        <app-button
+          label="Voir le planning complet →"
+          variant="primary"
+          size="md"
+          (clicked)="openPlanning()"
+        />
       </div>
 
-      <span class="activity-arabic" dir="rtl">
-        الزيارات الميدانية
-      </span>
+      <!-- Charge terrain -->
+      <div class="field-workload">
+        <h3>Charge terrain par campagne cette semaine</h3>
 
-      <span class="count-badge warning-badge">
-        12 visites à venir
-      </span>
-    </header>
+        <div class="workload-grid">
+          <div class="workload-item">
+            <span>ESS 2026-A</span>
+            <strong>5 visites</strong>
+          </div>
 
-    <app-data-table
-  [columns]="visitColumns"
-  [rows]="plannedVisits"
-  [enableSorting]="false"
-  emptyMessage="Aucune visite planifiée."
-/>
+          <div class="workload-item">
+            <span>Jeunes 2025-B</span>
+            <strong>4 visites</strong>
+          </div>
 
-    <div class="planning-action">
-  <app-button
-    label="Voir le planning complet →"
-    variant="primary"
-    size="md"
-    (clicked)="openPlanning()"
-  />
-</div>
+          <div class="workload-item">
+            <span>Artisanat 2025-A</span>
+            <strong>3 visites</strong>
+          </div>
 
-    <!-- Charge terrain -->
-    <div class="field-workload">
-      <h3>Charge terrain par campagne cette semaine</h3>
-
-      <div class="workload-grid">
-
-        <div class="workload-item">
-          <span>ESS 2026-A</span>
-          <strong>5 visites</strong>
+          <div class="workload-arabic" dir="rtl">
+            عدد الزيارات حسب الحملة هذا الأسبوع
+          </div>
         </div>
-
-        <div class="workload-item">
-          <span>Jeunes 2025-B</span>
-          <strong>4 visites</strong>
-        </div>
-
-        <div class="workload-item">
-          <span>Artisanat 2025-A</span>
-          <strong>3 visites</strong>
-        </div>
-
-        <div class="workload-arabic" dir="rtl">
-          عدد الزيارات حسب الحملة هذا الأسبوع
-        </div>
-
       </div>
+
     </div>
 
-  </div>
+    <!-- Activités à droite -->
+    <div class="right-activities">
 
-  <!-- Colonne droite -->
-  <div class="right-activities">
+      <!-- Traites à régler -->
+      <app-dashboard-activity-card
+        class="payments-card"
+        title="Traites à régler cette semaine"
+        subtitle="Échéances prioritaires"
+        icon="♧"
+        iconClass="bell-icon"
+        arabic="أقساط هذا الأسبوع"
+        badge="7 traites"
+        badgeClass="danger-badge"
+      >
+        <div class="payments-list">
+          @for (payment of upcomingPayments; track payment.id) {
+            <div class="payment-item">
 
-    <app-dashboard-activity-card
-  class="payments-card"
-  title="Traites à régler cette semaine"
-  subtitle="Échéances prioritaires"
-  icon="♧"
-  iconClass="bell-icon"
-  arabic="أقساط هذا الأسبوع"
-  badge="7 traites"
-  badgeClass="danger-badge"
->
+              <div class="payment-avatar">
+                {{ payment.initials }}
+              </div>
 
-  <div class="payments-list">
-    @for (payment of upcomingPayments; track payment.id) {
-      <div class="payment-item">
+              <div class="payment-information">
+                <strong>{{ payment.name }}</strong>
+                <small>{{ payment.reference }}</small>
+              </div>
 
-        <div class="payment-avatar">
-          {{ payment.initials }}
+              <span
+                class="payment-date"
+                [class.danger]="payment.statusType === 'danger'"
+                [class.warning]="payment.statusType === 'warning'"
+                [class.info]="payment.statusType === 'info'"
+              >
+                {{ payment.date }}
+              </span>
+            </div>
+          }
         </div>
 
-        <div class="payment-information">
-          <strong>{{ payment.name }}</strong>
-          <small>{{ payment.reference }}</small>
+        <div class="reminder-action">
+          <app-button
+            label="Envoyer les rappels"
+            variant="danger"
+            size="md"
+            (clicked)="sendPaymentReminders()"
+          />
+        </div>
+      </app-dashboard-activity-card>
+
+      <!-- Projets en recouvrement -->
+      <app-dashboard-activity-card
+        class="small-stat-card recovery-card"
+        title="Projets en recouvrement"
+        icon="✓"
+        iconClass="green"
+        arabic="مشاريع قيد الاستخلاص"
+      >
+        <div class="small-stat-value">
+          {{ recoveryProjects() }}
         </div>
 
-        <span
-          class="payment-date"
-          [class.danger]="payment.statusType === 'danger'"
-          [class.warning]="payment.statusType === 'warning'"
-          [class.info]="payment.statusType === 'info'"
-        >
-          {{ payment.date }}
-        </span>
+        <div class="small-stat-bottom">
+          <span>{{ recoverySubtitle }}</span>
+          <strong>Actif</strong>
+        </div>
+      </app-dashboard-activity-card>
 
-      </div>
-    }
-  </div>
+      <!-- Projets en contentieux -->
+      <app-dashboard-activity-card
+        class="small-stat-card litigation-card"
+        title="Projets en contentieux"
+        icon="⚠"
+        iconClass="red"
+        arabic="مشاريع قيد التقاضي"
+      >
+        <div class="small-stat-value">
+          {{ litigationProjects() }}
+        </div>
 
-  <div class="reminder-action">
-    <app-button
-      label="➤ Envoyer les rappels"
-      variant="danger"
-      size="md"
-      (clicked)="sendPaymentReminders()"
-    />
-  </div>
+        <div class="small-stat-bottom">
+          <span>{{ litigationSubtitle }}</span>
+          <strong>À traiter</strong>
+        </div>
+      </app-dashboard-activity-card>
 
-</app-dashboard-activity-card>
-
-<app-dashboard-activity-card
-  class="small-stat-card recovery-card"
-  title="Projets en recouvrement"
-  icon="✓"
-  iconClass="green"
-  arabic="مشاريع قيد الاستخلاص"
->
-
-  <div class="small-stat-value">
-    {{ recoveryProjects }}
-  </div>
-
-  <div class="small-stat-bottom">
-    <span>{{ recoverySubtitle }}</span>
-    <strong>Actif</strong>
-  </div>
-
-</app-dashboard-activity-card>
-
-<app-dashboard-activity-card
-  class="small-stat-card litigation-card"
-  title="Projets en contentieux"
-  icon="⚠"
-  iconClass="red"
-  arabic="مشاريع قيد التقاضي"
->
-
-  <div class="small-stat-value">
-    {{ litigationProjects }}
-  </div>
-
-  <div class="small-stat-bottom">
-    <span>{{ litigationSubtitle }}</span>
-    <strong>À traiter</strong>
-  </div>
-
-</app-dashboard-activity-card>
-
-  </div>
-
-</section>
-
+    </div>
+  </section>
 
 </main>

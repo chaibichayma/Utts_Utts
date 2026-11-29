@@ -1,0 +1,84 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Icône */
+.section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #eaf2ec;
+  color: #285642;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Titre et description */
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.section-content h2 {
+  margin: 0;
+  color: #263b30;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.section-content p {
+  margin: 0;
+  color: #78847c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Texte arabe */
+.section-arabic {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #78847c;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .section-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .section-content {
+    flex: 1;
+  }
+
+  .section-content h2 {
+    font-size: 15px;
+  }
+
+  .section-arabic {
+    width: 100%;
+    margin-left: 48px;
+    font-size: 12px;
+  }
+}

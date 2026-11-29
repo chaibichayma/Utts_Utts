@@ -1,5 +1,7 @@
 
 import { Component, computed, input } from '@angular/core';
+import { RepaymentProgress } from
+  '../../../../shared/components/repayment-progress/repayment-progress';
 
 export interface HorizontalBarItem {
   label: string;
@@ -10,6 +12,7 @@ export interface HorizontalBarItem {
 @Component({
   selector: 'app-horizontal-bar-chart',
   standalone: true,
+  imports: [RepaymentProgress],
   templateUrl: './horizontal-bar-chart.html',
   styleUrl: './horizontal-bar-chart.css',
 })

@@ -1,0 +1,95 @@
+
+<main class="signatures-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Suivi des signatures"
+    description="7.2 · Liste des conventions, date de signature et fichier associé."
+  />
+
+  <!-- ENREGISTRER UNE SIGNATURE -->
+  <app-card>
+
+    <app-summary-header
+      title="Enregistrer une signature"
+      description="Joignez la convention signée et indiquez la date de signature."
+    />
+
+    <div class="signature-form-grid">
+
+      <!-- CONVENTION -->
+      <div class="signature-field">
+        <app-select-field
+          label="Convention"
+          [options]="conventionOptions()"
+          [value]="selectedConvention()"
+          placeholder="Choisir une convention"
+          (valueChange)="onConventionChange($event)"
+        />
+      </div>
+
+      <!-- DATE DE SIGNATURE -->
+      <div class="signature-field">
+        <app-form-field
+          label="Date de signature"
+          type="date"
+          [value]="signatureDate()"
+          (valueChange)="onDateChange($event)"
+        />
+      </div>
+
+      <!-- FICHIER -->
+      <div class="signature-field">
+        <app-form-field
+          label="Fichier de la convention signée"
+          [value]="signatureFile()"
+          (valueChange)="onFileChange($event)"
+        />
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- LISTE DES CONVENTIONS -->
+  <app-card>
+
+    <app-summary-header
+      title="Conventions"
+      [description]="conventions().length + ' conventions.'"
+    />
+
+    <div class="signature-table-wrapper">
+
+      <app-data-table
+        [columns]="conventionColumns"
+        [rows]="tableRows()"
+        [showActions]="false"
+        [enableSorting]="false"
+        emptyMessage="Aucune convention disponible"
+      />
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="signature-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la signature"
+      variant="primary"
+      size="md"
+      (clicked)="saveSignature()"
+    />
+
+  </div>
+
+</main>

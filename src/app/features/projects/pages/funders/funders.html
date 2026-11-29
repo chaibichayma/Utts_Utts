@@ -1,0 +1,96 @@
+
+<main class="funders-page">
+
+  <app-page-header
+    title="Bailleur de fonds"
+    description="3.4 · Annuaire des bailleurs de fonds."
+  />
+
+  <!-- FORMULAIRE -->
+  <app-card>
+    <div class="funder-card-content">
+
+      <app-summary-header
+        title="Bailleur de fonds"
+        description="Le libellé arabe est facultatif."
+      />
+
+      <div class="funder-form">
+
+        <!-- CODE SUR TOUTE LA LARGEUR -->
+        <div class="funder-code-field">
+          <app-form-field
+            label="Code"
+            [value]="code()"
+            placeholder="Ex. BLR-BTS"
+            (valueChange)="updateCode($event)"
+          />
+        </div>
+
+        <!-- LIBELLÉS -->
+        <div class="funder-labels-row">
+
+          <app-form-field
+            label="Libellé - FR"
+            [value]="labelFr()"
+            placeholder="Saisir le nom du bailleur en français"
+            (valueChange)="updateLabelFr($event)"
+          />
+
+          <app-form-field
+            label="Libellé - AR"
+            [value]="labelAr()"
+            placeholder="التسمية باللغة العربية"
+            direction="rtl"
+            (valueChange)="updateLabelAr($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES BAILLEURS -->
+  <app-card>
+    <div class="funder-card-content">
+
+      <app-summary-header
+        title="Bailleurs existants"
+        [description]="fundersDescription()"
+      />
+
+      <div class="funders-table-wrapper">
+
+        <app-data-table
+          [columns]="columns"
+          [rows]="funders()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun bailleur de fonds disponible."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="funder-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le bailleur"
+      variant="primary"
+      size="md"
+      (clicked)="saveFunder()"
+    />
+
+  </div>
+
+</main>

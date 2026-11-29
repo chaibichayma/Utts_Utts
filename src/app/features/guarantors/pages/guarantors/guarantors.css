@@ -1,125 +1,153 @@
+
+/* =========================================
+   PAGE GARANTS
+========================================= */
+
 :host {
   display: block;
-  min-width: 0;
   width: 100%;
-  color: #1f2b25;
-  font-family: inherit;
+  min-width: 0;
+  box-sizing: border-box;
+  color: #1d2b25;
 }
 
 .guarantors-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
-  min-height: 100%;
-  padding: 24px;
-  background: #f4f7f4;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
 }
 
-/* ================================
-   HEADER
-================================ */
+/* =========================================
+   EN-TÊTE
+========================================= */
 
-.page-header {
-  display: flex;
+.page-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   width: 100%;
   min-width: 0;
 }
 
-.page-header app-page-header {
+.page-heading app-page-header {
   display: block;
+  width: 100%;
   min-width: 0;
-  flex: 1;
 }
 
-.page-header app-button {
-  display: block;
+.page-heading app-button {
+  display: inline-flex;
+  width: auto;
+  min-width: max-content;
   flex-shrink: 0;
+  justify-self: end;
 }
 
-/* ================================
+/* =========================================
    CONTEXTE RÉGIONAL
-================================ */
+========================================= */
 
 .page-context {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   min-width: 0;
-  color: #77837b;
-  font-size: 13px;
+  color: #66736b;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
-/* ================================
+.page-context app-status-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+}
+
+/* =========================================
    CARTES
-================================ */
+========================================= */
 
 .content-card {
+  display: block;
   width: 100%;
   min-width: 0;
-  padding: 22px;
+  padding: 20px;
   border: 1px solid #e5eae6;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+  box-shadow: 0 3px 9px rgb(30 55 40 / 8%);
+  box-sizing: border-box;
 }
 
-.filter-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* ================================
+/* =========================================
    RECHERCHE
-================================ */
+========================================= */
 
-app-search-field {
+.filter-card app-summary-header {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.filter-card app-search-field {
   display: block;
   width: 100%;
   min-width: 0;
 }
 
-/* ================================
+/* =========================================
    FILTRES
-================================ */
+========================================= */
 
 .filters-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-  gap: 16px;
+  align-items: center;
+  gap: 14px;
   width: 100%;
   min-width: 0;
+  margin-top: 18px;
 }
 
 .filters-row app-readonly-field,
 .filters-row app-select-field {
   display: block;
-  min-width: 0;
   width: 100%;
+  min-width: 0;
 }
 
-/* ================================
+/* NOTE INFORMATIVE */
+
+.filter-card app-info-note {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* =========================================
    TABLEAU
-================================ */
+========================================= */
 
 .table-card {
   padding-bottom: 18px;
 }
 
-.table-heading {
-  margin-bottom: 18px;
+.table-card app-summary-header {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
 }
 
 .table-wrapper {
+  display: block;
   width: 100%;
   min-width: 0;
   overflow-x: auto;
@@ -127,56 +155,88 @@ app-search-field {
 
 .table-wrapper app-data-table {
   display: block;
+  width: 100%;
   min-width: 680px;
 }
 
-/* ================================
-   RESPONSIVE
-================================ */
+/* =========================================
+   PAGINATION
+========================================= */
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.table-footer app-data-table-pagination {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   NOTE DE FIN DE PAGE
+========================================= */
+
+.guarantors-page > app-info-note {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   RESPONSIVE : TABLETTES
+========================================= */
 
 @media (max-width: 900px) {
-  .guarantors-page {
-    padding: 18px;
+
+  .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .page-heading app-button {
+    justify-self: start;
   }
 
   .filters-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 }
 
+/* =========================================
+   RESPONSIVE : MOBILES
+========================================= */
+
 @media (max-width: 600px) {
+
   .guarantors-page {
-    padding: 12px;
-    gap: 16px;
-  }
-
-  .page-header {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .page-header app-button {
-    width: 100%;
+    gap: 14px;
+    padding: 2px 0 12px;
   }
 
   .content-card {
-    padding: 15px;
+    padding: 14px;
+  }
+
+  .page-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
   }
 
   .filters-row {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .table-footer {
     justify-content: center;
   }
 
-  .table-wrapper app-data-table {
-    min-width: 600px;
-  }
-
-  .page-context {
-    font-size: 12px;
-  }
 }

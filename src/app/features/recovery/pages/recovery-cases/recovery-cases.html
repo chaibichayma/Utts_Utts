@@ -1,70 +1,86 @@
 
-<div class="recovery-page">
+<main class="recovery-cases-page">
 
-  <!-- En-tête -->
   <app-page-header
     title="Dossiers en recouvrement"
-    description="10.2 - Dossiers au statut recouvrement avec l'historique des actions."
+    description="10.2 · Dossiers au statut recouvrement avec l’historique des actions."
   />
 
-  <!-- Filtres -->
-  <app-card
-    title="Filtrer"
-    subtitle="Choisissez un gouvernorat ou une campagne."
-  >
+  <!-- FILTRES -->
+  <app-card>
+    <div class="recovery-card-content">
 
-    <div class="filter-grid">
+      <app-summary-header
+        title="Filtrer"
+        description="Choisissez un gouvernorat ou une campagne."
+      />
 
-  <app-select-field
-    label="Gouvernorat"
-    [value]="governorateFilter()"
-    [options]="governorates"
-    (valueChange)="updateGovernorateValue($event)"
-  />
+      <div class="filters-grid">
 
-  <app-select-field
-    label="Campagne"
-    [value]="campaignFilter()"
-    [options]="['all', ...campaigns]"
-    (valueChange)="updateCampaignValue($event)"
-  />
+        <app-select-field
+          label="Gouvernorat"
+          [options]="governorateOptions"
+          [value]="selectedGovernorate()"
+          (valueChange)="onGovernorateChange($event)"
+        />
 
-</div>
+        <app-select-field
+          label="Campagne"
+          [options]="campaignOptions"
+          [value]="selectedCampaign()"
+          (valueChange)="onCampaignChange($event)"
+        />
 
+      </div>
+    </div>
   </app-card>
 
-  <!-- Dossiers en recouvrement -->
-  <app-card
-    title="Dossiers en recouvrement"
-    [subtitle]="caseSubtitle()"
-  >
+  <!-- LISTE DES DOSSIERS -->
+  <app-card>
+    <div class="recovery-card-content">
 
-    <app-data-table
-      [columns]="caseColumns"
-      [rows]="filteredCases()"
-      [enableSorting]="false"
-      emptyMessage="Aucun dossier en recouvrement pour ces filtres."
-    />
+      <app-summary-header
+        title="Dossiers en recouvrement"
+        [description]="casesDescription()"
+      />
 
+      <div class="recovery-table-wrapper">
+        <app-data-table
+          [columns]="caseColumns"
+          [rows]="caseRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun dossier en recouvrement trouvé."
+        />
+      </div>
+
+    </div>
   </app-card>
 
-  <!-- Historique des actions -->
-  <app-card
-    [title]="'Historique des actions du dossier ' + (selectedCase()?.reference ?? '')"
-    [subtitle]="actionSubtitle()"
-  >
+  <!-- HISTORIQUE -->
+  <app-card>
+    <div class="recovery-card-content">
 
-    <app-data-table
-      [columns]="actionColumns"
-      [rows]="filteredActions()"
-      [enableSorting]="false"
-      emptyMessage="Aucune action enregistrée pour ce dossier."
-    />
+      <app-summary-header
+        [title]="'Historique des actions du dossier ' + selectedCase()"
+        [description]="historyDescription()"
+      />
 
+      <div class="recovery-table-wrapper">
+        <app-data-table
+          [columns]="historyColumns"
+          [rows]="historyActions()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune action enregistrée pour ce dossier."
+        />
+      </div>
+
+    </div>
   </app-card>
 
-  <!-- Actions -->
-  <div class="recovery-actions">
+  <!-- BOUTONS -->
+  <div class="recovery-actions-buttons">
 
     <app-button
       label="Annuler"
@@ -77,10 +93,9 @@
       label="Ouvrir le dossier"
       variant="primary"
       size="md"
-      [disabled]="!selectedCase()"
-      (clicked)="openCase()"
+      (clicked)="openDossier()"
     />
 
   </div>
 
-</div>
+</main>

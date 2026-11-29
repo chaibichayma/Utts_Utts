@@ -20,6 +20,7 @@ export interface DashboardFilter {
   styleUrl: './dashboard-filter-bar.css',
 })
 export class DashboardFilterBar {
+
   readonly filters = input.required<DashboardFilter[]>();
 
   readonly filterChange = output<{
@@ -30,6 +31,9 @@ export class DashboardFilterBar {
   onChange(key: string, event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
 
-    this.filterChange.emit({ key, value });
+    this.filterChange.emit({
+      key,
+      value,
+    });
   }
 }

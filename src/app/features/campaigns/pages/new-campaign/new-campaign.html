@@ -1,0 +1,127 @@
+
+<main class="new-campaign-page">
+
+  <app-page-header
+    title="Nouvelle campagne"
+    description="2.2 · Création d'une campagne : source, projet, période, fréquence des visites."
+  />
+
+  <!-- FORMULAIRE CAMPAGNE -->
+  <app-card>
+    <div class="campaign-card-content">
+
+      <app-summary-header
+        title="Campagne"
+        description="Les libellés sont saisis en français et en arabe."
+      />
+
+      <div class="campaign-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="campaign-row-two">
+
+          <app-select-field
+            label="Source de financement"
+            [options]="sourceOptions"
+            [value]="selectedSource()"
+            (valueChange)="onSourceChange($event)"
+          />
+
+          <app-select-field
+            label="Projet"
+            [options]="projectOptions"
+            [value]="selectedProject()"
+            (valueChange)="onProjectChange($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="campaign-row-two">
+
+          <app-form-field
+            label="Code"
+            [value]="code()"
+            placeholder="Ex. CAM-ART-27"
+            (valueChange)="onCodeChange($event)"
+          />
+
+          <app-select-field
+            label="Statut"
+            [options]="statusOptions"
+            [value]="selectedStatus()"
+            (valueChange)="onStatusChange($event)"
+          />
+
+        </div>
+
+        <!-- TROISIÈME LIGNE -->
+        <div class="campaign-row-two">
+
+          <app-form-field
+            label="Libellé - FR"
+            [value]="labelFr()"
+            placeholder="Saisir le libellé en français"
+            (valueChange)="onLabelFrChange($event)"
+          />
+
+          <app-form-field
+            label="Libellé - AR"
+            [value]="labelAr()"
+            placeholder="أدخل اسم الحملة بالعربية"
+            (valueChange)="onLabelArChange($event)"
+          />
+
+        </div>
+
+        <!-- QUATRIÈME LIGNE -->
+        <div class="campaign-row-three">
+
+          <app-form-field
+            label="Date de début"
+            type="date"
+            [value]="startDate()"
+            (valueChange)="onStartDateChange($event)"
+          />
+
+          <app-form-field
+            label="Date de fin"
+            type="date"
+            [value]="endDate()"
+            (valueChange)="onEndDateChange($event)"
+          />
+
+          <app-form-field
+            label="Fréquence des visites (jours)"
+            type="number"
+            [value]="visitFrequency()"
+            placeholder="Ex. 60"
+            (valueChange)="onVisitFrequencyChange($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="campaign-buttons">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Créer la campagne"
+      variant="primary"
+      size="md"
+      (clicked)="createCampaign()"
+    />
+
+  </div>
+
+</main>

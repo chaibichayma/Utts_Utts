@@ -1,0 +1,35 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.auth-link-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.align-left {
+  justify-content: flex-start;
+}
+
+.align-center {
+  justify-content: center;
+}
+
+.align-right {
+  justify-content: flex-end;
+}
+
+.auth-link {
+  color: #285642;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+  color: #477a5d;
+  text-decoration: underline;
+}

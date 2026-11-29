@@ -1,39 +1,39 @@
 
 <main class="guarantors-page">
 
-  <!-- En-tête -->
-  <header class="page-header">
-    <app-page-header
-  title="Garants"
-  description="Consultez et gérez les fiches des garants et leurs engagements."
-/>
+  <!-- En-tête de la page -->
+  <div class="page-heading">
 
-<app-button
-  label="+ Nouveau garant"
-  variant="primary"
-  size="md"
-  (clicked)="newGuarantor()"
-/>
-  </header>
+    <app-page-header
+      title="Garants"
+      description="Consultez et gérez les fiches des garants et leurs engagements."
+    />
+
+    <app-button
+      label="+ Nouveau garant"
+      variant="primary"
+      size="md"
+      (clicked)="newGuarantor()"
+    />
+
+  </div>
 
   <!-- Contexte régional -->
   <div class="page-context">
-  <app-status-badge status="Gouvernorat : Sfax" />
+    <app-status-badge status="Gouvernorat : Sfax" />
 
-  <span>
+    <span>
       Administrateur régional · Périmètre en lecture seule
     </span>
-</div>
+  </div>
 
   <!-- Recherche et filtres -->
   <section class="content-card filter-card">
 
-    <div class="section-heading">
-      <h2>Rechercher et filtrer</h2>
-      <p>
-        Recherchez par CIN ou par nom, puis affinez les résultats.
-      </p>
-    </div>
+    <app-summary-header
+      title="Rechercher et filtrer"
+      description="Recherchez par CIN ou par nom, puis affinez les résultats."
+    />
 
     <app-search-field
       label="CIN ou nom du garant"
@@ -44,75 +44,73 @@
       (search)="onSearch($event)"
     />
 
+    <!-- Filtres -->
     <div class="filters-row">
 
-  <app-readonly-field
-    label="Gouvernorat"
-    [value]="governorate + ' · verrouillé'"
-  />
+      <app-readonly-field
+        label="Gouvernorat"
+        [value]="governorate + ' · verrouillé'"
+      />
 
-  <app-select-field
-    label="Profession"
-    [options]="['Toutes', ...professions()]"
-    [value]="selectedProfession()"
-    placeholder="Profession : toutes"
-    (valueChange)="onProfessionChange($event)"
-  />
+      <app-select-field
+        label="Profession"
+        [options]="['Toutes', ...professions()]"
+        [value]="selectedProfession()"
+        placeholder="Profession : toutes"
+        (valueChange)="onProfessionChange($event)"
+      />
 
-  <app-select-field
-    label="Délégation"
-    [options]="['Toutes', ...delegations()]"
-    [value]="selectedDelegation()"
-    placeholder="Délégation : toutes"
-    (valueChange)="onDelegationChange($event)"
-  />
+      <app-select-field
+        label="Délégation"
+        [options]="['Toutes', ...delegations()]"
+        [value]="selectedDelegation()"
+        placeholder="Délégation : toutes"
+        (valueChange)="onDelegationChange($event)"
+      />
 
-</div>
+    </div>
 
     <app-info-note
-  message="Périmètre régional · Lecture seule"
-/>
+      message="Périmètre régional · Lecture seule"
+    />
 
   </section>
 
   <!-- Tableau des garants -->
   <section class="content-card table-card">
 
-    <div class="section-heading table-heading">
-      <h2>{{ filteredGuarantors().length }} garants</h2>
-
-      <p>
-        Tous les garants de {{ governorate }} ·
-        {{ totalGuaranteedProjects() }} projets garantis au total
-      </p>
-    </div>
+    <app-summary-header
+      [title]="filteredGuarantors().length + ' garants'"
+      [description]="'Tous les garants de ' + governorate + ' · ' +
+        totalGuaranteedProjects() + ' projets garantis au total'"
+    />
 
     <div class="table-wrapper">
       <app-data-table
-  [columns]="columns"
-  [rows]="paginatedGuarantors()"
-  emptyMessage="Aucun garant trouvé"
-  [enableSorting]="false"
-  (rowAction)="openGuarantor($event)"
-/>
+        [columns]="columns"
+        [rows]="paginatedGuarantors()"
+        emptyMessage="Aucun garant trouvé"
+        [enableSorting]="false"
+        (rowAction)="openGuarantor($event)"
+      />
     </div>
 
     @if (filteredGuarantors().length > 0) {
-  <div class="table-footer">
-    <app-data-table-pagination
-      [totalItems]="filteredGuarantors().length"
-      [pageSize]="pageSize"
-      [currentPage]="currentPage()"
-      (pageChange)="changePage($event)"
-    />
-  </div>
-}
+      <div class="table-footer">
+        <app-data-table-pagination
+          [totalItems]="filteredGuarantors().length"
+          [pageSize]="pageSize"
+          [currentPage]="currentPage()"
+          (pageChange)="changePage($event)"
+        />
+      </div>
+    }
 
   </section>
 
   <!-- Pied de page -->
   <app-info-note
-  message="Données fictives de démonstration · Situation au 17 octobre 2026"
-/>
+    message="Données fictives de démonstration · Situation au 17 octobre 2026"
+  />
 
 </main>

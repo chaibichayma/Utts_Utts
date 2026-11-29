@@ -1,0 +1,105 @@
+
+<main class="funding-lines-page">
+
+  <app-page-header
+    title="Ligne de financement"
+    description="3.3 · Ligne bilingue, de type remboursable, non remboursable ou hybride."
+  />
+
+  <!-- FORMULAIRE -->
+  <app-card>
+    <div class="funding-line-card-content">
+
+      <app-summary-header
+        title="Ligne de financement"
+        description="Les libellés sont saisis en français et en arabe."
+      />
+
+      <div class="funding-line-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="funding-line-row">
+
+          <app-form-field
+            label="Code"
+            [value]="code()"
+            placeholder="Ex. LIG-PSI"
+            (valueChange)="updateCode($event)"
+          />
+
+          <app-select-field
+            label="Type de ligne"
+            [options]="typeOptions"
+            [value]="selectedType()"
+            (valueChange)="updateType($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="funding-line-row">
+
+          <app-form-field
+            label="Libellé - FR"
+            [value]="labelFr()"
+            placeholder="Saisir le libellé en français"
+            (valueChange)="updateLabelFr($event)"
+          />
+
+          <app-form-field
+            label="Libellé - AR"
+            [value]="labelAr()"
+            placeholder="التسمية باللغة العربية"
+            direction="rtl"
+            (valueChange)="updateLabelAr($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES LIGNES -->
+  <app-card>
+    <div class="funding-line-card-content">
+
+      <app-summary-header
+        title="Lignes existantes"
+        [description]="linesDescription()"
+      />
+
+      <div class="funding-lines-table-wrapper">
+
+        <app-data-table
+          [columns]="columns"
+          [rows]="fundingLines()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune ligne de financement disponible."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="funding-line-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la ligne"
+      variant="primary"
+      size="md"
+      (clicked)="saveFundingLine()"
+    />
+
+  </div>
+
+</main>

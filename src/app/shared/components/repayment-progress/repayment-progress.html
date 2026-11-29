@@ -1,22 +1,37 @@
+
 @if (value() !== null) {
-  <div class="repayment-progress">
 
-    <div class="progress-header">
-      <span class="progress-label">
-        {{ note() }}
-      </span>
+  <div
+    class="repayment-progress"
+    [class.compact]="size() === 'compact'"
+    [style.width]="barWidth()"
+    [style.max-width]="maxWidth()"
+  >
 
-      <strong>{{ value() }} %</strong>
-    </div>
+    @if (showHeader()) {
+      <div class="progress-header">
+
+        <span class="progress-label">
+          {{ note() }}
+        </span>
+
+        <strong>
+          {{ displayValue() ?? value() }}{{ suffix() ? ' ' + suffix() : '' }}
+        </strong>
+
+      </div>
+    }
 
     <div class="progress-track">
       <div
         class="progress-fill"
         [style.width.%]="value()"
+        [style.background]="barColor()"
       ></div>
     </div>
 
   </div>
+
 } @else {
   <span class="not-applicable">Non applicable</span>
 }

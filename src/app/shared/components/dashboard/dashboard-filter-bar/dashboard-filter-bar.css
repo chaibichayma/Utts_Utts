@@ -1,5 +1,7 @@
+
 :host {
   display: block;
+  width: 100%;
   min-width: 0;
 }
 
@@ -9,20 +11,23 @@
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
+  min-width: 0;
 }
 
 .filter-item {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  min-width: 145px;
-  flex: 1;
+  width: 280px;
+  min-width: 280px;
+  flex: 0 0 280px;
 }
 
 .filter-item label {
   color: #69766e;
   font-size: 14px;
   font-weight: 600;
+  display: none;
 }
 
 .filter-item select {
@@ -37,6 +42,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .filter-item select:focus {
@@ -46,6 +52,8 @@
 
 @media (max-width: 550px) {
   .filter-item {
-    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
   }
 }

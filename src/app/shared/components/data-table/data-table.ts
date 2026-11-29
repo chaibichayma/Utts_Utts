@@ -1,9 +1,10 @@
 
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 
 import { TableColumn } from '../../../core/models/financing.model';
 import { StatusBadge } from '../status-badge/status-badge';
 import { RepaymentProgress } from '../repayment-progress/repayment-progress';
+import { AppButton } from '../app-button/app-button';
 
 @Component({
   selector: 'app-data-table',
@@ -11,6 +12,7 @@ import { RepaymentProgress } from '../repayment-progress/repayment-progress';
   imports: [
     StatusBadge,
     RepaymentProgress,
+    AppButton,
   ],
   templateUrl: './data-table.html',
   styleUrl: './data-table.css',
@@ -32,11 +34,38 @@ export class DataTable {
   readonly sortKey = input('');
   readonly sortDirection = input<'asc' | 'desc'>('asc');
 
+  readonly documentAction = output<{
+  row: object;
+  action: 'view' | 'delete';
+}>();
+
+onDocumentAction(
+  row: object,
+  action: 'view' | 'delete'
+): void {
+  this.documentAction.emit({ row, action });
+}
+
   readonly sortChange = output<{
     key: string;
     direction: 'asc' | 'desc';
   }>();
+  // LIGNE SÉLECTIONNÉE
+readonly selectedRow = signal<object | null>(null);
 
+
+
+
+emitDocumentAction(
+  row: object,
+  action: 'view' | 'delete'
+): void {
+  this.documentAction.emit({ row, action });
+}
+
+isSelected(row: object): boolean {
+  return this.selectedRow() === row;
+}
   // SORTED ROWS
   readonly sortedRows = computed(() => {
     const rows = [...this.rows()];
@@ -45,6 +74,8 @@ export class DataTable {
     if (!this.enableSorting() || !key) {
       return rows;
     }
+
+    
 
     const direction = this.sortDirection() === 'asc' ? 1 : -1;
 
@@ -110,10 +141,11 @@ export class DataTable {
 
   // ROW CLICK
   onRowClick(row: object): void {
-    if (this.rowClickable()) {
-      this.rowAction.emit(row);
-    }
+  if (this.rowClickable()) {
+    this.selectedRow.set(row);
+    this.rowAction.emit(row);
   }
+}
 
   // TRACK
   trackRow(index: number, row: object): unknown {

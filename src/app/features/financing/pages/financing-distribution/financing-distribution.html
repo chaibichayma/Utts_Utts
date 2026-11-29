@@ -52,10 +52,10 @@
         />
       </div>
 
-      <app-readonly-field
-        label="Montant calculé · DT"
-        [value]="calculatedAmount().toLocaleString('fr-FR') + ' DT'"
-      />
+      <app-form-field
+  label="Montant calculé · DT"
+  [value]="calculatedAmount().toLocaleString('fr-FR') + ' DT'"
+/>
 
     </div>
 
@@ -83,17 +83,6 @@
 
     </div>
 
-    <p
-      class="distribution-warning"
-      [class.complete]="totalPercentage() === 100"
-    >
-      @if (totalPercentage() === 100) {
-        La répartition est complète : 100 %.
-      } @else {
-        Pourcentage restant à répartir :
-        {{ remainingPercentage() }} %.
-      }
-    </p>
 
   </app-card>
 

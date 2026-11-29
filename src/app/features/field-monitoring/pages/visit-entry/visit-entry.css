@@ -1,0 +1,205 @@
+
+/* ========================================
+   PAGE SAISIE D'UNE VISITE
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.visit-entry-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.visit-entry-page > app-page-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CARTE
+======================================== */
+
+.visit-entry-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.visit-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   TITRE DE LA CARTE
+======================================== */
+
+.visit-card-content > app-summary-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   FORMULAIRE
+======================================== */
+
+.visit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Première ligne : 3 champs */
+
+.visit-form-grid > .visit-field:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+/* Deuxième ligne */
+
+.visit-form-grid > .visit-field:nth-child(4) {
+  grid-column: span 3;
+}
+
+.visit-form-grid > .visit-field:nth-child(5) {
+  grid-column: span 3;
+}
+
+/* Constat FR et AR */
+
+.visit-form-grid > .visit-field:nth-child(6),
+.visit-form-grid > .visit-field:nth-child(7) {
+  grid-column: span 3;
+}
+
+/* Type de recommandation */
+
+.visit-form-grid > .full-width {
+  grid-column: 1 / -1;
+}
+
+/* Recommandations FR et AR */
+
+.visit-form-grid > .visit-field:nth-child(9),
+.visit-form-grid > .visit-field:nth-child(10) {
+  grid-column: span 3;
+}
+
+/* ========================================
+   COMPOSANTS DE FORMULAIRE
+======================================== */
+
+.visit-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.visit-field app-select-field,
+.visit-field app-form-field,
+.visit-field app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.visit-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.visit-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .visit-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visit-form-grid > .visit-field {
+    grid-column: span 1 !important;
+  }
+
+  .visit-form-grid > .full-width {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .visit-entry-page {
+    gap: 14px;
+  }
+
+  .visit-card-content {
+    gap: 14px;
+  }
+
+  .visit-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .visit-form-grid > .visit-field,
+  .visit-form-grid > .full-width {
+    grid-column: 1 / -1 !important;
+  }
+
+  .visit-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .visit-actions app-button {
+    width: 100%;
+  }
+
+  .visit-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

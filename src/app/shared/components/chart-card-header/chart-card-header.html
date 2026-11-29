@@ -1,0 +1,34 @@
+
+<div class="chart-card-header">
+
+  <div class="chart-header-main">
+
+    <div class="chart-title-row">
+      <h3>{{ title() }}</h3>
+
+      @if (helpText()) {
+        <div class="help-wrapper">
+          <span class="help-icon">?</span>
+
+          <div class="help-tooltip">
+            {{ helpText() }}
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (subtitle()) {
+      <p class="chart-subtitle">
+        {{ subtitle() }}
+      </p>
+    }
+
+  </div>
+
+  @if (arabicLabel()) {
+    <span class="chart-arabic" dir="rtl">
+      {{ arabicLabel() }}
+    </span>
+  }
+
+</div>

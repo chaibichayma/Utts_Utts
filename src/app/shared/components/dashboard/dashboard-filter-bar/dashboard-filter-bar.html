@@ -2,6 +2,7 @@
 <div class="dashboard-filter-bar">
 
   @for (filter of filters(); track filter.key) {
+
     <div class="filter-item">
 
       <label [for]="'filter-' + filter.key">
@@ -13,14 +14,17 @@
         [value]="filter.value"
         (change)="onChange(filter.key, $event)"
       >
+
         @for (option of filter.options; track option.value) {
           <option [value]="option.value">
             {{ option.label }}
           </option>
         }
+
       </select>
 
     </div>
+
   }
 
 </div>

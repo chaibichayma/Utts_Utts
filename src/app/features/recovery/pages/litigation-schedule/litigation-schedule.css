@@ -1,0 +1,128 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.litigation-schedule-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.litigation-schedule-page > app-page-header,
+.litigation-schedule-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.schedule-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE COMPLET */
+.schedule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PREMIÈRE LIGNE : CONTENTIEUX, NUMÉRO, DATE */
+.schedule-top-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.schedule-top-row app-select-field,
+.schedule-top-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* DEUXIÈME LIGNE : MONTANTS ET STATUT */
+.schedule-amounts-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.schedule-amounts-row app-form-field,
+.schedule-amounts-row app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* TABLEAU */
+.schedule-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.schedule-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+}
+
+/* BOUTONS */
+.schedule-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .schedule-top-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule-amounts-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .schedule-top-row,
+  .schedule-amounts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .schedule-buttons app-button {
+    width: 100%;
+  }
+}

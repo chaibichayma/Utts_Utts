@@ -1,0 +1,71 @@
+
+<app-page-header
+  title="Délégations"
+  description="Gestion des délégations et leur rattachement aux gouvernorats."
+/>
+
+<app-card>
+  <app-summary-header
+    title="Informations de la délégation"
+    description="Ajouter une délégation et préciser son gouvernorat."
+  />
+
+  <div class="form-grid">
+
+    <div class="full-width">
+      <app-select-field
+        label="Gouvernorat"
+        [value]="form().governorate"
+        [options]="governorateOptions"
+        placeholder="Sélectionner un gouvernorat"
+        (valueChange)="updateGovernorate($event)"
+      />
+    </div>
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="form().labelFr"
+      placeholder="Nom de la délégation en français"
+      (valueChange)="updateField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="form().labelAr"
+      placeholder="اسم المعتمدية"
+      direction="rtl"
+      (valueChange)="updateField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<app-card>
+  <app-summary-header
+    title="Liste des délégations"
+    description="Consulter les délégations enregistrées."
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="delegations()"
+    [enableSorting]="false"
+    emptyMessage="Aucune délégation enregistrée."
+  />
+</app-card>
+
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+    label="Enregistrer"
+    variant="primary"
+    (clicked)="save()"
+  />
+
+</div>

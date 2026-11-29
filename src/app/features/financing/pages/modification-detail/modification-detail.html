@@ -1,0 +1,853 @@
+
+<main class="modification-detail-page">
+
+  <!-- FIL D'ARIANE -->
+  <div class="breadcrumb">
+    Demandeurs / Dossier {{ dossier().reference }}
+  </div>
+
+  <!-- INFORMATIONS DU BÉNÉFICIAIRE -->
+  <div class="applicant-header">
+    <div class="applicant-avatar">
+      {{ dossier().prenom.charAt(0) }}{{ dossier().nom.charAt(0) }}
+    </div>
+
+    <div class="applicant-information">
+      <h2>{{ dossier().prenom }} {{ dossier().nom }}</h2>
+      <p>
+        CIN : {{ dossier().cin }}
+        · {{ dossier().gouvernorat }}
+        · {{ dossier().specialite }}
+        · {{ dossier().campagne }}
+      </p>
+    </div>
+
+    <span class="applicant-status">Suivi</span>
+  </div>
+
+  <!-- INFORMATIONS DU DOSSIER -->
+  <app-info-note
+    [message]="
+      'Dossier fictif · Créé le 20 avril 2026 · Mis à jour le 17 octobre 2026 · Gouvernorat : ' +
+      dossier().gouvernorat
+    "
+  />
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Modification du dossier"
+    description="Modifiez les informations du dossier. Les champs verrouillés restent en lecture seule."
+  />
+
+  <!-- ALERTE -->
+  <app-info-alert
+    title="Modifications soumises à validation"
+    message="Les changements ne sont pris en compte qu'après validation. Les valeurs modifiées sont signalées en vert avec la mention « Modifié »."
+    type="info"
+  />
+
+  <!-- RATTACHEMENT DU DOSSIER -->
+  <app-card>
+    <app-form-section
+      title="Rattachement du dossier"
+      subtitle="Ces informations ne peuvent pas être modifiées."
+      [columns]="2"
+      variant="plain"
+    >
+      <div class="readonly-wrapper">
+        <app-readonly-field
+          label="Source de financement"
+          [value]="dossier().sourceFinancement"
+        />
+      </div>
+
+      <div class="readonly-wrapper">
+        <app-readonly-field
+          label="Campagne"
+          [value]="dossier().campagne"
+        />
+      </div>
+    </app-form-section>
+  </app-card>
+
+  <!-- IDENTITÉ -->
+  <app-card>
+    <div class="identity-section">
+
+      <app-summary-header
+        title="Identité"
+        description="Informations personnelles et coordonnées du demandeur."
+      />
+
+      <div class="identity-grid">
+
+        <!-- NOM FR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Nom · FR"
+            [value]="dossier().nom"
+            [modified]="isModified('nom')"
+            (valueChange)="updateField('nom', $event)"
+          />
+        </div>
+
+        <!-- NOM AR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Nom · AR"
+            direction="rtl"
+            [value]="dossier().nomAr"
+            [modified]="isModified('nomAr')"
+            (valueChange)="updateField('nomAr', $event)"
+          />
+        </div>
+
+        <!-- PRÉNOM FR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Prénom · FR"
+            [value]="dossier().prenom"
+            [modified]="isModified('prenom')"
+            (valueChange)="updateField('prenom', $event)"
+          />
+        </div>
+
+        <!-- PRÉNOM AR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Prénom · AR"
+            direction="rtl"
+            [value]="dossier().prenomAr"
+            [modified]="isModified('prenomAr')"
+            (valueChange)="updateField('prenomAr', $event)"
+          />
+        </div>
+
+        <!-- SEXE -->
+        <div class="editable-field">
+          <app-form-field
+            label="Sexe"
+            [value]="dossier().sexe"
+            [modified]="isModified('sexe')"
+            (valueChange)="updateField('sexe', $event)"
+          />
+        </div>
+
+        <!-- DATE DE NAISSANCE -->
+        <div class="editable-field">
+          <app-form-field
+            label="Date de naissance"
+            type="date"
+            [value]="dossier().dateNaissance"
+            [modified]="isModified('dateNaissance')"
+            (valueChange)="updateField('dateNaissance', $event)"
+          />
+        </div>
+
+        <!-- CIN -->
+        <div class="readonly-wrapper">
+          <app-readonly-field
+            label="CIN"
+            [value]="dossier().cin"
+          />
+        </div>
+
+        <!-- TÉLÉPHONE -->
+        <div class="editable-field">
+          <app-form-field
+            label="Téléphone"
+            type="tel"
+            [value]="dossier().telephone"
+            [modified]="isModified('telephone')"
+            (valueChange)="updateField('telephone', $event)"
+          />
+        </div>
+
+        <!-- EMAIL -->
+        <div class="editable-field">
+          <app-form-field
+            label="Email"
+            type="email"
+            [value]="dossier().email"
+            [modified]="isModified('email')"
+            (valueChange)="updateField('email', $event)"
+          />
+        </div>
+
+        <!-- ADRESSE FR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Adresse postale · FR"
+            [value]="dossier().adresseFR"
+            [modified]="isModified('adresseFR')"
+            (valueChange)="updateField('adresseFR', $event)"
+          />
+        </div>
+
+        <!-- ADRESSE AR -->
+        <div class="editable-field">
+          <app-form-field
+            label="Adresse postale · AR"
+            direction="rtl"
+            [value]="dossier().adresseAR"
+            [modified]="isModified('adresseAR')"
+            (valueChange)="updateField('adresseAR', $event)"
+          />
+        </div>
+
+        <!-- GOUVERNORAT -->
+        <div class="editable-field">
+          <app-form-field
+            label="Gouvernorat"
+            [value]="dossier().gouvernorat"
+            [modified]="isModified('gouvernorat')"
+            (valueChange)="updateField('gouvernorat', $event)"
+          />
+        </div>
+
+        <!-- DÉLÉGATION -->
+        <div class="editable-field">
+          <app-form-field
+            label="Délégation"
+            [value]="dossier().delegation"
+            [modified]="isModified('delegation')"
+            (valueChange)="updateField('delegation', $event)"
+          />
+        </div>
+
+        <!-- LOCALITÉ -->
+        <div class="editable-field">
+          <app-form-field
+            label="Localité"
+            [value]="dossier().localite"
+            [modified]="isModified('localite')"
+            (valueChange)="updateField('localite', $event)"
+          />
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- PROJET -->
+  <app-card>
+    <div class="project-section">
+
+      <app-summary-header
+        title="Projet"
+        description="Campagne Artisanat 2026 · Démarrage de l'activité en mai 2026."
+      />
+
+      <div class="project-grid">
+
+        <!-- TITRE FR -->
+        <app-form-field
+  label="Titre du projet · FR"
+  [value]="dossier().titreProjetFR"
+  [modified]="isModified('titreProjetFR')"
+  (valueChange)="updateField('titreProjetFR', $event)"
+/>
+
+        <!-- TITRE AR -->
+        <app-form-field
+          label="Titre du projet · AR"
+          direction="rtl"
+          [value]="dossier().titreProjetAR"
+          [modified]="isModified('titreProjetAR')"
+          (valueChange)="updateField('titreProjetAR', $event)"
+        />
+
+        <!-- SECTEUR FR -->
+        <app-form-field
+          label="Secteur d'activité · FR"
+          [value]="dossier().secteurFR"
+          [modified]="isModified('secteurFR')"
+          (valueChange)="updateField('secteurFR', $event)"
+        />
+
+        <!-- SECTEUR AR -->
+        <app-form-field
+          label="Secteur d'activité · AR"
+          direction="rtl"
+          [value]="dossier().secteurAR"
+          [modified]="isModified('secteurAR')"
+          (valueChange)="updateField('secteurAR', $event)"
+        />
+
+        <!-- SPÉCIALITÉ FR -->
+        <app-form-field
+          label="Spécialité · FR"
+          [value]="dossier().specialiteFR"
+          [modified]="isModified('specialiteFR')"
+          (valueChange)="updateField('specialiteFR', $event)"
+        />
+
+        <!-- SPÉCIALITÉ AR -->
+        <app-form-field
+          label="Spécialité · AR"
+          direction="rtl"
+          [value]="dossier().specialiteAR"
+          [modified]="isModified('specialiteAR')"
+          (valueChange)="updateField('specialiteAR', $event)"
+        />
+
+      </div>
+
+      <app-summary-header
+        title="Champs spécifiques · Artisanat 2026"
+      />
+
+      <div class="project-grid">
+
+        <!-- SAVOIR-FAIRE FR -->
+        <app-form-field
+          label="Savoir-faire et expérience · FR"
+          [value]="dossier().savoirFaireFR"
+          [modified]="isModified('savoirFaireFR')"
+          (valueChange)="updateField('savoirFaireFR', $event)"
+        />
+
+        <!-- SAVOIR-FAIRE AR -->
+        <app-form-field
+          label="Savoir-faire et expérience · AR"
+          direction="rtl"
+          [value]="dossier().savoirFaireAR"
+          [modified]="isModified('savoirFaireAR')"
+          (valueChange)="updateField('savoirFaireAR', $event)"
+        />
+
+        <!-- ÉQUIPEMENTS FR -->
+        <app-form-field
+          label="Équipements à acquérir · FR"
+          [value]="dossier().equipementsFR"
+          [modified]="isModified('equipementsFR')"
+          (valueChange)="updateField('equipementsFR', $event)"
+        />
+
+        <!-- ÉQUIPEMENTS AR -->
+        <app-form-field
+          label="Équipements à acquérir · AR"
+          direction="rtl"
+          [value]="dossier().equipementsAR"
+          [modified]="isModified('equipementsAR')"
+          (valueChange)="updateField('equipementsAR', $event)"
+        />
+
+        <!-- EMPLOIS PRÉVUS -->
+        <app-form-field
+          label="Emplois prévus"
+          type="number"
+          [value]="dossier().emploisPrevus"
+          [modified]="isModified('emploisPrevus')"
+          (valueChange)="updateField('emploisPrevus', $event)"
+        />
+
+        <!-- SURFACE ATELIER -->
+        <app-form-field
+          label="Surface de l'atelier"
+          [value]="dossier().surfaceAtelier"
+          [modified]="isModified('surfaceAtelier')"
+          (valueChange)="updateField('surfaceAtelier', $event)"
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- FINANCEMENT -->
+  
+<!-- FINANCEMENT -->
+<app-card>
+  <div class="financing-section">
+
+    <app-summary-header
+      title="Financement"
+      description="Le montant alloué inclut une part remboursable et une subvention non remboursable."
+    />
+
+    <!-- INFORMATIONS FINANCEMENT -->
+    <div class="financing-grid">
+
+      <app-form-field
+        label="Montant alloué"
+        [value]="dossier().montantAlloue"
+        [modified]="isModified('montantAlloue')"
+        (valueChange)="updateField('montantAlloue', $event)"
+      />
+
+      <app-form-field
+        label="Ligne de financement"
+        [value]="dossier().ligneFinancement"
+        [modified]="isModified('ligneFinancement')"
+        (valueChange)="updateField('ligneFinancement', $event)"
+      />
+
+      <app-form-field
+        label="Taux d'intérêt"
+        [value]="dossier().tauxInteret"
+        [modified]="isModified('tauxInteret')"
+        (valueChange)="updateField('tauxInteret', $event)"
+      />
+
+    </div>
+
+    <!-- SOURCES DE FINANCEMENT -->
+    <div class="funding-sources">
+
+      <div class="funding-heading">
+        Sources de financement · Total 100 %
+      </div>
+
+      <!-- BTS / UTSS -->
+      <div class="funding-row">
+
+        <div class="funding-information">
+          <strong>BTS / UTSS · 70 %</strong>
+          <span>Part remboursable : 8 400 DT</span>
+        </div>
+
+        <div class="funding-progress">
+          <div class="funding-progress-track">
+            <div
+              class="funding-progress-fill"
+              style="width: 70%"
+            ></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FONDS UTSS -->
+      <div class="funding-row">
+
+        <div class="funding-information">
+          <strong>Fonds UTSS · 30 %</strong>
+          <span>Subvention non remboursable : 3 600 DT</span>
+        </div>
+
+        <div class="funding-progress">
+          <div class="funding-progress-track">
+            <div
+              class="funding-progress-fill"
+              style="width: 30%"
+            ></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</app-card>
+
+
+<!-- REMBOURSEMENT -->
+<app-card>
+  <div class="repayment-section">
+
+    <app-summary-header
+      title="Remboursement"
+      description="L'échéancier porte uniquement sur les 8 400 DT remboursables. La subvention de 3 600 DT est exclue des traites."
+    />
+
+    <!-- INDICATEURS -->
+    <div class="repayment-summary-grid">
+
+
+  <div class="repayment-summary-item">
+    <span class="repayment-summary-label">Montant remboursable</span>
+    <strong class="repayment-summary-value">8 400 DT</strong>
+  </div>
+
+  <div class="repayment-summary-item">
+    <span class="repayment-summary-label">Réglé · 6 traites</span>
+    <strong class="repayment-summary-value">2 100 DT</strong>
+  </div>
+
+  <div class="repayment-summary-item">
+    <span class="repayment-summary-label">Solde restant</span>
+    <strong class="repayment-summary-value">6 300 DT</strong>
+  </div>
+
+  <div class="repayment-summary-item">
+    <span class="repayment-summary-label">Remboursement</span>
+    <strong class="repayment-summary-value">25 %</strong>
+  </div>
+
+</div>
+
+<!-- BARRE VERTE -->
+<div class="repayment-progress-wrapper">
+  <app-repayment-progress
+    [value]="25"
+    displayValue="25 %"
+    suffix=""
+    size="compact"
+    [showHeader]="false"
+  />
+</div>
+
+    <!-- PARAMÈTRES DE REMBOURSEMENT -->
+    <div class="repayment-fields-grid">
+
+      <app-form-field
+        label="Durée"
+        [value]="dossier().duree"
+        [modified]="isModified('duree')"
+        (valueChange)="updateField('duree', $event)"
+      />
+
+      <app-form-field
+        label="Premier mois"
+        [value]="dossier().premierMois"
+        [modified]="isModified('premierMois')"
+        (valueChange)="updateField('premierMois', $event)"
+      />
+
+      <app-form-field
+        label="Nombre de traites"
+        type="number"
+        [value]="dossier().nombreTraites"
+        [modified]="isModified('nombreTraites')"
+        (valueChange)="updateField('nombreTraites', $event)"
+      />
+
+      <app-form-field
+        label="Montant par traite"
+        [value]="dossier().montantParTraite"
+        [modified]="isModified('montantParTraite')"
+        (valueChange)="updateField('montantParTraite', $event)"
+      />
+
+    </div>
+
+    <!-- ÉCHÉANCES EN LECTURE SEULE -->
+    <div class="repayment-dates-grid">
+
+      <div class="repayment-readonly-field">
+
+        <app-readonly-field
+          label="Prochaine échéance"
+          value="01/11/2026 · 350 DT"
+        />
+      </div>
+
+      <div class="repayment-readonly-field">
+
+        <app-readonly-field
+          label="Dernière échéance"
+          value="01/04/2028"
+        />
+      </div>
+
+    </div>
+
+    <!-- ÉCHÉANCIER -->
+    <div class="repayment-schedule">
+
+      <div class="repayment-schedule-heading">
+        Échéancier · 24 traites
+      </div>
+
+      <app-data-table
+        [columns]="repaymentColumns"
+        [rows]="paginatedRepaymentRows()"
+        [showActions]="false"
+        [enableSorting]="false"
+      />
+
+      <div class="repayment-pagination">
+
+  <app-data-table-pagination
+    [totalItems]="24"
+    [pageSize]="repaymentPageSize"
+    [currentPage]="repaymentPage()"
+    (pageChange)="changeRepaymentPage($event)"
+  />
+
+
+</div>
+
+    </div>
+
+  </div>
+</app-card>
+
+
+<!-- GARANT -->
+<app-card>
+  <div class="guarantor-section">
+
+    <app-summary-header
+      title="Garant"
+      description="Engagement sur la part remboursable de 8 400 DT."
+    />
+
+    <div class="guarantor-grid">
+
+      <!-- NOM ET PRÉNOM FR -->
+      <app-form-field
+        label="Nom et prénom · FR"
+        [value]="dossier().garantNomFR"
+        [modified]="isModified('garantNomFR')"
+        (valueChange)="updateField('garantNomFR', $event)"
+      />
+
+      <!-- NOM ET PRÉNOM AR -->
+      <app-form-field
+        label="Nom et prénom · AR"
+        direction="rtl"
+        [value]="dossier().garantNomAR"
+        [modified]="isModified('garantNomAR')"
+        (valueChange)="updateField('garantNomAR', $event)"
+      />
+
+      <!-- CIN : LECTURE SEULE -->
+      <!-- CIN + TÉLÉPHONE -->
+<div class="guarantor-cin-phone">
+
+  <!-- CIN -->
+  <div class="guarantor-field">
+    <app-readonly-field
+      label="CIN"
+      [value]="dossier().garantCIN"
+    />
+  </div>
+
+  <!-- TÉLÉPHONE -->
+  <div class="guarantor-field">
+    <app-form-field
+      label="Téléphone"
+      type="tel"
+      [value]="dossier().garantTelephone"
+      [modified]="isModified('garantTelephone')"
+      (valueChange)="updateField('garantTelephone', $event)"
+    />
+  </div>
+
+</div>
+
+      <!-- ADRESSE FR -->
+      <app-form-field
+        label="Adresse · FR"
+        [value]="dossier().garantAdresseFR"
+        [modified]="isModified('garantAdresseFR')"
+        (valueChange)="updateField('garantAdresseFR', $event)"
+      />
+
+      <!-- ADRESSE AR -->
+      <app-form-field
+        label="Adresse · AR"
+        direction="rtl"
+        [value]="dossier().garantAdresseAR"
+        [modified]="isModified('garantAdresseAR')"
+        (valueChange)="updateField('garantAdresseAR', $event)"
+      />
+
+      <!-- PROFESSION FR -->
+      <app-form-field
+        label="Profession · FR"
+        [value]="dossier().garantProfessionFR"
+        [modified]="isModified('garantProfessionFR')"
+        (valueChange)="updateField('garantProfessionFR', $event)"
+      />
+
+      <!-- PROFESSION AR -->
+      <app-form-field
+        label="Profession · AR"
+        direction="rtl"
+        [value]="dossier().garantProfessionAR"
+        [modified]="isModified('garantProfessionAR')"
+        (valueChange)="updateField('garantProfessionAR', $event)"
+      />
+
+      <!-- EMPLOYEUR FR -->
+      <app-form-field
+        label="Employeur · FR"
+        [value]="dossier().garantEmployeurFR"
+        [modified]="isModified('garantEmployeurFR')"
+        (valueChange)="updateField('garantEmployeurFR', $event)"
+      />
+
+      <!-- EMPLOYEUR AR -->
+      <app-form-field
+        label="Employeur · AR"
+        direction="rtl"
+        [value]="dossier().garantEmployeurAR"
+        [modified]="isModified('garantEmployeurAR')"
+        (valueChange)="updateField('garantEmployeurAR', $event)"
+      />
+
+      <!-- RIB -->
+      <div class="guarantor-full-width">
+        <app-form-field
+          label="RIB"
+          [value]="dossier().garantRIB"
+          [modified]="isModified('garantRIB')"
+          (valueChange)="updateField('garantRIB', $event)"
+        />
+      </div>
+
+    </div>
+  </div>
+</app-card>
+
+
+<!-- SUIVI TERRAIN -->
+<app-card>
+  <div class="field-followup-section">
+
+    <app-summary-header
+      title="Suivi terrain"
+      description="2 visites effectuées · 1 visite planifiée · Référente : Meriem Ben Amor / مريم بن عمر"
+    />
+
+    <!-- PROGRESSION -->
+    <div class="field-progress-section">
+
+      <strong class="field-progress-title">
+        Avancement de la réalisation · 65 %
+      </strong>
+
+      <div class="field-progress-description">
+        Installation en cours / التركيب جار
+      </div>
+
+      <app-repayment-progress
+        [value]="65"
+        displayValue="65 %"
+        suffix=""
+        size="compact"
+        [showHeader]="false"
+      />
+
+    </div>
+
+    <!-- LISTE DES VISITES -->
+    <div class="field-visits-list">
+
+      <div class="field-visit-row">
+        <span>15/05/2026</span>
+        <span>Installation de l'atelier</span>
+        <span class="field-visit-arabic">تهيئة الورشة</span>
+        <span class="field-visit-status completed">Effectuée</span>
+      </div>
+
+      <div class="field-visit-row">
+        <span>12/10/2026</span>
+        <span>Contrôle des équipements</span>
+        <span class="field-visit-arabic">مراقبة المعدات</span>
+        <span class="field-visit-status completed">Effectuée</span>
+      </div>
+
+      <div class="field-visit-row">
+        <span>10/11/2026</span>
+        <span>Suivi de la production</span>
+        <span class="field-visit-arabic">متابعة الإنتاج</span>
+        <span class="field-visit-status planned">Planifiée</span>
+      </div>
+
+    </div>
+
+    <!-- CONSTATS DE TERRAIN -->
+    <div class="field-observations-grid">
+
+      <app-form-field
+        label="Constat de terrain · FR"
+        [value]="dossier().constatTerrainFR"
+        [modified]="isModified('constatTerrainFR')"
+        (valueChange)="updateField('constatTerrainFR', $event)"
+      />
+
+      <app-form-field
+        label="Constat de terrain · AR"
+        direction="rtl"
+        [value]="dossier().constatTerrainAR"
+        [modified]="isModified('constatTerrainAR')"
+        (valueChange)="updateField('constatTerrainAR', $event)"
+      />
+
+    </div>
+
+  </div>
+</app-card>
+
+
+<!-- DOCUMENTS -->
+<app-card>
+  <div class="documents-section">
+
+    <app-summary-header
+      title="Documents"
+      description="6 pièces scannées · Dossier de financement et justificatifs."
+    />
+
+    <app-data-table
+      [columns]="documentColumns"
+      [rows]="documents()"
+      [rowClickable]="true"
+      [enableSorting]="false"
+      emptyMessage="Aucun document disponible"
+      (documentAction)="handleDocumentAction($event)"
+    />
+
+  </div>
+</app-card>
+
+  <!-- ACTIONS -->
+  <div class="detail-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Soumettre les modifications"
+      variant="primary"
+      size="md"
+      (clicked)="saveChanges()"
+    />
+
+  </div>
+  <!-- NOTE D'INFORMATION -->
+<app-info-note
+  message="Données et identités fictives de démonstration · Aucun envoi de SMS ni acte de recouvrement n’est déclenché."
+/>
+<!-- CONFIRMATION SUPPRESSION DOCUMENT -->
+<app-confirmation-dialog
+  [visible]="showDeleteDialog()"
+
+  title="Supprimer ce document ?"
+
+  message="Cette action supprime définitivement le fichier du dossier de Salma Gharbi. Il ne sera plus disponible dans les pièces scannées. Vous devrez le téléverser à nouveau pour le récupérer."
+
+  [itemTitle]="
+    (selectedDocument()?.name ?? '') +
+    ' · ' +
+    (selectedDocument()?.nameAr ?? '')
+  "
+
+  [itemName]="selectedDocument()?.filename ?? ''"
+
+  [itemMeta]="
+    selectedDocument()
+      ? selectedDocument()!.format +
+        ' · ' +
+        selectedDocument()!.size +
+        ' · Ajouté le ' +
+        selectedDocument()!.date
+      : ''
+  "
+
+  confirmLabel="Supprimer"
+  cancelLabel="Annuler"
+  variant="danger"
+
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()"
+/>
+
+</main>

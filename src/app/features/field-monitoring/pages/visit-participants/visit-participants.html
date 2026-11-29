@@ -1,0 +1,115 @@
+
+<main class="visit-participants-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Participants à la visite"
+    description="8.4 · Participants à une visite de suivi et leurs recommandations (français et arabe)."
+  />
+
+  <!-- CARTE : FORMULAIRE PARTICIPANT -->
+  <app-card>
+
+    <div class="participants-card-content">
+
+      <app-summary-header
+        title="Participant"
+        description="La recommandation est saisie en français et en arabe."
+      />
+
+      <div class="participants-form-grid">
+
+        <!-- VISITE -->
+        <div class="participant-field">
+          <app-select-field
+            label="Visite de suivi"
+            [options]="visitOptions"
+            [value]="selectedVisit()"
+            placeholder="Choisir une visite"
+            (valueChange)="onVisitChange($event)"
+          />
+        </div>
+
+        <!-- PARTICIPANT -->
+        <div class="participant-field">
+          <app-select-field
+            label="Participant"
+            [options]="participantOptions"
+            [value]="selectedParticipant()"
+            placeholder="Choisir un participant"
+            (valueChange)="onParticipantChange($event)"
+          />
+        </div>
+
+        <!-- RECOMMANDATION FR -->
+        <div class="participant-field">
+          <app-form-field
+            label="Recommandation · FR"
+            [value]="recommendationFR()"
+            (valueChange)="onRecommendationFRChange($event)"
+          />
+        </div>
+
+        <!-- RECOMMANDATION AR -->
+        <div class="participant-field">
+          <app-form-field
+            label="Recommandation · AR"
+            direction="rtl"
+            [value]="recommendationAR()"
+            (valueChange)="onRecommendationARChange($event)"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- CARTE : LISTE DES PARTICIPANTS -->
+  <app-card>
+
+    <div class="participants-card-content">
+
+      <app-summary-header
+        [title]="tableTitle()"
+        [description]="participantCount()"
+      />
+
+      <div class="participants-table-wrapper">
+
+        <app-data-table
+          [columns]="participantColumns"
+          [rows]="tableRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun participant pour cette visite."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="participants-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Ajouter le participant"
+      variant="primary"
+      size="md"
+      (clicked)="addParticipant()"
+    />
+
+  </div>
+
+
+</main>

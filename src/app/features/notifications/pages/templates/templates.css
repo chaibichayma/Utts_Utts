@@ -1,0 +1,109 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.templates-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: #26342d;
+  font-family: inherit;
+}
+
+/* FORM */
+
+.template-form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 10px;
+  align-items: end;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+/* Type et libellé */
+.form-field:nth-child(1),
+.form-field:nth-child(2) {
+  grid-column: span 3;
+}
+
+/* Objet, expéditeur et copie */
+.form-field:nth-child(3),
+.form-field:nth-child(4),
+.form-field:nth-child(5) {
+  grid-column: span 2;
+}
+
+/* Textes français et arabe */
+.form-field:nth-child(6),
+.form-field:nth-child(7) {
+  grid-column: span 3;
+}
+
+/* TABLE */
+
+.existing-templates-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.table-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* ACTIONS */
+
+.templates-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .form-field:nth-child(6),
+  .form-field:nth-child(7) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 550px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .templates-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

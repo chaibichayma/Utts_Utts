@@ -1,0 +1,100 @@
+
+<main class="modification-requests-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Modifications à traiter"
+    description="6.5 · Validation ou rejet des modifications demandées sur les dossiers."
+  />
+
+  <!-- TRAITEMENT DE LA DEMANDE -->
+  <app-card>
+
+    <app-summary-header
+      title="Traiter la demande"
+      description="La décision est enregistrée avec la date de traitement."
+    />
+
+    <div class="request-fields-grid">
+
+      <!-- DEMANDE DE MODIFICATION -->
+      <div class="request-field">
+        <app-select-field
+          label="Demande de modification"
+          [options]="requestOptions()"
+          [value]="selectedRequestLabel()"
+          placeholder="Choisir une demande"
+          (valueChange)="onRequestChange($event)"
+        />
+      </div>
+
+      <!-- DÉCISION -->
+      <div class="request-field">
+        <app-select-field
+          label="Décision"
+          [options]="decisionOptions"
+          [value]="selectedDecision()"
+          placeholder="Choisir une décision"
+          (valueChange)="onDecisionChange($event)"
+        />
+      </div>
+
+      <!-- VALEUR AVANT -->
+      <div class="request-field">
+        <app-readonly-field
+          label="Valeur avant"
+          [value]="selectedRequest()?.avant ?? '—'"
+        />
+      </div>
+
+      <!-- VALEUR APRÈS -->
+      <div class="request-field">
+        <app-readonly-field
+          label="Valeur après"
+          [value]="selectedRequest()?.apres ?? '—'"
+        />
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- DEMANDES EN ATTENTE -->
+  <app-card>
+
+    <app-summary-header
+      title="Demandes en attente"
+      [description]="requests().length + ' demandes à traiter.'"
+    />
+
+    <div class="table-wrapper">
+      <app-data-table
+        [columns]="columns"
+        [rows]="tableRows()"
+        [showActions]="false"
+        [enableSorting]="false"
+      />
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="request-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la décision"
+      variant="primary"
+      size="md"
+      (clicked)="saveDecision()"
+    />
+
+  </div>
+
+</main>

@@ -1,0 +1,173 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  font-family: inherit;
+}
+
+.study-validation-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 16px;
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.study-validation-page > app-page-header {
+  display: block;
+  width: 100%;
+}
+
+/* CARDS */
+
+.study-validation-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* DÉCISION */
+
+.decision-section,
+.history-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.decision-section app-summary-header,
+.history-section app-summary-header {
+  display: block;
+  width: 100%;
+}
+
+/* GRILLE DES CHAMPS */
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.decision-grid app-select-field,
+.decision-grid app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* MONTANT EN LECTURE SEULE */
+
+.readonly-decision-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.readonly-hint {
+  position: absolute;
+  top: -15px;
+  right: 0;
+  color: #849087;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* COMMENTAIRES */
+
+.comments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.comments-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* HISTORIQUE */
+
+.history-section app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ACTIONS */
+
+.validation-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+}
+
+/* FOOTER */
+
+.validation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* TABLETTE */
+
+@media (max-width: 850px) {
+  .decision-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .study-validation-page {
+    gap: 12px;
+    padding: 2px 0 12px;
+  }
+
+  .decision-grid,
+  .comments-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .validation-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .validation-actions app-button {
+    width: 100%;
+  }
+
+  .validation-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 11px;
+  }
+}

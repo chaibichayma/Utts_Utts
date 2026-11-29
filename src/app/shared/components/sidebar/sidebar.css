@@ -1,17 +1,19 @@
+
 :host {
   display: block;
   flex-shrink: 0;
+  width: 220px;
   height: 100%;
 }
 
 .sidebar {
   display: flex;
   flex-direction: column;
-  width: 172px;
+  width: 220px;
   height: 100%;
-  background: #fff;
+  background: #ffffff;
   border-right: 1px solid #e9eeea;
-  transition: width .25s ease;
+  transition: width 0.25s ease;
 }
 
 .sidebar-collapsed {
@@ -35,7 +37,7 @@
 }
 
 .brand-name {
-  max-width: 135px;
+  max-width: 180px;
   margin: 0;
   color: #58665e;
   font-size: 12px;
@@ -96,16 +98,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 768px) {
-  .sidebar {
-    width: 155px;
-  }
-
-  .brand-name {
-    font-size: 11px;
-  }
-
-  .collapse-button {
-    font-size: 12px;
-  }
+/* Mode réduit */
+:host:has(.sidebar-collapsed) {
+  width: 65px;
 }

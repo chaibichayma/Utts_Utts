@@ -1,82 +1,137 @@
+
+/* =========================================
+   PAGE BÉNÉFICIAIRES
+========================================= */
+
 :host {
   display: block;
+  width: 100%;
   min-width: 0;
-  color: #1f2b25;
+  box-sizing: border-box;
+  color: #1d2b25;
 }
 
 .beneficiaries-page {
-  min-height: 100%;
-  padding: 24px;
-  background: #f4f7f4;
-  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
 }
 
-/* En-tête */
+/* =========================================
+   EN-TÊTE
+========================================= */
 
 .page-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
   width: 100%;
   min-width: 0;
 }
 
 .page-heading app-page-header {
-  flex: 1;
+  display: block;
+  width: 100%;
   min-width: 0;
 }
 
-/* Contexte régional */
+.page-heading app-button {
+  display: block;
+  width: auto;
+  min-width: max-content;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CONTEXTE RÉGIONAL
+========================================= */
 
 .page-context {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
   width: 100%;
-  margin-top: 14px;
-  margin-bottom: 22px;
+  min-width: 0;
 }
 
-.page-context app-status-badge,
-.page-context app-info-note {
+.page-context app-status-badge {
   display: inline-flex;
-  align-items: center;
-  width: auto;
   flex: 0 0 auto;
+  width: auto;
 }
 
-/* Cartes */
+.page-context app-info-note {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* =========================================
+   CARTES
+========================================= */
 
 .content-card {
-  padding: 22px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
   border: 1px solid #e5eae6;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 3px 10px rgb(24 48 34 / 6%);
+  box-shadow: 0 3px 9px rgb(30 55 40 / 8%);
+  box-sizing: border-box;
 }
 
-.filter-card {
-  margin-bottom: 22px;
-}
+/* =========================================
+   RECHERCHE
+========================================= */
 
-/* Recherche */
-
-app-search-field {
+.filter-card app-summary-header {
   display: block;
+  width: 100%;
+  margin-bottom: 16px;
 }
 
-/* Filtres */
+.filter-card app-search-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Champ de recherche : largeur disponible */
+
+.filter-card app-search-field .search-controls {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-card app-search-field .input-wrapper {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
 
 .filters-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 14px;
   width: 100%;
+  min-width: 0;
+  margin-top: 18px;
 }
 
 .filters-row app-readonly-field,
@@ -86,38 +141,82 @@ app-search-field {
   min-width: 0;
 }
 
-/* Tableau */
+/* Note informative de la carte */
+
+.filter-card app-info-note {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* =========================================
+   TABLEAU
+========================================= */
 
 .table-card {
   padding-bottom: 18px;
 }
 
-.table-wrapper {
+.table-card app-summary-header {
+  display: block;
   width: 100%;
+  margin-bottom: 16px;
+}
+
+.table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
 }
 
-app-data-table {
+.table-wrapper app-data-table {
   display: block;
+  width: 100%;
   min-width: 680px;
 }
 
-/* Pagination */
+/* =========================================
+   PAGINATION
+========================================= */
 
 .table-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
-  min-height: 46px;
-  margin-top: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
 }
 
-/* Responsive */
+.table-footer app-data-table-pagination {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   NOTE DE FIN DE PAGE
+========================================= */
+
+.beneficiaries-page > app-info-note {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   RESPONSIVE : TABLETTES
+========================================= */
 
 @media (max-width: 900px) {
-  .beneficiaries-page {
-    padding: 18px;
+
+  .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .page-heading app-button {
+    justify-self: start;
   }
 
   .filters-row {
@@ -127,27 +226,33 @@ app-data-table {
   .filters-row app-readonly-field {
     grid-column: 1 / -1;
   }
+
 }
 
-@media (max-width: 750px) {
-  .page-heading {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
+/* =========================================
+   RESPONSIVE : MOBILES
+========================================= */
 
 @media (max-width: 600px) {
+
   .beneficiaries-page {
-    padding: 12px;
+    gap: 14px;
+    padding: 2px 0 12px;
   }
 
   .content-card {
-    padding: 16px;
+    padding: 14px;
+  }
+
+  .page-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .filters-row {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .filters-row app-readonly-field {
@@ -155,7 +260,7 @@ app-data-table {
   }
 
   .table-footer {
-    align-items: flex-start;
-    flex-direction: column;
+    justify-content: center;
   }
+
 }

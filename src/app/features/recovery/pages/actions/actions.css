@@ -1,0 +1,168 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  box-sizing: border-box;
+}
+
+.recovery-actions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.recovery-actions-page > app-page-header,
+.recovery-actions-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.action-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* GRILLE PRINCIPALE */
+.action-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 14px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.action-form-grid > app-select-field,
+.action-form-grid > app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* GROUPE DES TROIS CHAMPS */
+.action-fields-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.action-fields-row app-select-field,
+.action-fields-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* STATUT */
+.full-width-field {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.full-width-field app-select-field {
+  display: block;
+  width: 100%;
+}
+
+/* COMMENTAIRES : DEUX COLONNES SUR TOUTE LA LARGEUR */
+.comments-row {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.comments-row app-form-field {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* TABLEAU */
+.actions-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.actions-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 650px;
+}
+
+/* BOUTONS */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .action-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .action-fields-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .action-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .comments-row {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width-field {
+    grid-column: 1 / -1;
+  }
+
+  .action-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .action-buttons app-button {
+    width: 100%;
+  }
+}

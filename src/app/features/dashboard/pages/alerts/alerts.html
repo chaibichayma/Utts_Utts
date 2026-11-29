@@ -1,0 +1,130 @@
+<div class="alerts-page">
+
+  <!-- En-tête -->
+  <div class="alerts-heading">
+    <app-page-header
+      title="Alertes et relances"
+      description="1.3 · Échéances et suivi terrain à traiter en priorité."
+    />
+
+    <span class="reference-date">
+      Au {{ formattedReferenceDate() }}
+    </span>
+  </div>
+
+  <!-- Information de démonstration -->
+  <app-info-alert
+    type="info"
+    title="Données de démonstration"
+    message="Jeu fictif arrêté au 01/11/2026 · montants en dinars tunisiens (DT)."
+  />
+
+  <!-- Filtres -->
+  <div class="filters-grid">
+
+    <app-select-field
+      label="Gouvernorat"
+      [options]="governorateOptions"
+      [value]="selectedGovernorate()"
+      (valueChange)="onGovernorateChange($event)"
+    />
+
+    <app-form-field
+      label="Date de référence"
+      type="date"
+      [value]="referenceDate()"
+      (valueChange)="onReferenceDateChange($event)"
+    />
+
+  </div>
+
+  <!-- Résumé global -->
+  <div class="global-summary">
+    {{ summaryMessage() }}
+  </div>
+
+  <!-- Échéances impayées -->
+  <app-card>
+    <div class="section-content">
+
+      <app-summary-header
+        [title]="'Échéances impayées · ' + unpaidCount()"
+        description="3 échéances antérieures au 01/11/2026 · total impayé : 1 350 DT · classées par ancienneté."
+      />
+
+      <div class="table-container">
+        <app-data-table
+          [columns]="installmentColumns"
+          [rows]="filteredUnpaid()"
+          [enableSorting]="false"
+          [showActions]="false"
+          (rowAction)="onRelancer($event)"
+          emptyMessage="Aucune échéance impayée."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- Traites à régler -->
+  <app-card>
+    <div class="section-content">
+
+      <app-summary-header
+        [title]="'Traites à régler dans les 7 jours · ' + upcomingCount()"
+        description="3 traites du 02 au 08/11/2026 inclus · total à régler : 645 DT · classées par date d'échéance."
+      />
+
+      <div class="table-container">
+        <app-data-table
+          [columns]="upcomingColumns"
+          [rows]="filteredUpcoming()"
+          [enableSorting]="false"
+          [showActions]="false"
+          (rowAction)="onRelancer($event)"
+          emptyMessage="Aucune traite à régler dans les 7 jours."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- Visites en retard -->
+  <app-card>
+    <div class="section-content">
+
+      <app-summary-header
+        [title]="'Visites de suivi en retard · ' + visitsCount()"
+        description="3 visites non réalisées à la date prévue · retard calculé au 01/11/2026 · classées par ancienneté."
+      />
+
+      <div class="table-container">
+        <app-data-table
+          [columns]="visitColumns"
+          [rows]="filteredVisits()"
+          [enableSorting]="false"
+          [showActions]="false"
+          (rowAction)="onRelancer($event)"
+          emptyMessage="Aucune visite en retard."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- Retour d'action -->
+  @if (actionMessage()) {
+    <app-info-alert
+      type="info"
+      title="Relance de démonstration"
+      [message]="actionMessage()"
+    />
+  }
+
+  <!-- Note informative -->
+  <app-info-note
+    message="Les boutons « Relancer » sont présentés sans interaction avec un service d'envoi ; aucun message n'est envoyé."
+  />
+
+
+</div>

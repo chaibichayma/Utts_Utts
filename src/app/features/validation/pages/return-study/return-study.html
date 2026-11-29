@@ -1,0 +1,94 @@
+
+<main class="return-study-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Retour d’étude"
+    description="6.3 · Dossiers retournés au gouvernorat pour complément."
+  />
+
+  <!-- FORMULAIRE DU RETOUR -->
+  <app-card>
+
+    <app-summary-header
+      title="Motif du retour"
+      description="Le dossier est renvoyé à l’administrateur régional avec le motif."
+    />
+
+    <div class="return-form-grid">
+
+      <!-- DOSSIER -->
+      <app-select-field
+        label="Dossier de financement"
+        [options]="dossierOptions"
+        [value]="selectedDossier()"
+        placeholder="Choisir un dossier"
+        (valueChange)="onDossierChange($event)"
+      />
+
+      <!-- ÉTAPE -->
+      <div class="readonly-step">
+        <app-readonly-field
+          label="Étape"
+          [value]="currentStep"
+          hint="Lecture seule"
+        />
+      </div>
+
+      <!-- MOTIF FR -->
+      <app-form-field
+        label="Motif du retour · FR"
+        [value]="reasonFR()"
+        (valueChange)="onReasonFRChange($event)"
+      />
+
+      <!-- MOTIF AR -->
+      <app-form-field
+        label="Motif du retour · AR"
+        direction="rtl"
+        [value]="reasonAR()"
+        (valueChange)="onReasonARChange($event)"
+      />
+
+    </div>
+
+  </app-card>
+
+  <!-- TABLEAU DES DOSSIERS RETOURNÉS -->
+  <app-card>
+
+    <app-summary-header
+      [title]="'Dossiers retournés pour complément'"
+      [description]="returnedDossiers().length + ' dossiers.'"
+    />
+
+    <app-data-table
+      [columns]="columns"
+      [rows]="returnedDossiers()"
+      [showActions]="false"
+      [enableSorting]="false"
+    />
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="return-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Retourner le dossier"
+      variant="primary"
+      size="md"
+      (clicked)="returnDossier()"
+    />
+
+  </div>
+
+
+</main>

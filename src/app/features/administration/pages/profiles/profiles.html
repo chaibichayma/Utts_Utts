@@ -1,0 +1,75 @@
+
+<main class="profiles-page">
+
+  <app-page-header
+    title="Profils"
+    description="13.2 · Création et gestion des profils d’utilisateurs."
+  />
+
+  <!-- FORMULAIRE PROFIL -->
+  <app-card>
+    <div class="profile-card-content">
+
+      <app-summary-header
+        title="Profil"
+        description="Un profil regroupe des droits accordés à plusieurs utilisateurs."
+      />
+
+      <div class="profile-form">
+
+        <app-form-field
+          label="Libellé"
+          [value]="label()"
+          placeholder="Saisir le nom du profil"
+          (valueChange)="updateLabel($event)"
+        />
+
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES PROFILS -->
+  <app-card>
+    <div class="profile-card-content">
+
+      <app-summary-header
+        title="Profils existants"
+        [description]="profilesDescription()"
+      />
+
+      <div class="profiles-table-wrapper">
+
+        <app-data-table
+          [columns]="columns"
+          [rows]="profiles()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun profil enregistré."
+        />
+
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="profile-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le profil"
+      variant="primary"
+      size="md"
+      (clicked)="saveProfile()"
+    />
+
+  </div>
+
+</main>

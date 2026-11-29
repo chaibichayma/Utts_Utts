@@ -1,0 +1,97 @@
+
+<main class="unpaid-page">
+
+  <!-- PAGE HEADER -->
+  <app-page-header
+    title="Impayés"
+    description="9.4 · Échéances et traites impayées ou partiellement payées."
+  />
+
+  <!-- FILTRES -->
+  <app-card>
+
+    <div class="unpaid-card-content">
+
+      <app-summary-header
+        title="Filtrer les impayés"
+        description="Les impayés peuvent déclencher une relance puis le recouvrement."
+      />
+
+      <div class="filters-grid">
+
+        <!-- CAMPAGNE -->
+        <app-select-field
+          label="Campagne"
+          [options]="campaignOptions"
+          [value]="selectedCampaign()"
+          (valueChange)="onCampaignChange($event)"
+        />
+
+        <!-- TYPE -->
+        <app-select-field
+          label="Type"
+          [options]="typeOptions"
+          [value]="selectedType()"
+          (valueChange)="onTypeChange($event)"
+        />
+
+        <!-- STATUT -->
+        <app-select-field
+          label="Statut"
+          [options]="statusOptions"
+          [value]="selectedStatus()"
+          (valueChange)="onStatusChange($event)"
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- TABLEAU DES IMPAYÉS -->
+  <app-card>
+
+    <div class="unpaid-card-content">
+
+      <app-summary-header
+        title="Échéances et traites impayées"
+        [description]="summaryDescription()"
+      />
+
+      <div class="unpaid-table-wrapper">
+
+        <app-data-table
+          [columns]="unpaidColumns"
+          [rows]="tableRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun impayé ne correspond aux filtres sélectionnés."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="unpaid-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Lancer une relance"
+      variant="primary"
+      size="md"
+      (clicked)="launchReminder()"
+    />
+
+  </div>
+
+</main>

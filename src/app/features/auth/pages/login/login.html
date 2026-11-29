@@ -1,0 +1,50 @@
+
+<div class="auth-page">
+
+  <app-auth-header
+    title="Connexion"
+    description="Accédez à votre espace de gestion UTSS"
+  />
+
+  @if (errorMessage()) {
+    <div class="auth-alert alert-error">
+      <strong>Connexion impossible</strong>
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  <div class="auth-form">
+
+    <app-form-field
+      label="Identifiant / Email"
+      type="email"
+      [value]="identifier()"
+      placeholder="Saisissez votre adresse email"
+      (valueChange)="updateIdentifier($event)"
+    />
+
+    <app-form-field
+      label="Mot de passe"
+      type="password"
+      [value]="password()"
+      placeholder="Saisissez votre mot de passe"
+      (valueChange)="updatePassword($event)"
+    />
+
+    <app-auth-link
+      label="Mot de passe oublié ?"
+      route="/auth/forgot-password"
+      align="right"
+    />
+
+    <app-button
+      label="Se connecter"
+      variant="primary"
+      [fullWidth]="true"
+      size="md"
+      (clicked)="login()"
+    />
+
+  </div>
+
+</div>

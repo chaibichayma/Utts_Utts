@@ -1,0 +1,105 @@
+
+<main class="governorate-distribution-page">
+
+  <app-page-header
+    title="Ventilation par gouvernorat"
+    description="2.5 · Répartition de l'enveloppe entre gouvernorats."
+  />
+
+  <!-- FORMULAIRE DE VENTILATION -->
+  <app-card>
+    <div class="distribution-card-content">
+
+      <app-summary-header
+        title="Montant affecté"
+        description="La somme des montants affectés ne peut pas dépasser l'enveloppe de la ligne."
+      />
+
+      <div class="distribution-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="distribution-row">
+
+          <app-select-field
+            label="Campagne"
+            [options]="campaignOptions"
+            [value]="selectedCampaign()"
+            (valueChange)="onCampaignChange($event)"
+          />
+
+          <app-select-field
+            label="Ligne de financement"
+            [options]="fundingLineOptions"
+            [value]="selectedFundingLine()"
+            (valueChange)="onFundingLineChange($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="distribution-row">
+
+          <app-select-field
+            label="Gouvernorat"
+            [options]="governorateOptions"
+            [value]="selectedGovernorate()"
+            (valueChange)="onGovernorateChange($event)"
+          />
+
+          <app-form-field
+            label="Montant affecté (DT)"
+            type="number"
+            [value]="allocatedAmount()"
+            placeholder="Saisir le montant à affecter"
+            (valueChange)="onAmountChange($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DE VENTILATION -->
+  <app-card>
+    <div class="distribution-card-content">
+
+      <app-summary-header
+        [title]="'Ventilation de la ligne ' + selectedFundingLine()"
+        [description]="distributionDescription()"
+      />
+
+      <div class="distribution-table-wrapper">
+
+        <app-data-table
+          [columns]="distributionColumns"
+          [rows]="distributionRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune ventilation enregistrée pour cette ligne de financement."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="distribution-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la ventilation"
+      variant="primary"
+      size="md"
+      (clicked)="saveDistribution()"
+    />
+
+  </div>
+
+</main>

@@ -1,0 +1,121 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+}
+
+.chart-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.chart-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.chart-title-row h3 {
+  margin: 0;
+  color: #26352c;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Icône d'aide */
+.help-wrapper {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+
+.help-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #89958d;
+  border-radius: 50%;
+  color: #78847c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Tooltip */
+.help-tooltip {
+  position: absolute;
+  z-index: 10;
+  top: 25px;
+  right: 0;
+  width: 210px;
+  padding: 10px 12px;
+  border: 1px solid #e5ebe6;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #526158;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s ease;
+}
+
+.help-wrapper:hover .help-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Sous-titre */
+.chart-subtitle {
+  margin: 0;
+  color: #78847c;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Titre arabe */
+.chart-arabic {
+  flex-shrink: 0;
+  margin-top: 22px;
+  color: #66746c;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chart-card-header {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chart-title-row h3 {
+    font-size: 14px;
+  }
+
+  .chart-arabic {
+    margin-top: 0;
+    width: 100%;
+    font-size: 12px;
+  }
+}

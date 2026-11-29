@@ -351,7 +351,20 @@ const matchesSource =
     this.searchTerm.set(value);
     this.currentPage.set(1);
   }
+  
+  // --------------------------------------------------
+// RÉINITIALISER LES FILTRES
+// --------------------------------------------------
 
+resetFilters(): void {
+  this.searchTerm.set('');
+  this.selectedStatus.set('Tous');
+  this.selectedCampaign.set('');
+  this.selectedSource.set('');
+  this.currentPage.set(1);
+  this.applicantSortKey.set('');
+  this.applicantSortDirection.set('asc');
+}
   // --------------------------------------------------
   // FILTER ACTIONS
   // --------------------------------------------------

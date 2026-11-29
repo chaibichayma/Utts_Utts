@@ -1,0 +1,124 @@
+
+<main class="projects-page">
+
+  <app-page-header
+    title="Projet"
+    description="3.2 · Projet rattaché à une source, avec période de validité."
+  />
+
+  <!-- FORMULAIRE PROJET -->
+  <app-card>
+    <div class="project-card-content">
+
+      <app-summary-header
+        title="Projet"
+        description="Les intitulés sont saisis en français et en arabe."
+      />
+
+      <div class="project-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="project-form-row">
+
+          <app-select-field
+            label="Source de financement"
+            [options]="sourceOptions"
+            [value]="selectedSource()"
+            (valueChange)="updateSource($event)"
+          />
+
+          <app-form-field
+            label="Code"
+            [value]="code()"
+            placeholder="Ex. PRJ-ART-27"
+            (valueChange)="updateCode($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="project-form-row">
+
+          <app-form-field
+            label="Intitulé - FR"
+            [value]="labelFr()"
+            placeholder="Saisir l'intitulé en français"
+            (valueChange)="updateLabelFr($event)"
+          />
+
+          <app-form-field
+            label="Intitulé - AR"
+            [value]="labelAr()"
+            placeholder="أدخل التسمية باللغة العربية"
+            direction="rtl"
+            (valueChange)="updateLabelAr($event)"
+          />
+
+        </div>
+
+        <!-- TROISIÈME LIGNE -->
+        <div class="project-form-row">
+
+          <app-form-field
+            label="Date de début"
+            type="date"
+            [value]="startDate()"
+            (valueChange)="updateStartDate($event)"
+          />
+
+          <app-form-field
+            label="Date de fin"
+            type="date"
+            [value]="endDate()"
+            (valueChange)="updateEndDate($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES PROJETS -->
+  <app-card>
+    <div class="project-card-content">
+
+      <app-summary-header
+        title="Projets existants"
+        [description]="projectsDescription()"
+      />
+
+      <div class="projects-table-wrapper">
+
+        <app-data-table
+          [columns]="columns"
+          [rows]="projectRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun projet enregistré."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="project-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le projet"
+      variant="primary"
+      size="md"
+      (clicked)="saveProject()"
+    />
+
+  </div>
+
+</main>

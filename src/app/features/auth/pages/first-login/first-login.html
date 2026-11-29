@@ -1,0 +1,65 @@
+
+<div class="auth-page">
+
+  <app-auth-header
+  title="Première connexion"
+  description="Personnalisez votre mot de passe avant d'accéder à votre espace UTSS."
+/>
+
+  <div class="auth-information">
+    Changement de mot de passe obligatoire
+  </div>
+
+  @if (error()) {
+    <div class="auth-alert">{{ error() }}</div>
+  }
+
+  <div class="auth-form">
+
+    <app-form-field
+      label="Mot de passe temporaire"
+      type="password"
+      [value]="temporaryPassword()"
+      placeholder="Saisissez votre mot de passe temporaire"
+      (valueChange)="updateTemporary($event)"
+    />
+
+    <app-form-field
+      label="Nouveau mot de passe"
+      type="password"
+      [value]="newPassword()"
+      placeholder="Saisissez votre nouveau mot de passe"
+      (valueChange)="updatePassword($event)"
+    />
+
+    <app-form-field
+      label="Confirmer le nouveau mot de passe"
+      type="password"
+      [value]="confirmation()"
+      placeholder="Confirmez votre nouveau mot de passe"
+      (valueChange)="updateConfirmation($event)"
+    />
+
+    <app-form-section
+      title="Force du mot de passe"
+      subtitle="Exemple de règles — à valider par l'UTSS"
+      [columns]="1"
+      variant="plain"
+    >
+      <ul class="password-rules">
+        <li>12 caractères minimum</li>
+        <li>Une majuscule et une minuscule</li>
+        <li>Un chiffre et un caractère spécial</li>
+      </ul>
+    </app-form-section>
+
+    <app-button
+      label="Enregistrer"
+      variant="primary"
+      [fullWidth]="true"
+      size="md"
+      (clicked)="save()"
+    />
+
+  </div>
+</div>

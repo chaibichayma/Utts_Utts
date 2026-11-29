@@ -1,0 +1,203 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  box-sizing: border-box;
+}
+
+.litigation-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.litigation-page > app-page-header,
+.litigation-page > app-info-alert,
+.litigation-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.litigation-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE COMPLET */
+.litigation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PREMIÈRE LIGNE : DOSSIER ET DATE */
+/* DOSSIER ET DATE : ALIGNEMENT HORIZONTAL */
+.litigation-top-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.litigation-top-row app-select-field,
+.litigation-top-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+  box-sizing: border-box;
+}
+
+/* DEUXIÈME LIGNE : LES QUATRE MONTANTS */
+
+/* LES QUATRE CHAMPS DE MONTANTS ALIGNÉS */
+.litigation-amounts-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.litigation-amounts-row > app-readonly-field,
+.litigation-amounts-row > app-form-field,
+.litigation-amounts-row > .total-field {
+  display: block;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.total-field {
+  position: relative;
+}
+
+.total-field app-readonly-field {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.readonly-caption {
+  position: absolute;
+  top: -17px;
+  right: 0;
+  color: #78847d;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+.readonly-caption {
+  position: absolute;
+  top: -17px;
+  right: 0;
+  color: #78847d;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* TROISIÈME LIGNE : MODE ET STATUT */
+.litigation-payment-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.litigation-payment-row app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLEAU */
+.litigation-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.litigation-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+}
+
+/* BOUTONS */
+.litigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* FOOTER */
+.litigation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* TABLETTES */
+@media (max-width: 900px) {
+  .litigation-amounts-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILES */
+@media (max-width: 600px) {
+  .litigation-top-row,
+  .litigation-amounts-row,
+  .litigation-payment-row {
+    grid-template-columns: 1fr;
+  }
+
+  .litigation-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .litigation-buttons app-button {
+    width: 100%;
+  }
+
+  .litigation-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+

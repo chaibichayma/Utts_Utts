@@ -3,14 +3,107 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
 
-  // Redirection initiale
+  // =========================================
+  // AUTHENTIFICATION
+  // =========================================
   {
-    path: '',
-    redirectTo: 'financing/applicants',
-    pathMatch: 'full',
+    path: 'auth',
+    loadComponent: () =>
+      import('./layouts/auth-layout/auth-layout')
+        .then(m => m.AuthLayout),
+
+    children: [
+      {
+        path: 'login',
+        loadComponent: () =>
+          import('./features/auth/pages/login/login')
+            .then(m => m.Login),
+        title: 'Connexion | UTSS',
+      },
+      {
+        path: 'forgot-password',
+        loadComponent: () =>
+          import('./features/auth/pages/forgot-password/forgot-password')
+            .then(m => m.ForgotPassword),
+        title: 'Mot de passe oublié | UTSS',
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () =>
+          import('./features/auth/pages/reset-password/reset-password')
+            .then(m => m.ResetPassword),
+        title: 'Réinitialisation | UTSS',
+      },
+      {
+        path: 'first-login',
+        loadComponent: () =>
+          import('./features/auth/pages/first-login/first-login')
+            .then(m => m.FirstLogin),
+        title: 'Première connexion | UTSS',
+      },
+      {
+        path: 'email-sent',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'email-sent' },
+        title: 'Email envoyé | UTSS',
+      },
+      {
+        path: 'password-changed',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'password-changed' },
+        title: 'Mot de passe modifié | UTSS',
+      },
+      {
+        path: 'login-success',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'login-success' },
+        title: 'Connexion réussie | UTSS',
+      },
+      {
+        path: 'account-locked',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'account-locked' },
+        title: 'Compte verrouillé | UTSS',
+      },
+      {
+        path: 'session-expired',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'session-expired' },
+        title: 'Session expirée | UTSS',
+      },
+      {
+        path: 'access-denied',
+        loadComponent: () =>
+          import('./features/auth/pages/auth-status/auth-status')
+            .then(m => m.AuthStatus),
+        data: { status: 'access-denied' },
+        title: 'Accès refusé | UTSS',
+      },
+    ],
   },
 
-  // Layout principal
+  // =========================================
+  // REDIRECTION INITIALE
+  // =========================================
+  {
+  path: '',
+  redirectTo: 'auth/login',
+  pathMatch: 'full',
+},
+
+  // =========================================
+  // LAYOUT PRINCIPAL
+  // =========================================
   {
     path: '',
     loadComponent: () =>
@@ -19,16 +112,34 @@ export const routes: Routes = [
 
     children: [
 
-      // 0. Tableau de bord
+      // =====================================
+      // TABLEAU DE BORD
+      // =====================================
+
+      // Indicateurs par gouvernorat
+      {
+        path: 'dashboard/governorates',
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard/dashboard')
+            .then(m => m.Dashboard),
+        data: { dashboardMode: 'governorate' },
+        title: 'Indicateurs par gouvernorat | UTSS',
+      },
+
+      // Indicateurs globaux
       {
         path: 'dashboard',
         loadComponent: () =>
           import('./features/dashboard/pages/dashboard/dashboard')
             .then(m => m.Dashboard),
+        data: { dashboardMode: 'global' },
         title: 'Tableau de bord | UTSS',
       },
 
-      // 1. Liste et recherche des demandeurs
+      // =====================================
+      // FINANCEMENT
+      // =====================================
+
       {
         path: 'financing/applicants',
         loadComponent: () =>
@@ -36,8 +147,6 @@ export const routes: Routes = [
             .then(m => m.ApplicantsList),
         title: 'Demandeurs | UTSS',
       },
-
-      // 2. Fiche détaillée d'un demandeur
       {
         path: 'financing/applicant/:cin',
         loadComponent: () =>
@@ -45,8 +154,6 @@ export const routes: Routes = [
             .then(m => m.ApplicantDetails),
         title: 'Fiche demandeur | UTSS',
       },
-
-      // 3. Recherche par CIN
       {
         path: 'financing/search-cin',
         loadComponent: () =>
@@ -54,8 +161,6 @@ export const routes: Routes = [
             .then(m => m.SearchCin),
         title: 'Recherche par CIN | UTSS',
       },
-
-      // 4. Nouveau dossier
       {
         path: 'financing/new-dossier',
         loadComponent: () =>
@@ -63,44 +168,6 @@ export const routes: Routes = [
             .then(m => m.NewDossier),
         title: 'Nouveau dossier | UTSS',
       },
-
-      // 5. Bénéficiaires
-      {
-        path: 'beneficiaries',
-        loadComponent: () =>
-          import('./features/beneficiaries/beneficiaries')
-            .then(m => m.Beneficiaries),
-        title: 'Bénéficiaires | UTSS',
-      },
-
-      // 6. Fiche détaillée d'un bénéficiaire
-      {
-        path: 'beneficiaries/:cin',
-        loadComponent: () =>
-          import('./features/beneficiary-details/beneficiary-details')
-            .then(m => m.BeneficiaryDetails),
-        title: 'Fiche bénéficiaire | UTSS',
-      },
-
-      // 7. Liste des garants
-      {
-        path: 'guarantors',
-        loadComponent: () =>
-          import('./features/guarantors/pages/guarantors/guarantors')
-            .then(m => m.Guarantors),
-        title: 'Garants | UTSS',
-      },
-
-      // 8. Fiche détaillée d'un garant
-      {
-        path: 'guarantors/:cin',
-        loadComponent: () =>
-          import('./features/guarantors/pages/guarantor-details/guarantor-details')
-            .then(m => m.GuarantorDetails),
-        title: 'Fiche garant | UTSS',
-      },
-
-      // 9. Garants du dossier
       {
         path: 'financing/guarantors',
         loadComponent: () =>
@@ -108,8 +175,6 @@ export const routes: Routes = [
             .then(m => m.FinancingGuarantors),
         title: 'Garants du dossier | UTSS',
       },
-
-      // 10. Répartition du financement
       {
         path: 'financing/distribution',
         loadComponent: () =>
@@ -117,8 +182,6 @@ export const routes: Routes = [
             .then(m => m.FinancingDistribution),
         title: 'Répartition du financement | UTSS',
       },
-
-      // 11. Demandes de modification
       {
         path: 'financing/modifications',
         loadComponent: () =>
@@ -127,104 +190,469 @@ export const routes: Routes = [
         title: 'Demandes de modification | UTSS',
       },
 
+      // =====================================
+      // BÉNÉFICIAIRES
+      // =====================================
+
+      {
+        path: 'beneficiaries',
+        loadComponent: () =>
+          import('./features/beneficiaries/beneficiaries')
+            .then(m => m.Beneficiaries),
+        title: 'Bénéficiaires | UTSS',
+      },
+      {
+        path: 'beneficiaries/:cin',
+        loadComponent: () =>
+          import('./features/beneficiary-details/beneficiary-details')
+            .then(m => m.BeneficiaryDetails),
+        title: 'Fiche bénéficiaire | UTSS',
+      },
+
+      // =====================================
+      // GARANTS
+      // =====================================
+
+      {
+        path: 'guarantors',
+        loadComponent: () =>
+          import('./features/guarantors/pages/guarantors/guarantors')
+            .then(m => m.Guarantors),
+        title: 'Garants | UTSS',
+      },
+      {
+        path: 'guarantors/:cin',
+        loadComponent: () =>
+          import('./features/guarantors/pages/guarantor-details/guarantor-details')
+            .then(m => m.GuarantorDetails),
+        title: 'Fiche garant | UTSS',
+      },
+
+      // =====================================
+      // NOTIFICATIONS
+      // =====================================
+
+     {
+  path: 'notifications',
+  loadComponent: () =>
+    import('./features/notifications/pages/alerts/alerts')
+      .then(m => m.Alerts),
+  title: 'Centre de notifications | UTSS',
+},
 
 {
   path: 'notifications/alerts',
   loadComponent: () =>
-    import('./features/notifications/pages/alerts/alerts')
-      .then((m) => m.Alerts),
+    import('./features/notifications/pages/my-alerts/my-alerts')
+      .then(m => m.MyAlerts),
   title: 'Mes alertes | UTSS',
 },
 
-
 {
-  path: 'campaigns',
+  path: 'notifications/history',
   loadComponent: () =>
-    import('./features/campaigns/pages/campaign-list/campaign-list')
-      .then((m) => m.CampaignList),
-  title: 'Campagnes | UTSS',
+    import('./features/notifications/pages/history/history')
+      .then(m => m.History),
+  title: 'Journal des envois | UTSS',
 },
 
-
 {
-  path: 'projects/funding-sources',
+  path: 'notifications/templates',
   loadComponent: () =>
-    import('./features/projects/pages/funding-sources/funding-sources')
-      .then((m) => m.FundingSources),
-  title: 'Sources de financement | UTSS',
+    import('./features/notifications/pages/templates/templates')
+      .then(m => m.Templates),
+  title: 'Modèles de messages | UTSS',
 },
 
+{
+  path: 'dashboard/alerts',
+  loadComponent: () =>
+    import('./features/dashboard/pages/alerts/alerts')
+      .then(m => m.Alerts),
+  title: 'Alertes et relances | UTSS',
+},
+
+{
+  path: 'financing/modifications/:reference',
+  loadComponent: () =>
+    import('./features/financing/pages/modification-detail/modification-detail')
+      .then(m => m.ModificationDetail),
+  title: 'Modification du dossier | UTSS',
+},
+
+      // =====================================
+      // CAMPAGNES
+      // =====================================
+
+      {
+        path: 'campaigns',
+        loadComponent: () =>
+          import('./features/campaigns/pages/campaign-list/campaign-list')
+            .then(m => m.CampaignList),
+        title: 'Campagnes | UTSS',
+      },
+
+      // =====================================
+      // PROJETS
+      // =====================================
+
+      {
+        path: 'projects/funding-sources',
+        loadComponent: () =>
+          import('./features/projects/pages/funding-sources/funding-sources')
+            .then(m => m.FundingSources),
+        title: 'Sources de financement | UTSS',
+      },
+
+      // =====================================
+      // VALIDATION
+      // =====================================
+
+      // =====================================
+// VALIDATION
+// =====================================
 
 {
   path: 'validation',
   loadComponent: () =>
     import('./features/validation/pages/study-dossiers/study-dossiers')
-      .then((m) => m.StudyDossiers),
+      .then(m => m.StudyDossiers),
   title: 'Dossiers en étude | UTSS',
 },
 
+{
+  path: 'validation/study',
+  loadComponent: () =>
+    import('./features/validation/study-validation/study-validation')
+      .then(m => m.StudyValidation),
+  title: 'Validation de l’étude | UTSS',
+},
 
 {
-  path: 'conventions/generate',
+  path: 'validation/return',
   loadComponent: () =>
-    import('./features/conventions/pages/generate-convention/generate-convention')
-      .then((m) => m.GenerateConvention),
-  title: 'Générer une convention | UTSS',
+    import('./features/validation/pages/return-study/return-study')
+      .then(m => m.ReturnStudy),
+  title: 'Retour d’étude | UTSS',
+},
+
+{
+  path: 'validation/final',
+  loadComponent: () =>
+    import('./features/validation/pages/final-validation/final-validation')
+      .then(m => m.FinalValidation),
+  title: 'Validation finale | UTSS',
+},
+
+{
+  path: 'validation/modification-requests',
+  loadComponent: () =>
+    import('./features/validation/pages/modification-requests/modification-requests')
+      .then(m => m.ModificationRequests),
+  title: 'Modifications à traiter | UTSS',
+},
+
+{
+  path: 'validation/status-history',
+  loadComponent: () =>
+    import('./features/validation/pages/status-history/status-history')
+      .then(m => m.StatusHistory),
+  title: 'Historique des statuts | UTSS',
+},
+
+      // =====================================
+      // CONVENTIONS
+      // =====================================
+
+      {
+        path: 'conventions/generate',
+        loadComponent: () =>
+          import('./features/conventions/pages/generate-convention/generate-convention')
+            .then(m => m.GenerateConvention),
+        title: 'Générer une convention | UTSS',
+      },
+
+      {
+  path: 'conventions/signatures',
+  loadComponent: () =>
+    import('./features/conventions/pages/signatures/signatures')
+      .then(m => m.Signatures),
+  title: 'Suivi des signatures | UTSS',
+},
+
+      // =====================================
+      // SUIVI TERRAIN
+      // =====================================
+
+      {
+        path: 'field-monitoring/planning',
+        loadComponent: () =>
+          import('./features/field-monitoring/pages/visit-planning/visit-planning')
+            .then(m => m.VisitPlanning),
+        title: 'Planning des visites | UTSS',
+      },
+      {
+  path: 'field-monitoring/visit-entry',
+  loadComponent: () =>
+    import('./features/field-monitoring/pages/visit-entry/visit-entry')
+      .then(m => m.VisitEntry),
+  title: 'Saisie d’une visite | UTSS',
+},
+
+{
+  path: 'field-monitoring/history',
+  loadComponent: () =>
+    import('./features/field-monitoring/pages/visit-history/visit-history')
+      .then(m => m.VisitHistory),
+  title: 'Historique des visites | UTSS',
+},
+
+{
+  path: 'field-monitoring/participants',
+  loadComponent: () =>
+    import('./features/field-monitoring/pages/visit-participants/visit-participants')
+      .then(m => m.VisitParticipants),
+  title: 'Participants à la visite | UTSS',
+},
+
+      // =====================================
+      // REMBOURSEMENTS
+      // =====================================
+
+      {
+        path: 'reimbursements/schedules',
+        loadComponent: () =>
+          import('./features/reimbursements/pages/schedules/schedules')
+            .then(m => m.Schedules),
+        title: 'Échéanciers | UTSS',
+      },
+
+      {
+  path: 'reimbursements/drafts',
+  loadComponent: () =>
+    import('./features/reimbursements/pages/drafts/drafts')
+      .then(m => m.Drafts),
+  title: 'Traites | UTSS',
+},
+
+{
+  path: 'reimbursements/payments/new',
+  loadComponent: () =>
+    import('./features/reimbursements/pages/payment-new/payment-new')
+      .then(m => m.PaymentNew),
+  title: 'Enregistrer un paiement | UTSS',
+},
+
+{
+  path: 'reimbursements/unpaid',
+  loadComponent: () =>
+    import('./features/reimbursements/pages/unpaid/unpaid')
+      .then(m => m.Unpaid),
+  title: 'Impayés | UTSS',
+},
+
+{
+  path: 'reimbursements/foreign-donations',
+  loadComponent: () =>
+    import('./features/reimbursements/pages/foreign-donations/foreign-donations')
+      .then(m => m.ForeignDonations),
+  title: 'Dons étrangers | UTSS',
 },
 
 
 {
-  path: 'field-monitoring/planning',
+  path: 'recovery/actions',
   loadComponent: () =>
-    import('./features/field-monitoring/pages/visit-planning/visit-planning')
-      .then((m) => m.VisitPlanning),
-  title: 'Planning des visites | UTSS',
+    import('./features/recovery/pages/actions/actions')
+      .then(m => m.RecoveryActions)
 },
 
 
-{
-  path: 'reimbursements/schedules',
-  loadComponent: () =>
-    import('./features/reimbursements/pages/schedules/schedules')
-      .then((m) => m.Schedules),
-  title: 'Échéanciers | UTSS',
-},
+      // =====================================
+      // RECOUVREMENT
+      // =====================================
 
-
-{
+      {
   path: 'recovery/cases',
   loadComponent: () =>
     import('./features/recovery/pages/recovery-cases/recovery-cases')
-      .then((m) => m.RecoveryCases),
+      .then(m => m.RecoveryCases),
   title: 'Dossiers en recouvrement | UTSS',
 },
-
-
 {
-  path: 'documents/upload',
+  path: 'recovery/actions',
   loadComponent: () =>
-    import('./features/documents/pages/upload-document/upload-document')
-      .then((m) => m.UploadDocument),
-  title: 'Déposer un document | UTSS',
+    import('./features/recovery/pages/actions/actions')
+      .then(m => m.RecoveryActions),
+  title: 'Actions de recouvrement | UTSS',
 },
 
 
 {
-  path: 'administration/users',
+  path: 'recovery/litigation',
   loadComponent: () =>
-    import('./features/administration/pages/users/users')
-      .then((m) => m.Users),
-  title: 'Utilisateurs | UTSS',
+    import('./features/recovery/pages/litigation/litigation')
+      .then(m => m.Litigation),
+  title: 'Contentieux | UTSS',
+},
+
+
+{
+  path: 'recovery/litigation/schedule',
+  loadComponent: () =>
+    import('./features/recovery/pages/litigation-schedule/litigation-schedule')
+      .then(m => m.LitigationSchedule),
+  title: 'Échéancier du contentieux | UTSS',
+},
+
+
+{
+  path: 'campaigns/new',
+  loadComponent: () =>
+    import('./features/campaigns/pages/new-campaign/new-campaign')
+      .then(m => m.NewCampaign),
+  title: 'Nouvelle campagne | UTSS',
+},
+
+
+{
+  path: 'campaigns/dynamic-fields',
+  loadComponent: () =>
+    import('./features/campaigns/pages/dynamic-fields/dynamic-fields')
+      .then(m => m.DynamicFields),
+  title: 'Champs dynamiques | UTSS',
+},
+
+
+{
+  path: 'campaigns/funding-budget',
+  loadComponent: () =>
+    import('./features/campaigns/pages/funding-budget/funding-budget')
+      .then(m => m.FundingBudget),
+  title: 'Budget par ligne de financement | UTSS',
+},
+
+
+{
+  path: 'campaigns/governorate-distribution',
+  loadComponent: () =>
+    import('./features/campaigns/pages/governorate-distribution/governorate-distribution')
+      .then(m => m.GovernorateDistribution),
+  title: 'Ventilation par gouvernorat | UTSS',
+},
+
+
+{
+  path: 'projects',
+  loadComponent: () =>
+    import('./features/projects/pages/projects/projects')
+      .then(m => m.Projects),
+  title: 'Projets | UTSS',
+},
+
+
+{
+  path: 'projects/funding-lines',
+  loadComponent: () =>
+    import('./features/projects/pages/funding-lines/funding-lines')
+      .then(m => m.FundingLines),
+  title: 'Lignes de financement | UTSS',
+},
+
+
+{
+  path: 'projects/funders',
+  loadComponent: () =>
+    import('./features/projects/pages/funders/funders')
+      .then(m => m.Funders),
+  title: 'Bailleurs de fonds | UTSS',
+},
+
+
+{
+  path: 'administration/profiles',
+  loadComponent: () =>
+    import('./features/administration/pages/profiles/profiles')
+      .then(m => m.Profiles),
+  title: 'Profils | UTSS',
+},
+
+
+{
+  path: 'administration/permissions',
+  loadComponent: () =>
+    import('./features/administration/pages/permissions/permissions')
+      .then(m => m.Permissions),
+  title: 'Actions et droits | UTSS',
+},
+
+
+{
+  path: 'administration/geography/governorates',
+  loadComponent: () =>
+    import('./features/administration/pages/geography/governorates/governorates')
+      .then(m => m.Governorates)
+},
+{
+  path: 'administration/geography/delegations',
+  loadComponent: () =>
+    import('./features/administration/pages/geography/delegations/delegations')
+      .then(m => m.Delegations)
+},
+{
+  path: 'administration/geography/localities',
+  loadComponent: () =>
+    import('./features/administration/pages/geography/localities/localities')
+      .then(m => m.Localities)
 },
 
 
 
 
 
+
+
+      // =====================================
+      // DOCUMENTS
+      // =====================================
+
+      {
+        path: 'documents/upload',
+        loadComponent: () =>
+          import('./features/documents/pages/upload-document/upload-document')
+            .then(m => m.UploadDocument),
+        title: 'Déposer un document | UTSS',
+      },
+
+      // =====================================
+      // ADMINISTRATION
+      // =====================================
+
+      {
+        path: 'administration/users',
+        loadComponent: () =>
+          import('./features/administration/pages/users/users')
+            .then(m => m.Users),
+        title: 'Utilisateurs | UTSS',
+      },
+
+      // =====================================
+      // PROFIL
+      // =====================================
+
+      {
+        path: 'profil',
+        loadComponent: () =>
+          import('./features/profile/profile-page')
+            .then(m => m.ProfilePage),
+        title: 'Mon profil | UTSS',
+      },
     ],
   },
 
-  // Route inconnue
+  // =========================================
+  // ROUTE INCONNUE
+  // =========================================
   {
     path: '**',
     redirectTo: 'financing/applicants',

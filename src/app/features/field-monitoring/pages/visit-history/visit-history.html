@@ -1,0 +1,93 @@
+
+<main class="visit-history-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Historique des visites"
+    description="8.3 · Visites réalisées, reportées ou annulées."
+  />
+
+  <!-- CARTE DES FILTRES -->
+  <app-card>
+
+    <div class="history-card-content">
+
+      <app-summary-header
+        title="Filtrer"
+        description="Choisissez un dossier et un statut."
+      />
+
+      <div class="history-filters-grid">
+
+        <!-- DOSSIER -->
+        <app-select-field
+          label="Dossier de financement"
+          [options]="dossierOptions"
+          [value]="selectedDossier()"
+          placeholder="Choisir un dossier"
+          (valueChange)="onDossierChange($event)"
+        />
+
+        <!-- STATUT -->
+        <app-select-field
+          label="Statut"
+          [options]="statusOptions"
+          [value]="selectedStatus()"
+          placeholder="Choisir un statut"
+          (valueChange)="onStatusChange($event)"
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- CARTE HISTORIQUE -->
+  <app-card>
+
+    <div class="history-card-content">
+
+      <app-summary-header
+        [title]="tableTitle()"
+        [description]="visitCount()"
+      />
+
+      <!-- TABLEAU -->
+      <div class="history-table-wrapper">
+
+        <app-data-table
+          [columns]="visitColumns"
+          [rows]="tableRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune visite trouvée."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="history-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Exporter l'historique"
+      variant="primary"
+      size="md"
+      (clicked)="exportHistory()"
+    />
+
+  </div>
+
+
+</main>

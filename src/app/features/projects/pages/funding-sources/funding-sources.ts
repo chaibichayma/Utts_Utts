@@ -21,6 +21,8 @@ interface FundingSource {
   procedure: string;
   funder: string;
   funderRule: string;
+  origin: string;
+  conventionDate: string;
   status: string;
 }
 
@@ -41,14 +43,43 @@ interface FundingSource {
   styleUrl: './funding-sources.css',
 })
 export class FundingSources {
+
+  // =====================================
+  // FORMULAIRE
+  // =====================================
+
   readonly code = signal('SRC-FDS');
   readonly type = signal('Fonds');
   readonly labelFr = signal('Fonds de soutien');
   readonly labelAr = signal('صندوق الدعم');
-  readonly procedure = signal("3 - Étude par l'administrateur central");
+
+  readonly procedure = signal(
+    "3 - Étude par l'administrateur central"
+  );
+
   readonly funder = signal('Banque Tunisienne de Solidarité');
-  readonly funderRule = signal('Remboursement sans intérêts');
+
+  readonly funderRule = signal(
+    'Remboursement sans intérêts'
+  );
+
+  readonly origin = signal('Bailleur de fonds');
+
+  readonly originOptions = [
+    'Bailleur de fonds',
+    'Conseil régional',
+    'État',
+    'Organisation internationale',
+    'Autre'
+  ];
+
+  readonly conventionDate = signal('2026-03-12');
+
   readonly isActive = signal(true);
+
+  // =====================================
+  // SOURCES EXISTANTES
+  // =====================================
 
   readonly sources = signal<FundingSource[]>([
     {
@@ -60,6 +91,8 @@ export class FundingSources {
       procedure: '1',
       funder: 'Banque Tunisienne de Solidarité',
       funderRule: 'Remboursement sans intérêts',
+      origin: 'Bailleur de fonds',
+      conventionDate: '2026-03-12',
       status: 'Active',
     },
     {
@@ -71,6 +104,8 @@ export class FundingSources {
       procedure: '2',
       funder: 'Banque Tunisienne de Solidarité',
       funderRule: 'Remboursement avec intérêts',
+      origin: 'Conseil régional',
+      conventionDate: '2026-03-12',
       status: 'Active',
     },
     {
@@ -82,6 +117,8 @@ export class FundingSources {
       procedure: '3',
       funder: 'Banque Tunisienne de Solidarité',
       funderRule: 'Remboursement sans intérêts',
+      origin: 'Bailleur de fonds',
+      conventionDate: '2026-03-12',
       status: 'Active',
     },
     {
@@ -93,9 +130,15 @@ export class FundingSources {
       procedure: '4',
       funder: 'Banque Tunisienne de Solidarité',
       funderRule: 'Sans remboursement',
+      origin: 'État',
+      conventionDate: '2026-03-12',
       status: 'Active',
     },
   ]);
+
+  // =====================================
+  // COLONNES DU TABLEAU
+  // =====================================
 
   readonly columns: TableColumn[] = [
     { key: 'code', label: 'Code', width: '17%' },
@@ -108,89 +151,86 @@ export class FundingSources {
 
   readonly sourceCount = computed(() => this.sources().length);
 
-  updateCode(event: Event): void {
-    this.code.set((event.target as HTMLInputElement).value);
-  }
-
-  updateType(event: Event): void {
-    this.type.set((event.target as HTMLSelectElement).value);
-  }
-
-  updateLabelFr(event: Event): void {
-    this.labelFr.set((event.target as HTMLInputElement).value);
-  }
-
-  updateLabelAr(event: Event): void {
-    this.labelAr.set((event.target as HTMLInputElement).value);
-  }
-
-  updateProcedure(event: Event): void {
-    this.procedure.set((event.target as HTMLSelectElement).value);
-  }
+  // =====================================
+  // MISE À JOUR DES CHAMPS
+  // =====================================
 
   updateCodeValue(value: string): void {
-  this.code.set(value);
-}
-
-updateTypeValue(value: string): void {
-  this.type.set(value);
-}
-
-updateLabelFrValue(value: string): void {
-  this.labelFr.set(value);
-}
-
-updateLabelArValue(value: string): void {
-  this.labelAr.set(value);
-}
-
-updateProcedureValue(value: string): void {
-  this.procedure.set(value);
-}
-
-updateFunderValue(value: string): void {
-  this.funder.set(value);
-}
-
-updateFunderRuleValue(value: string): void {
-  this.funderRule.set(value);
-}
-
-updateActiveValue(value: boolean): void {
-  this.isActive.set(value);
-}
-
-  updateFunder(event: Event): void {
-    this.funder.set((event.target as HTMLSelectElement).value);
+    this.code.set(value);
   }
 
-  updateFunderRule(event: Event): void {
-    this.funderRule.set((event.target as HTMLSelectElement).value);
+  updateTypeValue(value: string): void {
+    this.type.set(value);
   }
 
-  toggleActive(event: Event): void {
-    this.isActive.set((event.target as HTMLInputElement).checked);
+  updateLabelFrValue(value: string): void {
+    this.labelFr.set(value);
   }
+
+  updateLabelArValue(value: string): void {
+    this.labelAr.set(value);
+  }
+
+  updateProcedureValue(value: string): void {
+    this.procedure.set(value);
+  }
+
+  updateFunderValue(value: string): void {
+    this.funder.set(value);
+  }
+
+  updateFunderRuleValue(value: string): void {
+    this.funderRule.set(value);
+  }
+
+  updateOriginValue(value: string): void {
+    this.origin.set(value);
+  }
+
+  updateConventionDateValue(value: string): void {
+    this.conventionDate.set(value);
+  }
+
+  updateActiveValue(value: boolean): void {
+    this.isActive.set(value);
+  }
+
+  // =====================================
+  // ENREGISTRER UNE SOURCE
+  // =====================================
 
   saveSource(): void {
+
     const code = this.code().trim();
     const labelFr = this.labelFr().trim();
     const labelAr = this.labelAr().trim();
 
-    if (!code || !labelFr || !labelAr) {
+    if (
+      !code ||
+      !labelFr ||
+      !labelAr ||
+      !this.origin() ||
+      !this.conventionDate()
+    ) {
+      alert('Veuillez remplir tous les champs obligatoires.');
       return;
     }
 
     const exists = this.sources().some(
-      (source) => source.code.toLowerCase() === code.toLowerCase()
+      source => source.code.toLowerCase() === code.toLowerCase()
     );
 
     if (exists) {
+      alert('Ce code source existe déjà.');
       return;
     }
 
     const newSource: FundingSource = {
-      id: Math.max(0, ...this.sources().map((source) => source.id)) + 1,
+      id: Math.max(
+        0,
+        ...this.sources().map(source => source.id)
+      ) + 1,
+
       code,
       labelFr,
       labelAr,
@@ -198,23 +238,47 @@ updateActiveValue(value: boolean): void {
       procedure: this.procedure().split(' - ')[0],
       funder: this.funder(),
       funderRule: this.funderRule(),
+      origin: this.origin(),
+      conventionDate: this.conventionDate(),
       status: this.isActive() ? 'Active' : 'Inactive',
     };
 
-    this.sources.update((items) => [...items, newSource]);
+    this.sources.update(items => [...items, newSource]);
+
+    alert('Source de financement enregistrée avec succès.');
+
     this.resetForm();
   }
+
+  // =====================================
+  // RÉINITIALISER LE FORMULAIRE
+  // =====================================
 
   resetForm(): void {
     this.code.set('');
     this.type.set('Fonds');
     this.labelFr.set('');
     this.labelAr.set('');
-    this.procedure.set("3 - Étude par l'administrateur central");
+
+    this.procedure.set(
+      "3 - Étude par l'administrateur central"
+    );
+
     this.funder.set('Banque Tunisienne de Solidarité');
-    this.funderRule.set('Remboursement sans intérêts');
+
+    this.funderRule.set(
+      'Remboursement sans intérêts'
+    );
+
+    this.origin.set('Bailleur de fonds');
+    this.conventionDate.set('2026-03-12');
+
     this.isActive.set(true);
   }
+
+  // =====================================
+  // ANNULER
+  // =====================================
 
   cancel(): void {
     this.resetForm();

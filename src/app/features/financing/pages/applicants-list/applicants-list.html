@@ -146,17 +146,27 @@
 
     } @else {
 
-      <!-- REUSABLE EMPTY STATE -->
 
-      <div class="empty-state-wrapper">
-        <app-empty-state
-          title="Aucun demandeur trouvé"
-          description="Aucun demandeur ne correspond à votre recherche ou aux filtres sélectionnés. Essayez de modifier vos critères."
-          icon="search-x"
-        />
-      </div>
 
-    }
+  <!-- EMPTY STATE -->
+  <div class="empty-state-wrapper">
+
+    <app-empty-state
+      title="Aucun demandeur trouvé"
+      description="Aucun demandeur ne correspond à votre recherche ou aux filtres sélectionnés. Vérifiez votre recherche ou réinitialisez les filtres."
+      icon="search-x"
+    />
+
+    <app-button
+      label="Réinitialiser les filtres"
+      variant="primary"
+      size="md"
+      (clicked)="resetFilters()"
+    />
+
+  </div>
+
+}
 
   </section>
 

@@ -1,0 +1,110 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.dynamic-fields-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.dynamic-fields-page > app-page-header,
+.dynamic-fields-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.dynamic-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+.dynamic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* LIGNES À DEUX COLONNES */
+.dynamic-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dynamic-row app-select-field,
+.dynamic-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* CHAMP OBLIGATOIRE */
+.required-field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  color: #26332b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* TABLEAU */
+.dynamic-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.dynamic-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+}
+
+/* ACTIONS */
+.dynamic-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .dynamic-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .dynamic-actions app-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,123 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.signatures-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.signatures-page > app-page-header {
+  display: block;
+  width: 100%;
+}
+
+/* CARDS */
+
+.signatures-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+
+.signature-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.signature-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.signature-field app-select-field,
+.signature-field app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLEAU */
+
+.signature-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.signature-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 750px;
+}
+
+/* ACTIONS */
+
+.signature-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* FOOTER */
+
+.signature-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .signature-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .signature-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .signature-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .signature-actions app-button {
+    width: 100%;
+  }
+
+  .signature-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,168 @@
+
+/* ========================================
+   PAGE DONS ÉTRANGERS
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.foreign-donations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.foreign-donations-page > app-page-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.foreign-donations-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.donation-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   TITRES DES SECTIONS
+======================================== */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #26332b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #718078;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ========================================
+   FORMULAIRE
+======================================== */
+
+.donation-form-grid- {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.donation-form-grid- app-select-field,
+.donation-form-grid- app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* ========================================
+   TABLEAU
+======================================== */
+
+.donations-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.donations-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 550px;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.donation-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.donation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+  .donation-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .donation-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .donation-actions app-button {
+    width: 100%;
+  }
+
+  .donation-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

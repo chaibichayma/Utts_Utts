@@ -1,0 +1,114 @@
+
+<main class="foreign-donations-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Dons étrangers"
+    description="9.5 · Dons d’organismes étrangers associés à un dossier."
+  />
+
+  <!-- FORMULAIRE DU DON -->
+  <app-card>
+
+    <div class="donation-card-content">
+
+     <app-summary-header
+  title="Don"
+  description="Le don est rattaché à un dossier de financement."
+/>
+
+      <div class="donation-form-grid">
+
+        <div class="donation-form-grid-">
+
+  <!-- DOSSIER -->
+  <app-select-field
+    label="Dossier de financement"
+    [options]="dossierOptions"
+    [value]="selectedDossier()"
+    placeholder="Choisir un dossier"
+    (valueChange)="onDossierChange($event)"
+  />
+
+  <!-- ORGANISME -->
+  <app-form-field
+    label="Organisme"
+    [value]="selectedOrganisme()"
+    placeholder="Saisir le nom de l'organisme"
+    (valueChange)="onOrganismeChange($event)"
+  />
+
+</div>
+
+<div class="donation-form-grid-">
+
+        <!-- MONTANT -->
+        <app-form-field
+          label="Montant (DT)"
+          type="number"
+          [value]="montant()"
+          (valueChange)="onMontantChange($event)"
+        />
+
+        <!-- DATE -->
+        <app-form-field
+          label="Date du don"
+          type="date"
+          [value]="dateDon()"
+          (valueChange)="onDateChange($event)"
+        />
+        </div>
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- LISTE DES DONS -->
+  <app-card>
+
+    <div class="donation-card-content">
+
+      <app-summary-header
+  [title]="'Dons du dossier ' + selectedDossier().split(' · ')[0]"
+  [description]="donationsDescription()"
+/>
+
+      <div class="donations-table-wrapper">
+
+        <app-data-table
+          [columns]="donationColumns"
+          [rows]="donationRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun don enregistré pour ce dossier."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="donation-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le don"
+      variant="primary"
+      size="md"
+      (clicked)="saveDonation()"
+    />
+
+  </div>
+
+
+</main>

@@ -8,7 +8,7 @@ import { Component, input, output } from '@angular/core';
   styleUrl: './select-field.css',
 })
 export class SelectField {
-  readonly label = input.required<string>();
+  readonly label = input('');
   readonly value = input('');
   readonly placeholder = input('Sélectionner');
   readonly options = input<string[]>([]);

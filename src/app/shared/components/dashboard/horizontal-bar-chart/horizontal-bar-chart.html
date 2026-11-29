@@ -2,25 +2,17 @@
 <div class="horizontal-chart">
 
   @for (item of items(); track item.label) {
-    <div class="horizontal-item">
 
-      <div class="horizontal-heading">
-        <span>{{ item.label }}</span>
+    <app-repayment-progress
+      [note]="item.label"
+      [value]="getWidth(item.value)"
+      [displayValue]="item.value"
+      [suffix]="valueSuffix()"
+      [barColor]="item.color || barColor()"
+      barWidth="100%"
+      maxWidth="100%"
+    />
 
-        <strong>
-          {{ item.value }}{{ valueSuffix() }}
-        </strong>
-      </div>
-
-      <div class="horizontal-track">
-        <div
-          class="horizontal-fill"
-          [style.width.%]="getWidth(item.value)"
-          [style.background]="item.color || barColor()"
-        ></div>
-      </div>
-
-    </div>
   }
 
   @if (items().length === 0) {

@@ -1,0 +1,82 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.profiles-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.profiles-page > app-page-header,
+.profiles-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-form app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLEAU */
+.profiles-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.profiles-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+}
+
+/* ACTIONS */
+.profile-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .profile-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .profile-actions app-button {
+    width: 100%;
+  }
+}

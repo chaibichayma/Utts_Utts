@@ -1,0 +1,83 @@
+<div class="my-alerts-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Mes alertes"
+    description="12.1 · Alertes destinées à l'utilisateur connecté."
+  />
+
+  <!-- Filtres -->
+  <app-card>
+    <div class="filter-card-content">
+
+      <app-summary-header
+  title="Filtrer"
+  description="Seules les alertes de l'application destinées à votre compte sont affichées."
+/>
+
+      <div class="filters-grid">
+
+        <app-select-field
+          label="Motif"
+          [options]="motifOptions"
+          [value]="selectedMotif()"
+          (valueChange)="onMotifChange($event)"
+        />
+
+        <app-select-field
+          label="Statut"
+          [options]="statusOptions"
+          [value]="selectedStatus()"
+          (valueChange)="onStatusChange($event)"
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Tableau des alertes -->
+  <app-card>
+    <div class="table-card-content">
+
+      <app-summary-header
+        title="Alertes"
+        [description]="
+          totalCount() + ' alertes · ' +
+          unreadCount() + ' non lues.'
+        "
+      />
+
+      <div class="table-container">
+        <app-data-table
+          [columns]="columns"
+          [rows]="filteredAlerts()"
+          [enableSorting]="false"
+          emptyMessage="Aucune alerte ne correspond à vos critères."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- Actions -->
+  <div class="alerts-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="sm"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Marquer tout comme lu"
+      variant="primary"
+      size="sm"
+      [disabled]="unreadCount() === 0"
+      (clicked)="markAllAsRead()"
+    />
+
+  </div>
+
+
+</div>

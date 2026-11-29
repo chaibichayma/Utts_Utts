@@ -45,14 +45,71 @@
       <span class="notification-dot"></span>
     </button>
 
-    <button class="profile-button" type="button">
-      <span class="avatar">FA</span>
+    
 
-      <span class="profile-info">
-        <strong>Foulen ben foulen</strong>
-        <small>Administrateur</small>
-      </span>
-    </button>
+<div class="profile-container">
+
+  <button
+    class="profile-button"
+    type="button"
+    (click)="toggleProfileMenu()"
+    [attr.aria-expanded]="profileMenuOpen()"
+    aria-haspopup="true"
+  >
+    <span class="avatar">FA</span>
+
+    <span class="profile-info">
+      <strong>Foulen ben foulen</strong>
+      <small>Administrateur</small>
+    </span>
+
+    <svg
+      lucideIcon="chevron-down"
+      class="profile-chevron"
+      [class.rotated]="profileMenuOpen()"
+    ></svg>
+  </button>
+
+  @if (profileMenuOpen()) {
+    <div class="profile-dropdown">
+
+      <div class="dropdown-header">
+        <span class="dropdown-avatar">FA</span>
+
+        <div class="dropdown-user-info">
+          <strong>Foulen ben foulen</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+
+      <div class="dropdown-divider"></div>
+
+      <a
+        routerLink="/profil"
+        class="dropdown-item"
+        (click)="closeProfileMenu()"
+      >
+        <svg lucideIcon="user"></svg>
+        <span>Mon profil</span>
+        <span class="item-arrow">›</span>
+      </a>
+
+      <div class="dropdown-divider"></div>
+
+      <div class="dropdown-logout">
+        <app-button
+          label="Déconnexion"
+          variant="danger"
+          size="sm"
+          (clicked)="logout()"
+        />
+      </div>
+
+    </div>
+  }
+
+</div>
+
 
   </div>
 

@@ -273,6 +273,10 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   icon: 'bell',
   route: '/notifications',
   children: [
+     {
+      label: 'Centre de notifications',
+      route: '/notifications',
+    },
     {
       label: 'Mes alertes',
       route: '/notifications/alerts',
@@ -305,10 +309,20 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
       label: 'Actions et droits',
       route: '/administration/permissions',
     },
-    {
-      label: 'Référentiel géographique',
-      route: '/administration/geography',
+    
+ {
+      label: 'Gouvernorats',
+      route: '/administration/geography/governorates',
     },
+    {
+      label: 'Délégations',
+      route: '/administration/geography/delegations',
+    },
+    {
+      label: 'Localités',
+      route: '/administration/geography/localities',
+    },
+
     {
       label: 'Nomenclatures du projet',
       route: '/administration/project-catalogs',

@@ -1,32 +1,28 @@
 
 import { Component, computed, signal } from '@angular/core';
-
-import { TableColumn } from '../../../../core/models/financing.model';
-
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { AppCard } from '../../../../shared/components/app-card/app-card';
-import { AppButton } from '../../../../shared/components/app-button/app-button';
-import { DataTable } from '../../../../shared/components/data-table/data-table';
+import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
+import { DataTable } from '../../../../shared/components/data-table/data-table';
+import { AppButton } from '../../../../shared/components/app-button/app-button';
 
 interface RecoveryCase {
-  id: number;
   reference: string;
-  beneficiary: string;
-  unpaidInstallments: number;
-  remainingAmount: number;
-  lastAction: string;
-  status: string;
-  governorate: string;
-  campaign: string;
+  beneficiaire: string;
+  echeancesImpayees: number;
+  resteDu: number;
+  derniereAction: string;
+  statut: string;
+  gouvernorat: string;
+  campagne: string;
 }
 
-interface RecoveryAction {
-  id: number;
+interface HistoryAction {
   date: string;
-  actionType: string;
-  bailiffFees: string;
-  status: string;
+  typeAction: string;
+  fraisHuissier: number;
+  statut: string;
 }
 
 @Component({
@@ -35,222 +31,157 @@ interface RecoveryAction {
   imports: [
     PageHeader,
     AppCard,
-    AppButton,
-    DataTable,
+    SummaryHeader,
     SelectField,
+    DataTable,
+    AppButton
   ],
   templateUrl: './recovery-cases.html',
-  styleUrl: './recovery-cases.css',
+  styleUrl: './recovery-cases.css'
 })
 export class RecoveryCases {
-  readonly governorateFilter = signal('Sfax');
-  readonly campaignFilter = signal('all');
 
-  readonly selectedCaseId = signal('DOS-2026-0148');
+  selectedGovernorate = signal('Sfax');
+  selectedCampaign = signal('Toutes les campagnes');
 
-  readonly cases = signal<RecoveryCase[]>([
-    {
-      id: 1,
-      reference: 'DOS-2026-0148',
-      beneficiary: 'Salma Gharbi',
-      unpaidInstallments: 2,
-      remainingAmount: 280,
-      lastAction: 'SMS au garant · 09/10/2026',
-      status: 'Recouvrement',
-      governorate: 'Sfax',
-      campaign: 'Artisanat 2026',
-    },
-    {
-      id: 2,
-      reference: 'DOS-2024-0091',
-      beneficiary: 'Ahmed Ben Ali',
-      unpaidInstallments: 1,
-      remainingAmount: 150,
-      lastAction: 'SMS au bénéficiaire · 06/10/2026',
-      status: 'Recouvrement',
-      governorate: 'Sfax',
-      campaign: 'Agriculture 2025',
-    },
-    {
-      id: 3,
-      reference: 'DOS-2025-0034',
-      beneficiary: 'Mohamed Jebali',
-      unpaidInstallments: 1,
-      remainingAmount: 150,
-      lastAction: 'Huissier · 22/09/2026',
-      status: 'Recouvrement',
-      governorate: 'Sfax',
-      campaign: 'Petit commerce 2024',
-    },
-    {
-      id: 4,
-      reference: 'DOS-2026-0172',
-      beneficiary: 'Nour Hamdi',
-      unpaidInstallments: 2,
-      remainingAmount: 320,
-      lastAction: 'SMS au bénéficiaire · 12/10/2026',
-      status: 'Recouvrement',
-      governorate: 'Sousse',
-      campaign: 'Artisanat 2026',
-    },
-  ]);
-
-  readonly actions = signal<RecoveryAction[]>([
-    {
-      id: 1,
-      date: '02/10/2026',
-      actionType: 'SMS au bénéficiaire',
-      bailiffFees: '0 DT',
-      status: 'Sans effet',
-    },
-    {
-      id: 2,
-      date: '09/10/2026',
-      actionType: 'SMS au garant',
-      bailiffFees: '0 DT',
-      status: 'Effectuée',
-    },
-    {
-      id: 3,
-      date: '16/10/2026',
-      actionType: 'Huissier',
-      bailiffFees: '60 DT',
-      status: 'Planifiée',
-    },
-  ]);
-
-  readonly caseColumns: TableColumn[] = [
-    { key: 'reference', label: 'N° DE DOSSIER', width: '17%' },
-    { key: 'beneficiary', label: 'BÉNÉFICIAIRE', width: '17%' },
-    {
-      key: 'unpaidInstallments',
-      label: 'ÉCHÉANCES IMPAYÉES',
-      width: '17%',
-    },
-    { key: 'remainingAmount', label: 'RESTE DÛ', width: '17%' },
-    { key: 'lastAction', label: 'DERNIÈRE ACTION', width: '17%' },
-    { key: 'status', label: 'STATUT', type: 'status', width: '15%' },
-  ];
-
-  readonly actionColumns: TableColumn[] = [
-    { key: 'date', label: 'DATE', width: '25%' },
-    { key: 'actionType', label: "TYPE D'ACTION", width: '25%' },
-    { key: 'bailiffFees', label: "FRAIS D'HUISSIER", width: '25%' },
-    { key: 'status', label: 'STATUT', type: 'status', width: '25%' },
-  ];
-
-  readonly governorates = [
+  governorateOptions = [
     'Toutes les régions',
     'Sfax',
     'Sousse',
-    'Tunis',
-    'Kairouan',
+    'Monastir',
+    'Tunis'
   ];
 
-  readonly campaigns = [
-    'Artisanat 2026',
-    'Agriculture 2025',
-    'Petit commerce 2024',
+  campaignOptions = [
+    'Toutes les campagnes',
+    'Campagne 2024',
+    'Campagne 2025',
+    'Campagne 2026'
   ];
 
-  readonly filteredCases = computed(() =>
-    this.cases().filter((item) => {
-      const matchesGovernorate =
-        this.governorateFilter() === 'Toutes les régions' ||
-        item.governorate === this.governorateFilter();
-
-      const matchesCampaign =
-        this.campaignFilter() === 'all' ||
-        item.campaign === this.campaignFilter();
-
-      return matchesGovernorate && matchesCampaign;
-    })
-  );
-
-  readonly selectedCase = computed(() =>
-    this.cases().find(
-      (item) => item.reference === this.selectedCaseId()
-    ) ?? this.filteredCases()[0] ?? null
-  );
-
-  readonly filteredActions = computed(() => {
-    if (this.selectedCaseId() !== 'DOS-2026-0148') {
-      return [];
+  recoveryCases = signal<RecoveryCase[]>([
+    {
+      reference: 'DOS-2026-0148',
+      beneficiaire: 'Salma Gharbi',
+      echeancesImpayees: 2,
+      resteDu: 280,
+      derniereAction: 'SMS au garant · 09/10/2026',
+      statut: 'Recouvrement',
+      gouvernorat: 'Sfax',
+      campagne: 'Campagne 2026'
+    },
+    {
+      reference: 'DOS-2024-0091',
+      beneficiaire: 'Ahmed Ben Ali',
+      echeancesImpayees: 1,
+      resteDu: 150,
+      derniereAction: 'SMS au bénéficiaire · 06/10/2026',
+      statut: 'Recouvrement',
+      gouvernorat: 'Sfax',
+      campagne: 'Campagne 2024'
+    },
+    {
+      reference: 'DOS-2025-0034',
+      beneficiaire: 'Mohamed Jebali',
+      echeancesImpayees: 1,
+      resteDu: 150,
+      derniereAction: 'Huissier · 22/09/2026',
+      statut: 'Recouvrement',
+      gouvernorat: 'Sfax',
+      campagne: 'Campagne 2025'
     }
+  ]);
 
-    return this.actions();
+  historyActions = signal<HistoryAction[]>([
+    {
+      date: '02/10/2026',
+      typeAction: 'SMS au bénéficiaire',
+      fraisHuissier: 0,
+      statut: 'Sans effet'
+    },
+    {
+      date: '09/10/2026',
+      typeAction: 'SMS au garant',
+      fraisHuissier: 0,
+      statut: 'Effectuée'
+    },
+    {
+      date: '16/10/2026',
+      typeAction: 'Huissier',
+      fraisHuissier: 60,
+      statut: 'Planifiée'
+    }
+  ]);
+
+  selectedCase = signal('DOS-2026-0148');
+
+  filteredCases = computed(() => {
+    return this.recoveryCases().filter(item => {
+      const governorateMatch =
+        this.selectedGovernorate() === 'Toutes les régions' ||
+        item.gouvernorat === this.selectedGovernorate();
+
+      const campaignMatch =
+        this.selectedCampaign() === 'Toutes les campagnes' ||
+        item.campagne === this.selectedCampaign();
+
+      return governorateMatch && campaignMatch;
+    });
   });
 
-  readonly totalRemaining = computed(() =>
-    this.filteredCases().reduce(
-      (total, item) => total + item.remainingAmount,
-      0
-    )
+  totalRemaining = computed(() =>
+    this.filteredCases().reduce((total, item) => total + item.resteDu, 0)
   );
 
-  updateGovernorateValue(value: string): void {
-  this.governorateFilter.set(value);
-}
-
-updateCampaignValue(value: string): void {
-  this.campaignFilter.set(value);
-}
-
-  readonly caseSubtitle = computed(() =>
-    `${this.filteredCases().length} dossiers · ${this.formatAmount(this.totalRemaining())} DT restant dû.`
+  casesDescription = computed(() =>
+    `${this.filteredCases().length} dossiers · ${this.totalRemaining()} DT restant dû.`
   );
 
-  readonly actionSubtitle = computed(() =>
-    `${this.filteredActions().length} actions.`
+  historyDescription = computed(() =>
+    `${this.historyActions().length} actions.`
   );
 
-  updateGovernorate(event: Event): void {
-    this.governorateFilter.set(
-      (event.target as HTMLSelectElement).value
-    );
-    this.selectFirstVisibleCase();
+  caseColumns = [
+    { key: 'reference', label: 'N° DE DOSSIER' },
+    { key: 'beneficiaire', label: 'BÉNÉFICIAIRE' },
+    { key: 'echeancesImpayees', label: 'ÉCHÉANCES IMPAYÉES' },
+    { key: 'resteDu', label: 'RESTE DÛ', type: 'amount' as const },
+    { key: 'derniereAction', label: 'DERNIÈRE ACTION' },
+    { key: 'statut', label: 'STATUT', type: 'status' as const }
+  ];
+
+  historyColumns = [
+    { key: 'date', label: 'DATE' },
+    { key: 'typeAction', label: 'TYPE D’ACTION' },
+    { key: 'fraisHuissier', label: 'FRAIS D’HUISSIER', type: 'amount' as const },
+    { key: 'statut', label: 'STATUT', type: 'status' as const }
+  ];
+
+  caseRows = computed(() =>
+    this.filteredCases().map(item => ({
+      reference: item.reference,
+      beneficiaire: item.beneficiaire,
+      echeancesImpayees: item.echeancesImpayees,
+      resteDu: item.resteDu,
+      derniereAction: item.derniereAction,
+      statut: item.statut
+    }))
+  );
+
+  onGovernorateChange(value: string): void {
+    this.selectedGovernorate.set(value);
   }
 
-  updateCampaign(event: Event): void {
-    this.campaignFilter.set(
-      (event.target as HTMLSelectElement).value
-    );
-    this.selectFirstVisibleCase();
+  onCampaignChange(value: string): void {
+    this.selectedCampaign.set(value);
   }
 
-  selectCase(row: object): void {
-    const reference = String(
-      (row as Record<string, unknown>)['reference'] ?? ''
-    );
-
-    if (reference) {
-      this.selectedCaseId.set(reference);
-    }
-  }
-
-  private selectFirstVisibleCase(): void {
-    const firstCase = this.filteredCases()[0];
-    this.selectedCaseId.set(firstCase?.reference ?? '');
-  }
-
-  formatAmount(amount: number): string {
-    return new Intl.NumberFormat('fr-FR', {
-      maximumFractionDigits: 0,
-    }).format(amount);
-  }
-
-  openCase(): void {
-    const selected = this.selectedCase();
-
-    if (!selected) return;
-
-    // À remplacer par la navigation vers la fiche détaillée du dossier.
-    console.log('Ouvrir le dossier :', selected.reference);
+  openDossier(): void {
+    alert(`Dossier sélectionné : ${this.selectedCase()}`);
   }
 
   cancel(): void {
-    this.governorateFilter.set('Sfax');
-    this.campaignFilter.set('all');
-    this.selectedCaseId.set('DOS-2026-0148');
+    this.selectedGovernorate.set('Sfax');
+    this.selectedCampaign.set('Toutes les campagnes');
   }
 }

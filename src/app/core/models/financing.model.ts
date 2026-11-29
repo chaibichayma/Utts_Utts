@@ -88,11 +88,14 @@ export interface Guarantor {
   financings: FinancingRecord[];
 }
 
+
 export interface TableColumn {
   key: string;
   label: string;
   width?: string;
-  type?: 'amount' | 'status' | 'action' | 'applicant' | 'repayment';
+  type?: 'amount' | 'status' | 'action' | 'applicant' | 'repayment' | 'document' | 'documentActions';
   secondaryKey?: string;
+  tertiaryKey?: string;
+  statusKey?: string;
   sortable?: boolean;
 }

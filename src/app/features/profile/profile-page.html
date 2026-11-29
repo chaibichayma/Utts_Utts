@@ -1,0 +1,211 @@
+
+<div class="profile-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Mon profil et paramètres du compte"
+    description="Gérez vos informations personnelles, la sécurité de votre compte et vos notifications."
+  />
+
+  <!-- Message de retour -->
+  @if (feedback()) {
+    <div
+      class="feedback-message"
+      [class.feedback-error]="feedbackType() === 'error'"
+      [class.feedback-success]="feedbackType() === 'success'"
+    >
+      {{ feedback() }}
+    </div>
+  }
+
+  <div class="profile-layout">
+
+    <!-- COLONNE GAUCHE -->
+    <div class="profile-left">
+
+      <!-- Informations du compte -->
+      <app-form-section
+        title="Informations du compte"
+        subtitle="Le rôle et le gouvernorat sont attribués par l'administration."
+        [columns]="2"
+      >
+
+        <app-form-field
+          label="Nom"
+          [value]="lastName()"
+          placeholder="Votre nom"
+          (valueChange)="updateLastName($event)"
+        />
+
+        <app-form-field
+          label="Prénom"
+          [value]="firstName()"
+          placeholder="Votre prénom"
+          (valueChange)="updateFirstName($event)"
+        />
+
+        <div class="full-width">
+          <app-form-field
+            label="Adresse email"
+            type="email"
+            [value]="email()"
+            placeholder="Votre adresse email"
+            (valueChange)="updateEmail($event)"
+          />
+        </div>
+
+        <app-readonly-field
+  label="Rôle"
+  [value]="role"
+/>
+
+<app-readonly-field
+  label="Gouvernorat rattaché"
+  [value]="governorate"
+/>
+
+        <div class="full-width section-action">
+          <app-button
+            label="Enregistrer les informations"
+            variant="primary"
+            size="md"
+            (clicked)="saveAccount()"
+          />
+        </div>
+
+      </app-form-section>
+
+      <!-- Préférences de notifications -->
+      <app-form-section
+        title="Préférences de notifications"
+        subtitle="Choisissez les canaux de réception des alertes de dossiers et d'échéances."
+        [columns]="1"
+      >
+
+        <div class="notification-option">
+          <div class="notification-information">
+            <strong>Email</strong>
+            <small>Envoi à votre adresse email de compte.</small>
+          </div>
+
+          <app-toggle-field
+    label="Notifications par email"
+    [checked]="emailNotifications()"
+    (checkedChange)="emailNotifications.set($event)"
+  />
+
+          <span class="toggle-status">
+            {{ emailNotifications() ? 'Activé' : 'Désactivé' }}
+          </span>
+        </div>
+
+        <div class="notification-option">
+          <div class="notification-information">
+            <strong>SMS</strong>
+            <small>Envoi au numéro de téléphone enregistré.</small>
+          </div>
+
+          <app-toggle-field
+    label="Notifications par SMS"
+    [checked]="smsNotifications()"
+    (checkedChange)="smsNotifications.set($event)"
+  />
+
+          <span class="toggle-status">
+            {{ smsNotifications() ? 'Activé' : 'Désactivé' }}
+          </span>
+        </div>
+
+        <div class="section-action">
+          <app-button
+            label="Enregistrer les préférences"
+            variant="primary"
+            size="md"
+            (clicked)="savePreferences()"
+          />
+        </div>
+
+      </app-form-section>
+
+      <!-- Dernière connexion -->
+      <div class="last-connection">
+        <span class="connection-icon">◷</span>
+        <span>Dernière connexion : 10 octobre 2026 à 08:12 - Tunis</span>
+      </div>
+
+    </div>
+
+    <!-- COLONNE DROITE -->
+    <div class="profile-right">
+
+      <app-form-section
+        title="Changer le mot de passe"
+        subtitle="Pour votre sécurité, ne partagez jamais votre mot de passe."
+        [columns]="1"
+      >
+
+        <app-form-field
+          label="Mot de passe actuel"
+          type="password"
+          [value]="currentPassword()"
+          placeholder="Saisissez votre mot de passe actuel"
+          (valueChange)="updateCurrentPassword($event)"
+        />
+
+        <app-form-field
+          label="Nouveau mot de passe"
+          type="password"
+          [value]="newPassword()"
+          placeholder="Saisissez votre nouveau mot de passe"
+          (valueChange)="updateNewPassword($event)"
+        />
+
+        <app-form-field
+          label="Confirmer le nouveau mot de passe"
+          type="password"
+          [value]="confirmPassword()"
+          placeholder="Confirmez votre nouveau mot de passe"
+          (valueChange)="updateConfirmPassword($event)"
+        />
+
+        <!-- Force du mot de passe -->
+        <div class="password-strength">
+
+          <div class="strength-heading">
+            <strong>Force du mot de passe</strong>
+            <span class="strength-badge">À vérifier</span>
+          </div>
+
+          <div class="password-rules">
+            <p>Exemple de règles — à valider par l'UTSS</p>
+
+            <ul>
+              <li>12 caractères minimum</li>
+              <li>Une majuscule et une minuscule</li>
+              <li>Un chiffre et un caractère spécial</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <app-info-note
+  message="Ces critères sont indicatifs et restent à valider par l'UTSS ; ils ne constituent pas une politique de sécurité approuvée."
+/>
+
+        <div class="section-action">
+          <app-button
+            label="Modifier le mot de passe"
+            variant="primary"
+            size="md"
+            (clicked)="changePassword()"
+          />
+        </div>
+
+      </app-form-section>
+
+    </div>
+
+  </div>
+
+
+</div>

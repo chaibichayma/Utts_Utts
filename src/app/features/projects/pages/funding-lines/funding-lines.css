@@ -1,0 +1,99 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.funding-lines-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.funding-lines-page > app-page-header,
+.funding-lines-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.funding-line-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+.funding-line-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* LIGNES À DEUX COLONNES */
+.funding-line-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.funding-line-row app-form-field,
+.funding-line-row app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* TABLEAU */
+.funding-lines-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.funding-lines-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 550px;
+}
+
+/* BOUTONS */
+.funding-line-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .funding-line-row {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-line-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .funding-line-actions app-button {
+    width: 100%;
+  }
+}

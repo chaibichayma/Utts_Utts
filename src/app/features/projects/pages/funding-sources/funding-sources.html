@@ -93,6 +93,25 @@
     />
 
   </div>
+  
+  <!-- Origine et date de convention -->
+<div class="form-grid two-columns">
+
+  <app-select-field
+    label="Origine de la source"
+    [options]="originOptions"
+    [value]="origin()"
+    (valueChange)="updateOriginValue($event)"
+  />
+
+  <app-form-field
+    label="Date de la convention avec le conseil régional"
+    type="date"
+    [value]="conventionDate()"
+    (valueChange)="updateConventionDateValue($event)"
+  />
+
+</div>
 
   <!-- Activation -->
   <app-toggle-field

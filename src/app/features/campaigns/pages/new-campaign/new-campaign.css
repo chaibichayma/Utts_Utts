@@ -1,0 +1,107 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.new-campaign-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTE */
+.new-campaign-page > app-page-header,
+.new-campaign-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE COMPLET */
+.campaign-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* LIGNES À DEUX COLONNES */
+.campaign-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-row-two app-select-field,
+.campaign-row-two app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* LIGNE À TROIS COLONNES */
+.campaign-row-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.campaign-row-three app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* BOUTONS */
+.campaign-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .campaign-row-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .campaign-row-two,
+  .campaign-row-three {
+    grid-template-columns: 1fr;
+  }
+
+  .campaign-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .campaign-buttons app-button {
+    width: 100%;
+  }
+}

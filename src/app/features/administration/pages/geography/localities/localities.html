@@ -1,0 +1,71 @@
+
+<app-page-header
+  title="Localités"
+  description="Gestion des localités et leur rattachement aux délégations."
+/>
+
+<app-card>
+  <app-summary-header
+    title="Informations de la localité"
+    description="Ajouter une localité et préciser sa délégation."
+  />
+
+  <div class="form-grid">
+
+    <div class="full-width">
+      <app-select-field
+        label="Délégation"
+        [value]="form().delegation"
+        [options]="delegationOptions"
+        placeholder="Sélectionner une délégation"
+        (valueChange)="updateDelegation($event)"
+      />
+    </div>
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="form().labelFr"
+      placeholder="Nom de la localité en français"
+      (valueChange)="updateField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="form().labelAr"
+      placeholder="اسم المنطقة"
+      direction="rtl"
+      (valueChange)="updateField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<app-card>
+  <app-summary-header
+    title="Liste des localités"
+    description="Consulter les localités enregistrées."
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="localities()"
+    [enableSorting]="false"
+    emptyMessage="Aucune localité enregistrée."
+  />
+</app-card>
+
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+    label="Enregistrer"
+    variant="primary"
+    (clicked)="save()"
+  />
+
+</div>

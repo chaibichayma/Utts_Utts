@@ -1,0 +1,115 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.status-history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.status-history-page > app-page-header {
+  display: block;
+  width: 100%;
+}
+
+/* CARDS */
+
+.status-history-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* SÉLECTION DU DOSSIER */
+
+.history-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.history-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.history-field app-select-field,
+.history-field app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLEAU */
+
+.history-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.history-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 650px;
+}
+
+/* ACTIONS */
+
+.history-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* FOOTER */
+
+.history-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .history-selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .history-actions app-button {
+    width: 100%;
+  }
+
+  .history-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

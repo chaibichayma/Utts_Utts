@@ -1,20 +1,23 @@
+
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
+/* FORMAT NORMAL */
 .repayment-progress {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  width: 85%;
-  max-width: 500px;
+  width: 100%;
+  max-width: none;
   min-width: 0;
+  box-sizing: border-box;
 }
 
-/* Libellé à gauche et pourcentage à droite */
-
+/* Libellé et valeur */
 .progress-header {
   display: flex;
   align-items: center;
@@ -24,24 +27,27 @@
 }
 
 .progress-label {
+  min-width: 0;
+  overflow: hidden;
   color: #66746c;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .progress-header strong {
+  flex-shrink: 0;
   color: #1d2b24;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 /* Barre de progression */
-
 .progress-track {
   width: 100%;
-  height: 9px;
+  height: 8px;
   overflow: hidden;
   border-radius: 20px;
   background: #edf1ee;
@@ -50,12 +56,27 @@
 .progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: #285642;
   transition: width 0.3s ease;
 }
 
-/* Non applicable */
+/* FORMAT COMPACT */
+.repayment-progress.compact {
+  gap: 4px;
+}
 
+.repayment-progress.compact .progress-label {
+  font-size: 11px;
+}
+
+.repayment-progress.compact .progress-header strong {
+  font-size: 12px;
+}
+
+.repayment-progress.compact .progress-track {
+  height: 6px;
+}
+
+/* Non applicable */
 .not-applicable {
   color: #78837c;
   font-size: 12px;
@@ -63,22 +84,30 @@
   white-space: nowrap;
 }
 
-/* Responsive */
-
+/* RESPONSIVE */
 @media (max-width: 600px) {
-  .repayment-progress {
-    width: 100%;
-  }
 
   .progress-label {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .progress-header strong {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .progress-track {
     height: 8px;
+  }
+
+  .repayment-progress.compact .progress-label {
+    font-size: 10px;
+  }
+
+  .repayment-progress.compact .progress-header strong {
+    font-size: 11px;
+  }
+
+  .repayment-progress.compact .progress-track {
+    height: 6px;
   }
 }

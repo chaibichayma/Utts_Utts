@@ -24,6 +24,7 @@ interface ModificationDossier {
 
 interface ModificationRequest {
   id: number;
+  dossierReference: string;
   requestDate: string;
   applicant: string;
   field: string;
@@ -107,37 +108,40 @@ export class FinancingModifications {
 
   // Historique des demandes
   readonly requests = signal<ModificationRequest[]>([
-    {
-      id: 1,
-      requestDate: '02/06/2026',
-      applicant: 'Meriem Ben Amor',
-      field: 'Téléphone',
-      oldValue: '+216 98 123 456',
-      newValue: '+216 98 777 123',
-      status: 'En attente',
-      treatmentDate: '',
-    },
-    {
-      id: 2,
-      requestDate: '18/05/2026',
-      applicant: 'Meriem Ben Amor',
-      field: 'Adresse',
-      oldValue: '12 rue Ibn Khaldoun',
-      newValue: '14 rue Ibn Khaldoun',
-      status: 'Validée',
-      treatmentDate: 'Non renseignée',
-    },
-    {
-      id: 3,
-      requestDate: '10/05/2026',
-      applicant: 'Meriem Ben Amor',
-      field: 'Spécialité',
-      oldValue: 'Menuiserie',
-      newValue: 'Ébénisterie',
-      status: 'Rejetée',
-      treatmentDate: 'Non renseignée',
-    },
-  ]);
+  {
+    id: 1,
+    dossierReference: 'DEM-2026-342',
+    requestDate: '02/06/2026',
+    applicant: 'Salma Gharbi',
+    field: 'Téléphone',
+    oldValue: '+216 98 123 456',
+    newValue: '+216 98 777 123',
+    status: 'En attente',
+    treatmentDate: '',
+  },
+  {
+    id: 2,
+    dossierReference: 'DEM-2026-342',
+    requestDate: '18/05/2026',
+    applicant: 'Salma Gharbi',
+    field: 'Adresse',
+    oldValue: '12 rue Ibn Khaldoun',
+    newValue: '14 rue Ibn Khaldoun',
+    status: 'Validée',
+    treatmentDate: 'Non renseignée',
+  },
+  {
+    id: 3,
+    dossierReference: 'DEM-2026-342',
+    requestDate: '10/05/2026',
+    applicant: 'Salma Gharbi',
+    field: 'Spécialité',
+    oldValue: 'Menuiserie',
+    newValue: 'Ébénisterie',
+    status: 'Rejetée',
+    treatmentDate: 'Non renseignée',
+  },
+]);
 
   readonly columns: TableColumn[] = [
     {
@@ -178,6 +182,15 @@ export class FinancingModifications {
     },
   ];
 
+  openModificationDetail(row: object): void {
+  const request = row as ModificationRequest;
+
+  this.router.navigate([
+    '/financing/modifications',
+    request.dossierReference
+  ]);
+}
+
 
   // Soumettre une demande
   submitRequest(): void {
@@ -204,6 +217,7 @@ export class FinancingModifications {
       newValue: value,
       status: 'En attente',
       treatmentDate: 'Non renseignée',
+      dossierReference: dossier.reference,
     };
 
     this.requests.update(items => [

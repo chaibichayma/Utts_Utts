@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 60px;
   padding: 0 18px;
   gap: 14px;
   background: #285642;
@@ -154,5 +154,209 @@
   .avatar {
     width: 28px;
     height: 28px;
+  }
+}
+
+
+/* ================================
+   PROFILE CONTAINER
+================================ */
+
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ================================
+   PROFILE BUTTON
+================================ */
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-button:hover,
+.profile-button[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.profile-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.profile-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* ================================
+   DROPDOWN
+================================ */
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+  width: 255px;
+  padding: 12px;
+  border: 1px solid #e5ece7;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #34483c;
+  box-shadow: 0 12px 30px rgba(25, 55, 40, 0.14);
+  animation: dropdown-appear 0.18s ease;
+}
+
+/* ================================
+   USER INFORMATION
+================================ */
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 5px 13px;
+}
+
+.dropdown-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e6efe9;
+  color: #285642;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dropdown-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dropdown-user-info strong {
+  overflow: hidden;
+  color: #294b39;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-user-info span {
+  color: #829087;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================================
+   DIVIDER
+================================ */
+
+.dropdown-divider {
+  height: 1px;
+  margin: 5px 0;
+  background: #e9eee9;
+}
+
+/* ================================
+   PROFILE LINK
+================================ */
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: #405b4b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: #edf4ef;
+  color: #285642;
+}
+
+.dropdown-item svg {
+  width: 18px;
+  height: 18px;
+  color: #547563;
+}
+
+.item-arrow {
+  margin-left: auto;
+  color: #9aa89f;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.dropdown-logout {
+  display: flex;
+  width: 100%;
+  padding: 9px 0 2px;
+}
+
+.dropdown-logout app-button {
+  display: block;
+  width: 100%;
+}
+
+/* Étendre le bouton à toute la largeur */
+.dropdown-logout app-button ::ng-deep button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ================================
+   ANIMATION
+================================ */
+
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+  .profile-dropdown {
+    width: 245px;
+    right: 0;
+  }
+
+  .profile-chevron {
+    display: none;
   }
 }

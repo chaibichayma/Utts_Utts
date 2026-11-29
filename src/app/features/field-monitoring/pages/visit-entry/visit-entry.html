@@ -1,0 +1,146 @@
+
+<main class="visit-entry-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Saisie d’une visite"
+    description="8.2 · Avancement, constat et recommandation (formation, financement supplémentaire)."
+  />
+
+  <!-- CARTE DE SAISIE -->
+  <app-card>
+
+    <div class="visit-card-content">
+
+      <app-summary-header
+        title="Visite de suivi"
+        description="Le constat et la recommandation sont saisis en français et en arabe."
+      />
+
+      <div class="visit-form-grid">
+
+        <!-- DOSSIER -->
+        <div class="visit-field">
+          <app-select-field
+            label="Dossier de financement"
+            [options]="dossierOptions"
+            [value]="selectedDossier()"
+            placeholder="Choisir un dossier"
+            (valueChange)="onDossierChange($event)"
+          />
+        </div>
+
+        <!-- DATE PRÉVUE -->
+        <div class="visit-field">
+          <app-readonly-field
+            label="Date prévue"
+            [value]="plannedDate"
+          />
+        </div>
+
+        <!-- DATE DE RÉALISATION -->
+        <div class="visit-field">
+          <app-form-field
+            label="Date de réalisation"
+            type="date"
+            [value]="realizationDate()"
+            (valueChange)="onRealizationDateChange($event)"
+          />
+        </div>
+
+        <!-- STATUT -->
+        <div class="visit-field">
+          <app-select-field
+            label="Statut de la visite"
+            [options]="visitStatuses"
+            [value]="selectedStatus()"
+            placeholder="Choisir un statut"
+            (valueChange)="onStatusChange($event)"
+          />
+        </div>
+
+        <!-- POURCENTAGE -->
+        <div class="visit-field">
+          <app-form-field
+            label="Pourcentage d'avancement (%)"
+            type="number"
+            [value]="progressPercentage()"
+            (valueChange)="onProgressChange($event)"
+          />
+        </div>
+
+        <!-- CONSTAT FR -->
+        <div class="visit-field">
+          <app-form-field
+            label="Constat · FR"
+            [value]="observationFR()"
+            (valueChange)="onObservationFRChange($event)"
+          />
+        </div>
+
+        <!-- CONSTAT AR -->
+        <div class="visit-field">
+          <app-form-field
+            label="Constat · AR"
+            direction="rtl"
+            [value]="observationAR()"
+            (valueChange)="onObservationARChange($event)"
+          />
+        </div>
+
+        <!-- TYPE DE RECOMMANDATION -->
+        <div class="visit-field full-width">
+          <app-select-field
+            label="Type de recommandation"
+            [options]="recommendationTypes"
+            [value]="selectedRecommendation()"
+            placeholder="Choisir un type de recommandation"
+            (valueChange)="onRecommendationTypeChange($event)"
+          />
+        </div>
+
+        <!-- RECOMMANDATION FR -->
+        <div class="visit-field">
+          <app-form-field
+            label="Recommandation · FR"
+            [value]="recommendationFR()"
+            (valueChange)="onRecommendationFRChange($event)"
+          />
+        </div>
+
+        <!-- RECOMMANDATION AR -->
+        <div class="visit-field">
+          <app-form-field
+            label="Recommandation · AR"
+            direction="rtl"
+            [value]="recommendationAR()"
+            (valueChange)="onRecommendationARChange($event)"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="visit-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la visite"
+      variant="primary"
+      size="md"
+      (clicked)="saveVisit()"
+    />
+
+  </div>
+
+</main>

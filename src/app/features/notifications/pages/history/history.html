@@ -1,0 +1,86 @@
+<div class="history-page">
+
+  <!-- En-tête -->
+  <app-page-header
+    title="Journal des envois"
+    description="12.2 · SMS et e-mails envoyés aux bénéficiaires et aux garants, avec statut."
+  />
+
+  <!-- Filtres -->
+  <app-card>
+    <div class="filter-card-content">
+
+      <app-summary-header
+        title="Filtrer"
+        description="Filtrez par canal, destinataire ou statut d'envoi."
+      />
+
+      <div class="filters-grid">
+
+        <app-select-field
+          label="Canal"
+          [options]="canalOptions"
+          [value]="selectedCanal()"
+          (valueChange)="onCanalChange($event)"
+        />
+
+        <app-select-field
+          label="Destinataire"
+          [options]="destinataireOptions"
+          [value]="selectedDestinataire()"
+          (valueChange)="onDestinataireChange($event)"
+        />
+
+        <app-select-field
+          label="Statut"
+          [options]="statutOptions"
+          [value]="selectedStatut()"
+          (valueChange)="onStatutChange($event)"
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Journal des envois -->
+  <app-card>
+    <div class="table-card-content">
+
+      <app-summary-header
+        title="Envois"
+        [description]="totalCount() + ' envois.'"
+      />
+
+      <div class="table-container">
+
+        <app-data-table
+          [columns]="columns"
+          [rows]="filteredRecords()"
+          [enableSorting]="false"
+          emptyMessage="Aucun envoi ne correspond à vos critères."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Actions -->
+  <div class="history-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="sm"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Exporter le journal"
+      variant="primary"
+      size="sm"
+      (clicked)="exportJournal()"
+    />
+
+  </div>
+
+</div>

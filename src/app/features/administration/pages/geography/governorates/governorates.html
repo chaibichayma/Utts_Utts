@@ -1,0 +1,70 @@
+
+<app-page-header
+  title="Gouvernorats"
+  description="Gestion des gouvernorats en français et en arabe."
+/>
+
+<app-card>
+  <app-summary-header
+    title="Informations du gouvernorat"
+    description="Ajouter les informations du gouvernorat."
+  />
+
+  <div class="form-grid">
+
+    <div class="full-width">
+      <app-form-field
+        label="Code"
+        [value]="form().code"
+        placeholder="Ex : SFx"
+        (valueChange)="updateField('code', $event)"
+      />
+    </div>
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="form().labelFr"
+      placeholder="Nom en français"
+      (valueChange)="updateField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="form().labelAr"
+      placeholder="الاسم بالعربية"
+      direction="rtl"
+      (valueChange)="updateField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<app-card>
+  <app-summary-header
+    title="Liste des gouvernorats"
+    description="Consulter les gouvernorats enregistrés."
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="governorates()"
+    [enableSorting]="false"
+    emptyMessage="Aucun gouvernorat enregistré."
+  />
+</app-card>
+
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+    label="Enregistrer"
+    variant="primary"
+    (clicked)="save()"
+  />
+
+</div>

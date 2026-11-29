@@ -40,6 +40,7 @@
 
           <tr
             [class.clickable-row]="rowClickable()"
+            [class.selected-row]="isSelected(row)"
             [attr.tabindex]="rowClickable() ? 0 : null"
             [attr.role]="rowClickable() ? 'button' : null"
             (click)="onRowClick(row)"
@@ -104,14 +105,120 @@
                   @case ('action') {
 
                     <button
-                      type="button"
-                      class="details-button"
-                      (click)="rowAction.emit(row); $event.stopPropagation()"
-                    >
-                      Voir la fiche <span>→</span>
-                    </button>
+  type="button"
+  class="details-button"
+  [class.relaunch-button]="getText(row, column.key) === 'Relancer'"
+  (click)="rowAction.emit(row); $event.stopPropagation()"
+>
+  {{ getText(row, column.key) || 'Voir la fiche' }}
+
+  @if (getText(row, column.key) !== 'Relancer') {
+    <span>→</span>
+  }
+</button>
 
                   }
+
+
+@case ('document') {
+  <div class="document-cell">
+    <span class="document-title">
+      {{ getText(row, column.key) }}
+    </span>
+
+    @if (column.secondaryKey) {
+      <span class="document-arabic">
+        {{ getText(row, column.secondaryKey) }}
+      </span>
+    }
+
+    @if (column.tertiaryKey) {
+      <span class="document-filename">
+        {{ getText(row, column.tertiaryKey) }}
+      </span>
+    }
+  </div>
+}
+
+@case ('documentActions') {
+  <div
+    class="document-actions"
+    (click)="$event.stopPropagation()"
+  >
+    <app-button
+      label="Envoyé"
+      variant="secondary"
+      size="sm"
+      [disabled]="true"
+    />
+
+    <div class="document-action-links">
+      <app-button
+        label="Consulter ↗"
+        variant="tab"
+        size="sm"
+        (clicked)="emitDocumentAction(row, 'view')"
+      />
+
+      <app-button
+        label="Supprimer"
+        variant="tab"
+        size="sm"
+        (clicked)="emitDocumentAction(row, 'delete')"
+      />
+    </div>
+  </div>
+}
+
+@case ('document') {
+  <div class="document-cell">
+
+    <span class="document-title">
+      {{ getText(row, column.key) }}
+    </span>
+
+    @if (column.secondaryKey) {
+      <span class="document-arabic">
+        {{ getText(row, column.secondaryKey) }}
+      </span>
+    }
+
+    @if (column.tertiaryKey) {
+      <span class="document-filename">
+        {{ getText(row, column.tertiaryKey) }}
+      </span>
+    }
+
+  </div>
+}
+
+@case ('documentActions') {
+  <div class="document-actions">
+
+    <span class="document-status">
+      {{ getText(row, column.key) }}
+    </span>
+
+    <div class="document-action-links">
+
+      <app-button
+        label="Consulter ↗"
+        variant="tab"
+        size="sm"
+        (clicked)="onDocumentAction(row, 'view')"
+      />
+
+      <app-button
+        label="Supprimer"
+        variant="tab"
+        size="sm"
+        (clicked)="onDocumentAction(row, 'delete')"
+      />
+
+    </div>
+  </div>
+}
+
 
                   @default {
 

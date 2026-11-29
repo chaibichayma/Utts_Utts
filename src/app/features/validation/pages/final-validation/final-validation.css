@@ -1,0 +1,197 @@
+
+/* ========================================
+   PAGE VALIDATION FINALE
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.final-validation-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.final-validation-page > app-page-header {
+  display: block;
+  width: 100%;
+}
+
+/* ALERT */
+
+.final-validation-page > app-info-alert {
+  display: block;
+  width: 100%;
+}
+
+/* CARD */
+
+.final-validation-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORM GRID */
+
+.final-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.final-form-grid app-select-field,
+.final-form-grid app-form-field,
+.final-form-grid app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* READONLY */
+
+.readonly-field-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field-hint {
+  display: block;
+  align-self: flex-end;
+  min-height: 15px;
+  margin-bottom: 3px;
+  color: #89948d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* FULL WIDTH */
+
+.full-width {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.full-width app-form-field {
+  display: block;
+  width: 100%;
+}
+
+/* ACTIONS */
+
+.final-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 0;
+}
+
+/* FOOTER */
+
+.final-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .final-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .final-validation-page {
+    gap: 12px;
+  }
+
+  .final-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .final-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .final-actions app-button {
+    width: 100%;
+  }
+
+  .final-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.financing-fields-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.financing-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.financing-field app-select-field,
+.financing-field app-readonly-field,
+.financing-field app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .financing-fields-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .financing-fields-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comments-fields-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

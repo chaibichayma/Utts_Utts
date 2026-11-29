@@ -1,0 +1,133 @@
+
+<main class="dynamic-fields-page">
+
+  <app-page-header
+    title="Champs dynamiques"
+    description="2.3 · Champs de saisie propres à la campagne : type, obligatoire, ordre."
+  />
+
+  <!-- FORMULAIRE NOUVEAU CHAMP -->
+  <app-card>
+    <div class="dynamic-card-content">
+
+      <app-summary-header
+        title="Nouveau champ"
+        description="Ces champs apparaissent dans le formulaire de saisie des dossiers de la campagne."
+      />
+
+      <div class="dynamic-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="dynamic-row">
+
+          <app-select-field
+            label="Campagne"
+            [options]="campaignOptions"
+            [value]="selectedCampaign()"
+            (valueChange)="onCampaignChange($event)"
+          />
+
+          <app-form-field
+            label="Code"
+            [value]="code()"
+            placeholder="Ex. SURFACE_ATELIER"
+            (valueChange)="onCodeChange($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="dynamic-row">
+
+          <app-form-field
+            label="Libellé - FR"
+            [value]="labelFr()"
+            placeholder="Saisir le libellé en français"
+            (valueChange)="onLabelFrChange($event)"
+          />
+
+          <app-form-field
+            label="Libellé - AR"
+            [value]="labelAr()"
+            placeholder="أدخل التسمية باللغة العربية"
+            (valueChange)="onLabelArChange($event)"
+          />
+
+        </div>
+
+        <!-- TROISIÈME LIGNE -->
+        <div class="dynamic-row">
+
+          <app-select-field
+            label="Type de donnée"
+            [options]="typeOptions"
+            [value]="selectedType()"
+            (valueChange)="onTypeChange($event)"
+          />
+
+          <app-form-field
+            label="Ordre"
+            type="number"
+            [value]="ordre()"
+            (valueChange)="onOrderChange($event)"
+          />
+
+        </div>
+
+        <!-- CHAMP OBLIGATOIRE -->
+       <div class="required-field-row">
+  <app-toggle-field
+    label="Champ obligatoire"
+    [checked]="obligatoire()"
+    (checkedChange)="onRequiredChange($event)"
+  />
+</div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES CHAMPS -->
+  <app-card>
+    <div class="dynamic-card-content">
+
+      <app-summary-header
+        [title]="'Champs de la campagne ' + selectedCampaign()"
+        [description]="fieldsDescription()"
+      />
+
+      <div class="dynamic-table-wrapper">
+
+        <app-data-table
+          [columns]="fieldColumns"
+          [rows]="fieldRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun champ défini pour cette campagne."
+        />
+
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="dynamic-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Ajouter le champ"
+      variant="primary"
+      size="md"
+      (clicked)="addField()"
+    />
+
+  </div>
+
+</main>

@@ -1,0 +1,146 @@
+
+<main class="litigation-page">
+
+  <app-page-header
+    title="Contentieux"
+    description="10.3 · Passage en contentieux, frais de recouvrement et de litige, mode de règlement."
+  />
+
+  <!-- INFORMATION -->
+  <app-info-alert
+    title="Contentieux enregistré à part"
+    message="Le contentieux a sa propre fiche et son propre statut : il ne remplace pas le statut du dossier."
+    type="info"
+  />
+
+  <!-- FORMULAIRE DE PASSAGE EN CONTENTIEUX -->
+  
+<app-card>
+  <div class="litigation-card-content">
+
+    <app-summary-header
+      title="Passage en contentieux"
+      description="Le montant total est calculé : financement + frais de recouvrement + frais de litige."
+    />
+
+    <!-- FORMULAIRE COMPLET -->
+    <div class="litigation-form">
+
+      <!-- PREMIÈRE LIGNE -->
+      <div class="litigation-top-row">
+
+        <app-select-field
+          label="Dossier de financement"
+          [options]="dossierOptions"
+          [value]="selectedDossier()"
+          (valueChange)="onDossierChange($event)"
+        />
+
+        <app-form-field
+          label="Date de passage"
+          type="date"
+          [value]="datePassage()"
+          (valueChange)="onDateChange($event)"
+        />
+
+      </div>
+
+      <!-- DEUXIÈME LIGNE : MONTANTS -->
+      <div class="litigation-amounts-row">
+
+        <app-form-field
+  label="Montant du financement (DT)"
+  type="number"
+  [value]="montantFinancement().toString()"
+
+/>
+
+        <app-form-field
+          label="Frais de recouvrement (DT)"
+          type="number"
+          [value]="fraisRecouvrement()"
+          (valueChange)="onFraisRecouvrementChange($event)"
+        />
+
+        <app-form-field
+          label="Frais de litige (DT)"
+          type="number"
+          [value]="fraisLitige()"
+          (valueChange)="onFraisLitigeChange($event)"
+        />
+
+        <div class="total-field">
+          <app-readonly-field
+            label="Montant total"
+            [value]="montantTotal().toLocaleString('fr-FR') + ' DT'"
+          />
+        </div>
+
+      </div>
+
+      <!-- TROISIÈME LIGNE -->
+      <div class="litigation-payment-row">
+
+        <app-select-field
+          label="Mode de paiement"
+          [options]="modePaiementOptions"
+          [value]="selectedModePaiement()"
+          (valueChange)="onModePaiementChange($event)"
+        />
+
+        <app-select-field
+          label="Statut du contentieux"
+          [options]="statutOptions"
+          [value]="selectedStatut()"
+          (valueChange)="onStatutChange($event)"
+        />
+
+      </div>
+
+    </div>
+  </div>
+</app-card>
+
+
+  <!-- LISTE DES CONTENTIEUX -->
+  <app-card>
+    <div class="litigation-card-content">
+
+      <app-summary-header
+        title="Contentieux"
+        [description]="litigationDescription()"
+      />
+
+      <div class="litigation-table-wrapper">
+        <app-data-table
+          [columns]="litigationColumns"
+          [rows]="litigationRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucun contentieux enregistré."
+        />
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="litigation-buttons">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer le contentieux"
+      variant="primary"
+      size="md"
+      (clicked)="saveLitigation()"
+    />
+
+  </div>
+
+</main>

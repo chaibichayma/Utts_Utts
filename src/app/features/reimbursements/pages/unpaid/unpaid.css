@@ -1,0 +1,133 @@
+
+/* ========================================
+   PAGE IMPAYÉS
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.unpaid-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.unpaid-page > app-page-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.unpaid-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.unpaid-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.unpaid-card-content > app-summary-header {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   FILTRES
+======================================== */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.filters-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   TABLEAU
+======================================== */
+
+.unpaid-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.unpaid-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 850px;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.unpaid-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .unpaid-page {
+    gap: 14px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .unpaid-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .unpaid-actions app-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,867 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+  font-family: inherit;
+}
+
+.modification-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+  color: #78847d;
+  font-size: 11px;
+}
+
+/* APPLICANT HEADER */
+
+.applicant-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.applicant-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5eee8;
+  color: #285642;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.applicant-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.applicant-information h2 {
+  margin: 0;
+  color: #202b25;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.applicant-information p {
+  margin: 3px 0 0;
+  color: #78847d;
+  font-size: 11px;
+}
+
+.applicant-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e5eee8;
+  color: #285642;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* CARDS */
+
+.modification-detail-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORM COMPONENTS */
+
+.modification-detail-page app-form-section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.modification-detail-page app-form-field,
+.modification-detail-page app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* IDENTITY SECTION */
+
+.identity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 12px;
+  align-items: end;
+}
+
+/* DEFAULT: TWO FIELDS PER ROW */
+
+.identity-grid > * {
+  grid-column: span 3;
+}
+
+/* SEXE + DATE + CIN */
+
+.identity-grid > :nth-child(5),
+.identity-grid > :nth-child(6),
+.identity-grid > :nth-child(7) {
+  grid-column: span 2;
+}
+
+/* GOUVERNORAT + DÉLÉGATION + LOCALITÉ */
+
+.identity-grid > :nth-child(12),
+.identity-grid > :nth-child(13),
+.identity-grid > :nth-child(14) {
+  grid-column: span 2;
+}
+
+/* FIELD WRAPPERS */
+
+
+
+/* RESERVE SPACE FOR MODIFIED LABEL */
+
+.readonly-wrapper,
+.editable-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+/* MODIFIED LABEL */
+
+.editable-field app-form-field.field-modified::after {
+  content: "Modifié";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 12px;
+  line-height: 12px;
+  color: #285642;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* READONLY LABEL */
+
+.readonly-label {
+  position: absolute;
+  top: -17px;
+  right: 0;
+  color: #78847d;
+  font-size: 10px;
+}
+
+/* GREEN INPUT WHEN MODIFIED */
+
+:host ::ng-deep app-form-field.field-modified input {
+  border-color: #4b9b70;
+  background: #e6f0e9;
+  color: #26342d;
+}
+
+:host ::ng-deep app-form-field.field-modified input:focus {
+  border-color: #285642;
+  box-shadow: 0 0 0 3px rgba(40, 86, 66, 0.10);
+}
+
+/* ACTIONS */
+
+.detail-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 0 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+  .identity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .identity-grid > * {
+    grid-column: span 1;
+  }
+
+  .identity-grid > :nth-child(5),
+  .identity-grid > :nth-child(6),
+  .identity-grid > :nth-child(7),
+  .identity-grid > :nth-child(12),
+  .identity-grid > :nth-child(13),
+  .identity-grid > :nth-child(14) {
+    grid-column: span 1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .identity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .identity-grid > * {
+    grid-column: span 1;
+  }
+
+  .applicant-information h2 {
+    font-size: 17px;
+  }
+
+  .applicant-information p {
+    line-height: 1.5;
+  }
+
+  .detail-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+
+/* PROJET */
+
+.project-section,
+.financing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  width: 100%;
+  min-width: 0;
+  align-items: end;
+}
+
+.project-grid app-form-field,
+.financing-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* FINANCEMENT */
+
+.financing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.financing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  align-items: end;
+}
+
+.financing-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* SOURCES DE FINANCEMENT */
+
+.funding-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.funding-heading {
+  color: #26342d;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/* LIGNE DE FINANCEMENT */
+
+.funding-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.funding-information {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.funding-information strong {
+  color: #26342d;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.funding-information span {
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* BARRE DE PROGRESSION */
+
+.funding-progress {
+  width: 100%;
+  min-width: 0;
+}
+
+.funding-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1ee;
+}
+
+.funding-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #285642;
+  transition: width 0.3s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .financing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .funding-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 550px) {
+  .financing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-row {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .funding-progress-track {
+    height: 8px;
+  }
+}
+
+
+/* ========================================
+   REMBOURSEMENT
+======================================== */
+
+.repayment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* INDICATEURS */
+
+
+/* INDICATEURS DE REMBOURSEMENT */
+
+.repayment-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.repayment-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.repayment-summary-label {
+  color: #78847d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.repayment-summary-value {
+  color: #202b25;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* TABLETTE */
+@media (max-width: 800px) {
+  .repayment-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+  .repayment-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .repayment-summary-label {
+    font-size: 14px;
+  }
+
+  .repayment-summary-value {
+    font-size: 20px;
+  }
+}
+
+
+/* BARRE DE PROGRESSION */
+
+.repayment-progress-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+/* CHAMPS DE REMBOURSEMENT */
+
+.repayment-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  align-items: end;
+}
+
+.repayment-fields-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ÉCHÉANCES */
+
+.repayment-dates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.repayment-readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.repayment-field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.repayment-field-heading span {
+  color: #26342d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.repayment-field-heading small {
+  color: #849087;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ÉCHÉANCIER */
+
+.repayment-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.repayment-schedule-heading {
+  color: #26342d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.repayment-schedule app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PAGINATION */
+
+.repayment-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.repayment-pagination-info {
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* TABLETTE */
+
+@media (max-width: 800px) {
+  .repayment-summary-grid,
+  .repayment-fields-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .repayment-summary-grid,
+  .repayment-fields-grid,
+  .repayment-dates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .repayment-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .repayment-pagination-info {
+    font-size: 11px;
+  }
+}
+
+
+.repayment-progress-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Masquer les éventuels textes internes du composant */
+:host ::ng-deep .repayment-progress-wrapper .progress-header {
+  display: none;
+}
+
+
+
+
+/* ========================================
+   GARANT
+======================================== */
+
+.guarantor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* GRILLE PRINCIPALE */
+
+.guarantor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+.guarantor-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* CIN + TÉLÉPHONE */
+
+.guarantor-cin-phone {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+  grid-column: 1 / -1;
+}
+
+.guarantor-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.guarantor-field app-form-field,
+.guarantor-field app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* RIB SUR TOUTE LA LARGEUR */
+
+.guarantor-full-width {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.guarantor-full-width app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLETTE */
+
+@media (max-width: 800px) {
+  .guarantor-grid {
+    gap: 16px 12px;
+  }
+
+  .guarantor-cin-phone {
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .guarantor-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .guarantor-cin-phone {
+    grid-template-columns: 1fr;
+    grid-column: auto;
+    gap: 16px;
+  }
+
+  .guarantor-full-width {
+    grid-column: auto;
+  }
+}
+
+
+/* ========================================
+   SUIVI TERRAIN
+======================================== */
+
+.field-followup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PROGRESSION */
+
+.field-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.field-progress-title {
+  color: #26342d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field-progress-description {
+  color: #78847d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* VISITES */
+
+.field-visits-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.field-visit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e1e8e3;
+  color: #26342d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-visit-row:last-child {
+  border-bottom: none;
+}
+
+.field-visit-arabic {
+  direction: rtl;
+  text-align: left;
+}
+
+.field-visit-status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-visit-status.completed {
+  color: #26342d;
+}
+
+.field-visit-status.planned {
+  color: #78847d;
+}
+
+/* CONSTATS */
+
+.field-observations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.field-observations-grid app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLETTE */
+
+@media (max-width: 800px) {
+  .field-visit-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .field-visit-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 12px 8px;
+  }
+
+  .field-visit-arabic {
+    text-align: right;
+  }
+
+  .field-observations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================================
+   DOCUMENTS
+======================================== */
+
+.documents-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.documents-section app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLEAU RESPONSIVE */
+
+@media (max-width: 600px) {
+  .documents-section {
+    gap: 14px;
+  }
+}
+
+.detail-actions + app-info-note {
+  display: block;
+  margin-top: 2px;
+  width: 100%;
+}
+

@@ -1,0 +1,36 @@
+
+<div class="auth-page">
+
+  <app-auth-header
+  [title]="status().title"
+  [description]="status().description"
+/>
+
+  <div class="status-badge" [class]="noteClass()">
+    {{ status().badge }}
+  </div>
+
+  <div class="status-note" [class]="noteClass()">
+    <strong>{{ status().noteTitle }}</strong>
+    <p>{{ status().noteMessage }}</p>
+  </div>
+
+  @if (statusKey() === 'login-success') {
+    <div class="loading-track">
+      <span></span>
+    </div>
+
+    <p class="loading-caption">
+      Ouverture de votre tableau de bord...
+    </p>
+  }
+
+  <a [routerLink]="targetRoute" class="status-action">
+    <app-button
+      [label]="status().buttonLabel"
+      variant="primary"
+      size="md"
+    />
+  </a>
+
+</div>

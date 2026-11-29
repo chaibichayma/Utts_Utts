@@ -1,0 +1,99 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.governorate-distribution-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER ET CARTES */
+.governorate-distribution-page > app-page-header,
+.governorate-distribution-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.distribution-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+.distribution-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* LIGNES À DEUX COLONNES */
+.distribution-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.distribution-row app-select-field,
+.distribution-row app-form-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* TABLEAU */
+.distribution-table-wrapper {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.distribution-table-wrapper app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+}
+
+/* BOUTONS */
+.distribution-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .distribution-row {
+    grid-template-columns: 1fr;
+  }
+
+  .distribution-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .distribution-actions app-button {
+    width: 100%;
+  }
+}

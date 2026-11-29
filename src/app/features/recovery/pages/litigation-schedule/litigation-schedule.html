@@ -1,0 +1,125 @@
+
+<main class="litigation-schedule-page">
+
+  <app-page-header
+    title="Échéancier du contentieux"
+    description="10.4 · Règlement échelonné du montant dû."
+  />
+
+  <!-- FORMULAIRE -->
+  <app-card>
+    <div class="schedule-card-content">
+
+      <app-summary-header
+        title="Échéance du contentieux"
+        description="Le règlement échelonné est géré indépendamment des échéanciers des dossiers en suivi."
+      />
+
+      <div class="schedule-form">
+
+        <!-- PREMIÈRE LIGNE -->
+        <div class="schedule-top-row">
+
+          <app-select-field
+            label="Contentieux"
+            [options]="litigationOptions"
+            [value]="selectedLitigation()"
+            (valueChange)="onLitigationChange($event)"
+          />
+
+          <app-form-field
+            label="Numéro"
+            type="number"
+            [value]="numero()"
+            (valueChange)="onNumeroChange($event)"
+          />
+
+          <app-form-field
+            label="Date d'échéance"
+            type="date"
+            [value]="dateEcheance()"
+            (valueChange)="onDateChange($event)"
+          />
+
+        </div>
+
+        <!-- DEUXIÈME LIGNE -->
+        <div class="schedule-amounts-row">
+
+          <app-form-field
+            label="Montant dû (DT)"
+            type="number"
+            [value]="montantDu()"
+            (valueChange)="onMontantChange($event)"
+          />
+
+          <app-form-field
+            label="Frais d'huissier (DT)"
+            type="number"
+            [value]="fraisHuissier()"
+            (valueChange)="onFraisChange($event)"
+          />
+
+          <app-form-field
+            label="Montant payé (DT)"
+            type="number"
+            [value]="montantPaye()"
+            (valueChange)="onMontantPayeChange($event)"
+          />
+
+          <app-select-field
+            label="Statut"
+            [options]="statutOptions"
+            [value]="selectedStatut()"
+            (valueChange)="onStatutChange($event)"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- TABLEAU DES ÉCHÉANCES -->
+  <app-card>
+    <div class="schedule-card-content">
+
+      <app-summary-header
+        [title]="'Échéancier du contentieux ' + selectedLitigation().split(' · ')[0]"
+        [description]="scheduleDescription()"
+      />
+
+      <div class="schedule-table-wrapper">
+
+        <app-data-table
+          [columns]="installmentColumns"
+          [rows]="installmentRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune échéance enregistrée pour ce contentieux."
+        />
+
+      </div>
+    </div>
+  </app-card>
+
+  <!-- BOUTONS -->
+  <div class="schedule-buttons">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Ajouter l'échéance"
+      variant="primary"
+      size="md"
+      (clicked)="addInstallment()"
+    />
+
+  </div>
+
+</main>

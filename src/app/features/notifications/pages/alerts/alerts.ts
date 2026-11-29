@@ -16,6 +16,7 @@ import {
   NotificationType
 } from '../../../../core/models/notification.model';
 import { InfoNote } from '../../../../shared/components/info-note/info-note';
+import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 
 @Component({
   selector: 'app-alerts',
@@ -26,6 +27,7 @@ import { InfoNote } from '../../../../shared/components/info-note/info-note';
     SelectField,
     NotificationGroup,
     InfoNote,
+    EmptyState,
   ],
   templateUrl: './alerts.html',
   styleUrl: './alerts.css',
@@ -180,6 +182,22 @@ export class Alerts {
       .filter(group => group.items.length > 0);
   });
 
+  // Dernière actualisation
+readonly lastUpdated = signal(new Date());
+
+// Message dynamique
+readonly infoMessage = computed(() => {
+  const total = this.totalCount();
+  const unread = this.unreadCount();
+
+  const formattedDate = new Intl.DateTimeFormat('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(this.lastUpdated());
+
+  return `${total} notification${total > 1 ? 's' : ''} · ${unread} non lue${unread > 1 ? 's' : ''} · Dernière actualisation : aujourd’hui à ${formattedDate}`;
+});
+
   // ================================
   // CONSTRUCTEUR
   // ================================
@@ -200,32 +218,36 @@ export class Alerts {
     this.selectedType.set(value);
   }
 
+  goToDashboard(): void {
+  this.router.navigateByUrl('/dashboard');
+}
+
   // ================================
   // MARQUER UNE NOTIFICATION COMME LUE
   // ================================
 
   markAsRead(id: number): void {
-    this.notifications.update(items =>
-      items.map(item =>
-        item.id === id
-          ? { ...item, unread: false }
-          : item
-      )
-    );
-  }
+  this.notifications.update(items =>
+    items.map(item =>
+      item.id === id
+        ? { ...item, unread: false }
+        : item
+    )
+  );
 
-  // ================================
-  // MARQUER TOUTES COMME LUES
-  // ================================
+  this.lastUpdated.set(new Date());
+}
 
-  markAllAsRead(): void {
-    this.notifications.update(items =>
-      items.map(item => ({
-        ...item,
-        unread: false
-      }))
-    );
-  }
+markAllAsRead(): void {
+  this.notifications.update(items =>
+    items.map(item => ({
+      ...item,
+      unread: false
+    }))
+  );
+
+  this.lastUpdated.set(new Date());
+}
 
   // ================================
   // OUVRIR UNE NOTIFICATION

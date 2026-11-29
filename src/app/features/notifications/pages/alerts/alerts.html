@@ -13,34 +13,31 @@
     <!-- Onglets -->
     <div class="filter-tabs">
 
-      <button
-        type="button"
-        class="filter-tab"
-        [class.active]="activeTab() === 'all'"
-        (click)="setTab('all')"
-      >
-        Toutes ({{ totalCount() }})
-      </button>
+       <app-button
+    [label]="'Toutes (' + totalCount() + ')'"
+    variant="tab"
+    size="sm"
+    [active]="activeTab() === 'all'"
+    (clicked)="setTab('all')"
+  />
 
-      <button
-        type="button"
-        class="filter-tab"
-        [class.active]="activeTab() === 'unread'"
-        (click)="setTab('unread')"
-      >
-        Non lues ({{ unreadCount() }})
-      </button>
+  <app-button
+    [label]="'Non lues (' + unreadCount() + ')'"
+    variant="tab"
+    size="sm"
+    [active]="activeTab() === 'unread'"
+    (clicked)="setTab('unread')"
+  />
 
     </div>
 
     <!-- Filtre par type -->
     <app-select-field
-      label="Type de notification"
-      [options]="notificationTypeOptions"
-      [value]="selectedType()"
-      placeholder="Type : tous les types"
-      (valueChange)="onTypeValueChange($event)"
-    />
+  [options]="notificationTypeOptions"
+  [value]="selectedType()"
+  placeholder="Type : tous les types"
+  (valueChange)="onTypeValueChange($event)"
+/>
 
     <!-- Tout marquer comme lu -->
     <app-button
@@ -67,31 +64,27 @@
 
     <!-- Aucun résultat -->
     @if (groups().length === 0) {
+  <div class="empty-notifications">
 
-      <div class="empty-notifications">
+    <app-empty-state
+      title="Aucune notification"
+      description="Vous êtes à jour. Les rappels d'échéance, les mises à jour de vos dossiers et les alertes système apparaîtront ici."
+    />
 
-        <div class="empty-icon">
-          ✓
-        </div>
+    <app-button
+      label="Retour au tableau de bord"
+      variant="primary"
+      size="md"
+      (clicked)="goToDashboard()"
+    />
 
-        <h3>Aucune notification</h3>
-
-        <p>
-          Il n’y a aucune notification correspondant à vos filtres.
-        </p>
-
-      </div>
-
-    }
+  </div>
+}
 
   </section>
 
   <app-info-note
-  [message]="
-    totalCount() + ' notifications · ' +
-    unreadCount() + ' non lues · ' +
-    'Dernière actualisation : aujourd’hui à 09:45'
-  "
+  [message]="infoMessage()"
 />
 
 </div>

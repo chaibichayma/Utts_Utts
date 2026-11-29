@@ -1,0 +1,131 @@
+
+/* ========================================
+   PAGE RETOUR D'ÉTUDE
+======================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #202b25;
+}
+
+.return-study-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 14px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.return-study-page > app-page-header {
+  display: block;
+  width: 100%;
+}
+
+/* CARDS */
+
+.return-study-page > app-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FORMULAIRE */
+
+.return-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  width: 100%;
+  min-width: 0;
+  align-items: end;
+}
+
+.return-form-grid app-select-field,
+.return-form-grid app-form-field,
+.return-form-grid app-readonly-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ÉTAPE VERROUILLÉE */
+
+.readonly-step {
+  position: relative;
+  min-width: 0;
+}
+
+.readonly-step app-readonly-field {
+  width: 100%;
+}
+
+/* TABLEAU */
+
+.return-study-page app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ACTIONS */
+
+.return-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* FOOTER */
+
+.return-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .return-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .return-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .return-study-page {
+    gap: 12px;
+  }
+
+  .return-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .return-actions app-button {
+    width: 100%;
+  }
+
+  .return-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,44 +1,73 @@
+
+/* =========================================
+   PAGE CAMPAGNES
+========================================= */
+
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .campaign-page {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
   min-width: 0;
   color: #26342d;
+  box-sizing: border-box;
 }
 
-/* En-tête */
+/* =========================================
+   EN-TÊTE
+========================================= */
 
 .campaign-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 .campaign-header app-page-header {
-  flex: 1;
+  display: block;
+  width: 100%;
   min-width: 0;
 }
 
 .campaign-header app-button {
+  display: block;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
-/* Recherche */
+/* =========================================
+   RECHERCHE ET FILTRES
+========================================= */
 
 .campaign-search {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
 }
 
-/* Filtres */
+/* Champ de recherche */
+
+.campaign-search app-search-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
 
 .campaign-filters {
   display: grid;
@@ -54,22 +83,40 @@
   min-width: 0;
 }
 
-/* Actions */
+/* =========================================
+   ACTIONS VIDES
+========================================= */
 
 .empty-actions {
   display: flex;
   justify-content: center;
   margin-top: 14px;
+  width: 100%;
 }
 
-/* Note informative */
+/* =========================================
+   NOTE INFORMATIVE
+========================================= */
 
 app-info-note {
   display: block;
   width: 100%;
+  min-width: 0;
 }
 
-/* Responsive */
+/* =========================================
+   RESPONSIVE : TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+  .campaign-header {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE : MOBILES
+========================================= */
 
 @media (max-width: 600px) {
   .campaign-page {
@@ -77,13 +124,20 @@ app-info-note {
   }
 
   .campaign-header {
-    align-items: stretch;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
+  .campaign-header app-button {
+    justify-self: start;
+  }
+
   .campaign-filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .campaign-search {
     gap: 14px;
   }
 }

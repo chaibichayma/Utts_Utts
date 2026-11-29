@@ -1,0 +1,119 @@
+
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Badge de statut */
+.status-badge {
+  align-self: center;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Message de statut */
+.status-note {
+  width: 100%;
+  padding: 16px;
+  border-radius: 9px;
+}
+
+.status-note strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.status-note p {
+  margin: 0;
+  color: #45554b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Couleurs des statuts */
+.note-success {
+  background: #e8f2eb;
+  color: #4c8965;
+}
+
+.note-info {
+  background: #e8f2f7;
+  color: #46809a;
+}
+
+.note-warning {
+  background: #fff3df;
+  color: #bd832b;
+}
+
+.note-error {
+  background: #fcebea;
+  color: #b53c34;
+}
+
+/* Bouton pleine largeur */
+.status-action {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.status-action app-button {
+  display: block;
+  width: 100%;
+}
+
+/* Indicateur de chargement */
+.loading-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e4eee7;
+}
+
+.loading-track span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  border-radius: inherit;
+  background: #39875d;
+}
+
+.loading-caption {
+  margin: -9px 0 0;
+  color: #849087;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-page {
+    gap: 17px;
+  }
+
+  .status-note {
+    padding: 14px;
+  }
+
+  .status-note strong {
+    font-size: 14px;
+  }
+
+  .status-note p {
+    font-size: 13px;
+  }
+}

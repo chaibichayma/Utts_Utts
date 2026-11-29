@@ -1,0 +1,124 @@
+
+<main class="drafts-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Traites"
+    description="9.2 · Suivi des traites et de leur date de régularisation."
+  />
+
+  <!-- FORMULAIRE DE SAISIE -->
+  <app-card>
+
+    <div class="drafts-card-content">
+
+      <app-summary-header
+        title="Traite"
+        description="La date de régularisation est la date à laquelle la traite doit être réglée."
+      />
+
+      <div class="installment-form-grid">
+
+        <!-- DOSSIER -->
+        <div class="installment-field">
+          <app-select-field
+            label="Dossier de financement"
+            [options]="dossierOptions"
+            [value]="selectedDossier()"
+            placeholder="Choisir un dossier"
+            (valueChange)="onDossierChange($event)"
+          />
+        </div>
+
+        <!-- NUMÉRO -->
+        <div class="installment-field">
+          <app-form-field
+            label="Numéro"
+            [value]="numero()"
+            (valueChange)="onNumeroChange($event)"
+          />
+        </div>
+
+        <!-- DATE DE RÉGULARISATION -->
+        <div class="installment-field">
+          <app-form-field
+            label="Date de régularisation"
+            type="date"
+            [value]="dateRegularisation()"
+            (valueChange)="onDateChange($event)"
+          />
+        </div>
+
+        <!-- MONTANT -->
+        <div class="installment-field">
+          <app-form-field
+            label="Montant (DT)"
+            type="number"
+            [value]="montant()"
+            (valueChange)="onMontantChange($event)"
+          />
+        </div>
+
+        <!-- STATUT -->
+        <div class="installment-field">
+          <app-select-field
+            label="Statut"
+            [options]="statusOptions"
+            [value]="statut()"
+            placeholder="Choisir un statut"
+            (valueChange)="onStatutChange($event)"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- TABLEAU DES TRAITES -->
+  <app-card>
+
+    <div class="drafts-card-content">
+
+      <app-summary-header
+        [title]="tableTitle()"
+        [description]="installmentCount()"
+      />
+
+      <div class="installments-table-wrapper">
+
+        <app-data-table
+          [columns]="installmentColumns"
+          [rows]="tableRows()"
+          [showActions]="false"
+          [enableSorting]="false"
+          emptyMessage="Aucune traite disponible."
+        />
+
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="drafts-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la traite"
+      variant="primary"
+      size="md"
+      (clicked)="saveInstallment()"
+    />
+
+  </div>
+
+</main>

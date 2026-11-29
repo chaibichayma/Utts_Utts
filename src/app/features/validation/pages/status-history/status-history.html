@@ -1,0 +1,83 @@
+
+<main class="status-history-page">
+
+  <!-- EN-TÊTE -->
+  <app-page-header
+    title="Historique des statuts"
+    description="6.6 · Traçabilité des changements de statut d’un dossier."
+  />
+
+  <!-- CHOIX DU DOSSIER -->
+  <app-card>
+
+    <app-summary-header
+      title="Choisir un dossier"
+      description="L’historique est en lecture seule."
+    />
+
+    <div class="history-selection-grid">
+
+      <!-- DOSSIER -->
+      <div class="history-field">
+        <app-select-field
+          label="Dossier de financement"
+          [options]="dossierOptions"
+          [value]="selectedDossier()"
+          placeholder="Choisir un dossier"
+          (valueChange)="onDossierChange($event)"
+        />
+      </div>
+
+      <!-- STATUT ACTUEL -->
+      <div class="history-field">
+        <app-readonly-field
+          label="Statut actuel"
+          [value]="currentStatus()"
+        />
+      </div>
+
+    </div>
+
+  </app-card>
+
+  <!-- HISTORIQUE -->
+  <app-card>
+
+    <app-summary-header
+      [title]="'Changements de statut du dossier ' + selectedDossier().split(' · ')[0]"
+      [description]="historyRows().length + ' changements.'"
+    />
+
+    <div class="history-table-wrapper">
+
+      <app-data-table
+        [columns]="historyColumns"
+        [rows]="historyRows()"
+        [showActions]="false"
+        [enableSorting]="false"
+        emptyMessage="Aucun historique disponible pour ce dossier"
+      />
+
+    </div>
+
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="history-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="md"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Exporter l'historique"
+      variant="primary"
+      size="md"
+      (clicked)="exportHistory()"
+    />
+
+  </div>
+</main>

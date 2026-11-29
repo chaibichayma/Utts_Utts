@@ -1,0 +1,107 @@
+
+<main class="study-validation-page">
+
+  <!-- PAGE HEADER -->
+  <app-page-header
+    title="Validation de l’étude"
+    description="6.2 · Décision sur le dossier : accord, mise en attente ou refus."
+  />
+
+  <!-- SECTION DÉCISION -->
+  <app-card>
+    <div class="decision-section">
+
+      <app-summary-header
+        title="Décision"
+        description="La décision est enregistrée avec l'utilisateur et la date."
+      />
+
+      <!-- DOSSIER / MONTANT / DÉCISION -->
+      <div class="decision-grid">
+
+        <app-select-field
+          label="Dossier de financement"
+          [options]="dossierOptions"
+          [value]="selectedDossier()"
+          placeholder="Choisir un dossier"
+          (valueChange)="onDossierChange($event)"
+        />
+
+        <div class="readonly-decision-field">
+          <app-readonly-field
+            label="Montant proposé"
+            [value]="proposedAmount()"
+          />
+        </div>
+
+        <app-select-field
+          label="Décision"
+          [options]="decisionOptions"
+          [value]="selectedDecision()"
+          placeholder="Choisir une décision"
+          (valueChange)="onDecisionChange($event)"
+        />
+
+      </div>
+
+      <!-- COMMENTAIRES -->
+      <div class="comments-grid">
+
+        <app-form-field
+          label="Commentaire · FR"
+          [value]="commentFR()"
+          (valueChange)="onCommentFRChange($event)"
+        />
+
+        <app-form-field
+          label="Commentaire · AR"
+          direction="rtl"
+          [value]="commentAR()"
+          (valueChange)="onCommentARChange($event)"
+        />
+
+      </div>
+
+    </div>
+  </app-card>
+
+  <!-- HISTORIQUE -->
+  <app-card>
+    <div class="history-section">
+
+      <app-summary-header
+        title="Étapes du dossier DOS-2026-0148"
+        description="Décisions déjà enregistrées."
+      />
+
+      <app-data-table
+        [columns]="historyColumns"
+        [rows]="historyRows()"
+        [showActions]="false"
+        [enableSorting]="false"
+      />
+
+    </div>
+  </app-card>
+
+  <!-- ACTIONS -->
+  <div class="validation-actions">
+
+    <app-button
+      label="Annuler"
+      variant="outline"
+      size="sm"
+      (clicked)="cancel()"
+    />
+
+    <app-button
+      label="Enregistrer la décision"
+      variant="primary"
+      size="md"
+      (clicked)="saveDecision()"
+    />
+
+  </div>
+
+
+</main>

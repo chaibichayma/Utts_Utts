@@ -1,0 +1,69 @@
+
+@if (visible()) {
+  <div class="dialog-overlay" (click)="cancel()">
+
+    <section
+      class="confirmation-dialog"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="title()"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="dialog-content">
+
+        <h2>{{ title() }}</h2>
+
+        <p class="dialog-message">
+          {{ message() }}
+        </p>
+
+        @if (itemTitle() || itemName() || itemMeta()) {
+          <div class="dialog-item">
+
+            @if (itemTitle()) {
+              <strong class="dialog-item-title">
+                {{ itemTitle() }}
+              </strong>
+            }
+
+            @if (itemName()) {
+              <p class="dialog-item-name">
+                {{ itemName() }}
+              </p>
+            }
+
+            @if (itemMeta()) {
+              <small class="dialog-item-meta">
+                {{ itemMeta() }}
+              </small>
+            }
+
+          </div>
+        }
+
+        <div class="dialog-actions">
+
+          <app-button
+            [label]="cancelLabel()"
+            variant="outline"
+            size="md"
+            (clicked)="cancel()"
+          />
+
+          <app-button
+            [label]="confirmLabel()"
+            [variant]="variant()"
+            size="md"
+            (clicked)="confirm()"
+          />
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+}
+
