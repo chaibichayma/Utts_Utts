@@ -10,6 +10,7 @@ import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { ReadonlyField } from '../../../../shared/components/readonly-field/readonly-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface StudyDossier {
   id: number;
@@ -33,6 +34,7 @@ interface StudyDossier {
     FormField,
     SelectField,
     ReadonlyField,
+    ConfirmationDialog,
   ],
   templateUrl: './study-dossiers.html',
   styleUrl: './study-dossiers.css',
@@ -171,6 +173,25 @@ updateCommentArValue(value: string): void {
       maximumFractionDigits: 0,
     }).format(amount);
   }
+
+  readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveProposedAmount(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveProposedAmount();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
+
+get formattedProposedAmount(): string {
+  return this.formatAmount(Number(this.proposedAmount) || 0);
+}
 
   saveProposedAmount(): void {
     const amount = Number(this.proposedAmount());

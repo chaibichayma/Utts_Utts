@@ -81,13 +81,28 @@
     />
 
     <app-button
-      label="Exporter l'historique"
-      variant="primary"
-      size="md"
-      (clicked)="exportHistory()"
-    />
+  label="Exporter l'historique"
+  variant="primary"
+  size="md"
+  (clicked)="openExportConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showExportConfirmation()"
+  title="Confirmer l'exportation"
+  message="Voulez-vous vraiment exporter l'historique des visites au format CSV ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Filtre de statut : ' + selectedStatus()"
+  [itemMeta]="'Nombre de visites à exporter : ' + filteredVisits().length"
+  confirmLabel="Exporter l'historique"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmExportHistory()"
+  (cancelled)="cancelExportConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

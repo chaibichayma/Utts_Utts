@@ -10,6 +10,7 @@ import { DataTable } from '../../../../../shared/components/data-table/data-tabl
 import { AppButton } from '../../../../../shared/components/app-button/app-button';
 
 import { TableColumn } from '../../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface Locality {
   delegation: string;
@@ -27,7 +28,8 @@ interface Locality {
     SelectField,
     FormField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './localities.html',
   styleUrl: './localities.css'
@@ -110,6 +112,25 @@ export class Localities {
 
     this.cancel();
   }
+
+  // =====================================
+// CONFIRMATION ENREGISTREMENT
+// =====================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSave(): void {
+  this.showSaveConfirmation.set(false);
+  this.save();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // Réinitialiser le formulaire
   cancel(): void {

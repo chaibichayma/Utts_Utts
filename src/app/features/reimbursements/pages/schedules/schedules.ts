@@ -9,6 +9,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface RepaymentDossier {
   id: number;
@@ -37,6 +38,7 @@ interface Installment {
     DataTable,
     FormField,
     SelectField,
+    ConfirmationDialog,
   ],
   templateUrl: './schedules.html',
   styleUrl: './schedules.css',
@@ -179,6 +181,21 @@ updateInstallmentCountValue(value: string): void {
 
 updateFirstMonthValue(value: string): void {
   this.firstRepaymentMonth.set(value);
+}
+
+readonly showGenerateConfirmation = signal(false);
+
+openGenerateConfirmation(): void {
+  this.showGenerateConfirmation.set(true);
+}
+
+confirmGenerateSchedule(): void {
+  this.showGenerateConfirmation.set(false);
+  this.generateSchedule();
+}
+
+cancelGenerateConfirmation(): void {
+  this.showGenerateConfirmation.set(false);
 }
 
   updateFirstMonth(event: Event): void {

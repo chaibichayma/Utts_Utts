@@ -10,6 +10,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface Payment {
   id: number;
@@ -32,6 +33,7 @@ interface Payment {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './payment-new.html',
   styleUrl: './payment-new.css',
@@ -248,6 +250,21 @@ export class PaymentNew {
       this.selectedDossier().split(' · ')[0]
     }`
   );
+
+  readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSavePayment(): void {
+  this.showSaveConfirmation.set(false);
+  this.savePayment();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // ========================================
   // ENREGISTRER LE PAIEMENT

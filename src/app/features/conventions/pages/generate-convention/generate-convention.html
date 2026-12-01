@@ -89,12 +89,27 @@
     />
 
     <app-button
-      label="Générer la convention"
-      variant="primary"
-      size="md"
-      (clicked)="generateConvention()"
-    />
+  label="Générer la convention"
+  variant="primary"
+  size="md"
+  (clicked)="openGenerateConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showGenerateConfirmation()"
+  title="Confirmer la génération"
+  message="Voulez-vous vraiment générer la convention pour ce dossier ?"
+  [itemTitle]="selectedDossier().reference"
+  [itemName]="selectedDossier().beneficiary"
+  [itemMeta]="'Montant approuvé : ' + approvedAmount() + ' · Garants : ' + guarantors()"
+  confirmLabel="Générer la convention"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmGenerateConvention()"
+  (cancelled)="cancelGenerateConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

@@ -1,0 +1,267 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.global-indicators-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: #26342d;
+  font-family: inherit;
+}
+
+/* FILTERS */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  max-width: 780px;
+}
+
+.filters-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* SECTIONS */
+
+.indicators-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-total {
+  color: #26342d;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* STATUS GRID */
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* FINANCIAL GRID */
+
+.financial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .financial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .status-grid,
+  .financial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ANALYSIS GRID */
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.analysis-grid app-card,
+.analysis-grid app-chart-card {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+/* STATUS DISTRIBUTION */
+
+
+
+
+.status-item app-repayment-progress {
+  display: block;
+  width: 100%;
+}
+
+/* CHART */
+
+.campaign-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  padding-left: 4px;
+}
+
+.legend-color {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.legend-color.requested {
+  background: #a9b9b1;
+}
+
+.legend-color.approved {
+  background: #285642;
+}
+
+.legend-color.reimbursed {
+  background: #88a995;
+}
+
+/* FINANCIAL SUMMARY */
+
+.financial-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0ed;
+}
+
+.financial-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.financial-summary-row span {
+  color: #78847d;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.financial-summary-row strong {
+  color: #26342d;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* FOOTER */
+
+/* STATUS DISTRIBUTION */
+
+.status-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* BADGE + VALUE */
+
+.status-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.status-item-header app-status-badge {
+  display: block;
+}
+
+.status-value {
+  color: #26342d;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* PROGRESS BAR */
+
+.status-item app-repayment-progress {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* FOOTER */
+
+.chart-footer {
+  margin-top: 17px;
+  color: #78847d;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .financial-summary-row strong {
+    font-size: 12px;
+  }
+}

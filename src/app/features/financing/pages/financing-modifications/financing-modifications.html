@@ -92,12 +92,27 @@
     />
 
     <app-button
-      label="Soumettre la demande"
-      variant="primary"
-      size="md"
-      (clicked)="submitRequest()"
-    />
+  label="Soumettre la demande"
+  variant="primary"
+  size="md"
+  (clicked)="openSubmitConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSubmitConfirmation()"
+  title="Confirmer la soumission"
+  message="Voulez-vous vraiment soumettre cette demande de modification pour validation ?"
+  [itemTitle]="selectedField()"
+  [itemName]="'Dossier : ' + currentDossier().reference"
+  [itemMeta]="'Ancienne valeur : ' + currentOldValue() + ' · Nouvelle valeur : ' + newValue()"
+  confirmLabel="Soumettre la demande"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSubmitRequest()"
+  (cancelled)="cancelSubmitConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

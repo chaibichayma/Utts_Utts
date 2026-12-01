@@ -60,6 +60,7 @@
           <app-data-table
   [columns]="financingColumns"
   [rows]="person.financings"
+  [enableSorting]="false"
   (rowAction)="openApplicantDetails()"
 />
 
@@ -125,6 +126,7 @@
           <app-data-table
             [columns]="financingColumns"
             [rows]="person.financings"
+            [enableSorting]="false"
             (rowAction)="openFinancingDetails($event)"
           />
 

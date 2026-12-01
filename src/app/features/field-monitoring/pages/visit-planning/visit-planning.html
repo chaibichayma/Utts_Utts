@@ -73,12 +73,27 @@
     />
 
     <app-button
-      label="Planifier la visite"
-      variant="primary"
-      size="md"
-      (clicked)="planVisit()"
-    />
+  label="Planifier la visite"
+  variant="primary"
+  size="md"
+  (clicked)="openPlanConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showPlanConfirmation()"
+  title="Confirmer la planification"
+  message="Voulez-vous vraiment planifier cette visite pour le dossier sélectionné ?"
+  [itemTitle]="selectedDossier().reference"
+  [itemName]="selectedDossier().beneficiary"
+  [itemMeta]="'Date prévue : ' + plannedDate() + ' · Fréquence : ' + selectedDossier().frequency + ' jours · Statut : ' + selectedStatus()"
+  confirmLabel="Planifier la visite"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmPlanVisit()"
+  (cancelled)="cancelPlanConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

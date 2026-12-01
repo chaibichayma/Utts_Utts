@@ -1,0 +1,105 @@
+
+<app-page-header
+  title="Journal d’audit"
+  description="Consultation des actions des utilisateurs : connexions, créations, modifications, suppressions."
+/>
+
+<!-- FILTRES -->
+<app-card>
+  <app-summary-header
+    title="Filtrer le journal"
+    description="Le journal est en lecture seule."
+  />
+
+  <div class="filter-grid">
+
+    <app-select-field
+      label="Utilisateur"
+      [value]="selectedUser()"
+      [options]="userOptions"
+      (valueChange)="updateUser($event)"
+    />
+
+    <app-select-field
+      label="Type d'action"
+      [value]="selectedActionType()"
+      [options]="actionTypeOptions"
+      (valueChange)="updateActionType($event)"
+    />
+
+    <app-select-field
+      label="Entité"
+      [value]="selectedEntity()"
+      [options]="entityOptions"
+      (valueChange)="updateEntity($event)"
+    />
+
+    <app-select-field
+      label="Date de l'action"
+      [value]="selectedMonth()"
+      [options]="monthOptions"
+      (valueChange)="updateMonth($event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- ACTIONS ENREGISTRÉES -->
+<app-card>
+  <app-summary-header
+    title="Actions enregistrées"
+    [description]="filteredActions().length + ' actions affichées.'"
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="filteredActions()"
+    [enableSorting]="false"
+    emptyMessage="Aucune action trouvée."
+  />
+</app-card>
+
+<!-- DÉTAILS DE L'ACTION -->
+<app-card>
+  <app-summary-header
+    title="Détails de l'action sélectionnée"
+    [description]="'Contenu enregistré pour la ligne du ' + selectedAction().date + ' (' + selectedAction().actionType.toLowerCase() + ', ' + selectedAction().entity.toLowerCase() + ' ' + selectedAction().reference + ').'"
+  />
+
+  <div class="details-grid">
+
+    <div class="detail-field">
+
+      <app-readonly-field
+        label="Détails"
+        [value]="selectedAction().details"
+      />
+    </div>
+
+    <div class="detail-field">
+
+      <app-readonly-field
+        label="Adresse IP"
+        [value]="selectedAction().ip"
+      />
+    </div>
+
+  </div>
+</app-card>
+
+<!-- ACTIONS -->
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="resetFilters()"
+  />
+
+  <app-button
+    label="Exporter le journal"
+    variant="primary"
+    (clicked)="exportJournal()"
+  />
+
+</div>

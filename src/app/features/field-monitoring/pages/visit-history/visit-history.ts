@@ -9,6 +9,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface VisitRow {
   id: number;
@@ -30,6 +31,7 @@ interface VisitRow {
     SelectField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './visit-history.html',
   styleUrl: './visit-history.css',
@@ -159,6 +161,21 @@ export class VisitHistory {
       return matchesDossier && matchesStatus;
     });
   });
+
+  readonly showExportConfirmation = signal(false);
+
+openExportConfirmation(): void {
+  this.showExportConfirmation.set(true);
+}
+
+confirmExportHistory(): void {
+  this.showExportConfirmation.set(false);
+  this.exportHistory();
+}
+
+cancelExportConfirmation(): void {
+  this.showExportConfirmation.set(false);
+}
 
   // ========================================
   // LIGNES DU TABLEAU

@@ -8,6 +8,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 
 
@@ -31,6 +32,7 @@ interface RecoveryAction {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './actions.html',
   styleUrl: './actions.css'
@@ -138,6 +140,25 @@ export class RecoveryActions {
   onDateChange(value: string): void {
     this.dateAction.set(value);
   }
+  
+  // ========================================
+// CONFIRMATION ENREGISTREMENT DE L'ACTION
+// ========================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveAction(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveAction();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   onFraisChange(value: string): void {
     this.fraisHuissier.set(value);

@@ -78,13 +78,28 @@
     />
 
     <app-button
-      label="Rattacher le garant"
-      variant="primary"
-      size="md"
-      (clicked)="attachGuarantor()"
-    />
+  label="Rattacher le garant"
+  variant="primary"
+  size="md"
+  (clicked)="openAttachConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showAttachConfirmation()"
+  title="Confirmer le rattachement"
+  message="Voulez-vous vraiment rattacher ce garant au dossier sélectionné ?"
+  [itemTitle]="selectedGuarantorDetails()?.fullName ?? ''"
+  [itemName]="'CIN : ' + selectedGuarantor()"
+  [itemMeta]="'Dossier : ' + (currentDossier()?.reference ?? '') + ' · Date d’engagement : ' + commitmentDate()"
+  confirmLabel="Rattacher le garant"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmAttachGuarantor()"
+  (cancelled)="cancelAttachConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

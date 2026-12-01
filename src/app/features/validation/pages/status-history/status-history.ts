@@ -10,6 +10,7 @@ import { ReadonlyField } from '../../../../shared/components/readonly-field/read
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface StatusHistoryRow {
   ancienStatut: string;
@@ -30,6 +31,7 @@ interface StatusHistoryRow {
     ReadonlyField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './status-history.html',
   styleUrl: './status-history.css',
@@ -207,6 +209,21 @@ export class StatusHistory {
   cancel(): void {
     this.router.navigateByUrl('/validation');
   }
+
+  readonly showExportConfirmation = signal(false);
+
+openExportConfirmation(): void {
+  this.showExportConfirmation.set(true);
+}
+
+confirmExportHistory(): void {
+  this.showExportConfirmation.set(false);
+  this.exportHistory();
+}
+
+cancelExportConfirmation(): void {
+  this.showExportConfirmation.set(false);
+}
 
   exportHistory(): void {
     const rows = this.historyRows();

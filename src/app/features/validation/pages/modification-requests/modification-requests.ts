@@ -10,6 +10,7 @@ import { ReadonlyField } from '../../../../shared/components/readonly-field/read
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ModificationRequest {
   id: number;
@@ -33,6 +34,7 @@ interface ModificationRequest {
     ReadonlyField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './modification-requests.html',
   styleUrl: './modification-requests.css',
@@ -125,7 +127,20 @@ export class ModificationRequests {
       dateTraitement: '—',
     }))
   );
+  readonly showDecisionConfirmation = signal(false);
 
+openDecisionConfirmation(): void {
+  this.showDecisionConfirmation.set(true);
+}
+
+confirmSaveDecision(): void {
+  this.showDecisionConfirmation.set(false);
+  this.saveDecision();
+}
+
+cancelDecisionConfirmation(): void {
+  this.showDecisionConfirmation.set(false);
+}
   // CHANGEMENT DE DEMANDE
 
   onRequestChange(value: string): void {

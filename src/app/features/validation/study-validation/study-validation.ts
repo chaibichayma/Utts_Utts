@@ -12,6 +12,7 @@ import { DataTable } from '../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../shared/components/app-button/app-button';
 
 import { TableColumn } from '../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-study-validation',
@@ -25,6 +26,7 @@ import { TableColumn } from '../../../core/models/financing.model';
     FormField,
     DataTable,
     AppButton,
+     ConfirmationDialog,
   ],
   templateUrl: './study-validation.html',
   styleUrl: './study-validation.css',
@@ -126,6 +128,21 @@ export class StudyValidation {
   onCommentARChange(value: string): void {
     this.commentAR.set(value);
   }
+
+  readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveDecision(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveDecision();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // ANNULER
   cancel(): void {

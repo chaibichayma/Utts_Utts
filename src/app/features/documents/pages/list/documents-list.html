@@ -1,0 +1,93 @@
+
+<app-page-header
+  title="Consulter les documents"
+  description="Consultation par dossier, visite ou contentieux."
+/>
+
+<!-- FILTRES -->
+<app-card>
+  <app-summary-header
+    title="Filtrer"
+    description="Combinez un dossier, une visite ou un contentieux et un type de document."
+  />
+
+  <div class="filter-grid">
+
+    <app-select-field
+      label="Dossier de financement"
+      [value]="selectedDossier()"
+      [options]="dossierOptions"
+      (valueChange)="updateDossier($event)"
+    />
+
+    <app-select-field
+      label="Visite de suivi"
+      [value]="selectedVisit()"
+      [options]="visitOptions"
+      (valueChange)="updateVisit($event)"
+    />
+
+    <app-select-field
+      label="Contentieux"
+      [value]="selectedLitigation()"
+      [options]="litigationOptions"
+      (valueChange)="updateLitigation($event)"
+    />
+
+    <app-select-field
+      label="Type de document"
+      [value]="selectedDocumentType()"
+      [options]="documentTypeOptions"
+      (valueChange)="updateDocumentType($event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- LISTE DES DOCUMENTS -->
+<app-card>
+  <app-summary-header
+    [title]="'Documents du dossier ' + selectedDossier().split(' - ')[0]"
+    [description]="filteredDocuments().length + ' documents.'"
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="filteredDocuments()"
+    [enableSorting]="false"
+    emptyMessage="Aucun document trouvé pour ces critères."
+  />
+</app-card>
+
+<!-- ACTIONS -->
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="resetFilters()"
+  />
+
+  <app-button
+  label="Télécharger la sélection"
+  variant="primary"
+  (clicked)="openDownloadConfirmation()"
+  [disabled]="filteredDocuments().length === 0"
+/>
+
+</div>
+<app-confirmation-dialog
+  [visible]="showDownloadConfirmation()"
+  title="Confirmer le téléchargement"
+  message="Voulez-vous vraiment télécharger la sélection des documents au format CSV ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="filteredDocuments().length + ' document(s) sélectionné(s)'"
+  [itemMeta]="'Type : ' + selectedDocumentType() +
+    ' · Contentieux : ' + selectedLitigation()"
+  confirmLabel="Télécharger"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmDownloadSelection()"
+  (cancelled)="cancelDownloadConfirmation()"
+>
+</app-confirmation-dialog>

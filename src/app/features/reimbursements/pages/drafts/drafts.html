@@ -113,12 +113,27 @@
     />
 
     <app-button
-      label="Enregistrer la traite"
-      variant="primary"
-      size="md"
-      (clicked)="saveInstallment()"
-    />
+  label="Enregistrer la traite"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer cette traite pour le dossier sélectionné ?"
+  [itemTitle]="'Traite n° ' + numero()"
+  [itemName]="selectedDossier()"
+  [itemMeta]="'Montant : ' + montant() + ' DT · Date : ' + dateRegularisation() + ' · Statut : ' + statut()"
+  confirmLabel="Enregistrer la traite"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveInstallment()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

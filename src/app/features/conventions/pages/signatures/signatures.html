@@ -84,12 +84,27 @@
     />
 
     <app-button
-      label="Enregistrer la signature"
-      variant="primary"
-      size="md"
-      (clicked)="saveSignature()"
-    />
+  label="Enregistrer la signature"
+  variant="primary"
+  size="md"
+  (clicked)="openSignatureConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSignatureConfirmation()"
+  title="Confirmer l'enregistrement de la signature"
+  message="Voulez-vous vraiment enregistrer la signature de cette convention ?"
+  [itemTitle]="selectedConvention()"
+  [itemName]="signatureFile()"
+  [itemMeta]="'Date de signature : ' + signatureDate()"
+  confirmLabel="Enregistrer la signature"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveSignature()"
+  (cancelled)="cancelSignatureConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

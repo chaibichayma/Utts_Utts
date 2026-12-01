@@ -97,13 +97,28 @@
     />
 
     <app-button
-      label="Ajouter la ligne"
-      variant="primary"
-      size="md"
-      (clicked)="addLine()"
-    />
+  label="Ajouter la ligne"
+  variant="primary"
+  size="md"
+  (clicked)="openAddConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showAddConfirmation()"
+  title="Confirmer l'ajout"
+  message="Voulez-vous vraiment ajouter cette ligne à la répartition du financement ?"
+  [itemTitle]="selectedLine()"
+  [itemName]="'Dossier : ' + currentDossier().reference"
+  [itemMeta]="'Pourcentage : ' + percentage() + ' % · Montant : ' + calculatedAmount().toLocaleString('fr-FR') + ' DT'"
+  confirmLabel="Ajouter la ligne"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmAddLine()"
+  (cancelled)="cancelAddConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

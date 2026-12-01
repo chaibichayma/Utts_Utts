@@ -104,12 +104,27 @@
     />
 
     <app-button
-      label="Enregistrer le montant proposé"
-      variant="primary"
-      size="md"
-      (clicked)="saveProposedAmount()"
-    />
+  label="Enregistrer le montant proposé"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer le montant proposé pour ce dossier ?"
+  [itemTitle]="selectedDossier().reference"
+  [itemName]="selectedDossier().applicant"
+  [itemMeta]="'Montant proposé : ' + formattedProposedAmount + ' DT'"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveProposedAmount()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

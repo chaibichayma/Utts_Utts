@@ -1,0 +1,118 @@
+
+<app-page-header
+  title="Nomenclatures de financement"
+  description="Types de source, types de ligne, règles de bailleur."
+/>
+
+<!-- TYPE DE SOURCE -->
+<app-card>
+  <app-summary-header
+    title="Type de source"
+    description="Libellé en français et en arabe."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="sourceForm().labelFr"
+      placeholder="Nom du type de source en français"
+      (valueChange)="updateSourceField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="sourceForm().labelAr"
+      placeholder="اسم نوع المصدر"
+      direction="rtl"
+      (valueChange)="updateSourceField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- TYPE DE LIGNE DE FINANCEMENT -->
+<app-card>
+  <app-summary-header
+    title="Type de ligne de financement"
+    description="Libellé en français et en arabe."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="lineForm().labelFr"
+      placeholder="Nom du type de ligne en français"
+      (valueChange)="updateLineField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="lineForm().labelAr"
+      placeholder="اسم نوع خط التمويل"
+      direction="rtl"
+      (valueChange)="updateLineField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- RÈGLE DE BAILLEUR -->
+<app-card>
+  <app-summary-header
+    title="Règle de bailleur"
+    description="Libellé en français et en arabe."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="ruleForm().labelFr"
+      placeholder="Nom de la règle en français"
+      (valueChange)="updateRuleField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="ruleForm().labelAr"
+      placeholder="اسم قاعدة الممول"
+      direction="rtl"
+      (valueChange)="updateRuleField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- TABLEAU DES TYPES DE SOURCE -->
+<app-card>
+  <app-summary-header
+    title="Types de source"
+    [description]="sourceTypes().length + ' types.'"
+  />
+
+  <app-data-table
+    [columns]="sourceColumns"
+    [rows]="sourceTypes()"
+    [enableSorting]="false"
+    emptyMessage="Aucun type de source enregistré."
+  />
+</app-card>
+
+<!-- ACTIONS -->
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+    label="Enregistrer"
+    variant="primary"
+    (clicked)="save()"
+  />
+
+</div>

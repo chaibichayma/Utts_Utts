@@ -11,6 +11,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { ReadonlyField } from '../../../../shared/components/readonly-field/readonly-field';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { ToggleField } from '../../../../shared/components/toggle-field/toggle-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FundingSource {
   id: number;
@@ -38,6 +39,7 @@ interface FundingSource {
     ReadonlyField,
     FormField,
     ToggleField,
+    ConfirmationDialog,
   ],
   templateUrl: './funding-sources.html',
   styleUrl: './funding-sources.css',
@@ -186,6 +188,22 @@ export class FundingSources {
   updateOriginValue(value: string): void {
     this.origin.set(value);
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveSource(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveSource();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   updateConventionDateValue(value: string): void {
     this.conventionDate.set(value);

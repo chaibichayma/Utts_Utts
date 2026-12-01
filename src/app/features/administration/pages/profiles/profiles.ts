@@ -9,6 +9,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ProfileRecord {
   id: number;
@@ -26,7 +27,8 @@ interface ProfileRecord {
     AppButton,
     DataTable,
     FormField,
-    SummaryHeader
+    SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './profiles.html',
   styleUrl: './profiles.css'
@@ -148,6 +150,25 @@ export class Profiles {
   resetForm(): void {
     this.label.set('');
   }
+
+  // =====================================
+// CONFIRMATION ENREGISTREMENT DU PROFIL
+// =====================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveProfile(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveProfile();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // =====================================
   // ANNULER

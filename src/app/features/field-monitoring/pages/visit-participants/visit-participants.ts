@@ -10,6 +10,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface VisitParticipant {
   id: number;
@@ -29,6 +30,7 @@ interface VisitParticipant {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './visit-participants.html',
   styleUrl: './visit-participants.css',
@@ -157,6 +159,21 @@ export class VisitParticipants {
   onRecommendationARChange(value: string): void {
     this.recommendationAR.set(value);
   }
+
+  readonly showAddConfirmation = signal(false);
+
+openAddConfirmation(): void {
+  this.showAddConfirmation.set(true);
+}
+
+confirmAddParticipant(): void {
+  this.showAddConfirmation.set(false);
+  this.addParticipant();
+}
+
+cancelAddConfirmation(): void {
+  this.showAddConfirmation.set(false);
+}
 
   // ========================================
   // AJOUTER UN PARTICIPANT

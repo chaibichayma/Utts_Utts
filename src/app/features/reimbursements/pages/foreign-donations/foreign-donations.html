@@ -102,13 +102,26 @@
     />
 
     <app-button
-      label="Enregistrer le don"
-      variant="primary"
-      size="md"
-      (clicked)="saveDonation()"
-    />
+  label="Enregistrer le don"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
-
+ <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce don étranger ?"
+  [itemTitle]="selectedOrganisme()"
+  [itemName]="selectedDossier()"
+  [itemMeta]="'Montant : ' + montant() + ' DT · Date : ' + dateDon()"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveDonation()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

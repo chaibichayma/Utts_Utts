@@ -90,12 +90,26 @@
     />
 
     <app-button
-      label="Ouvrir le dossier"
-      variant="primary"
-      size="md"
-      (clicked)="openDossier()"
-    />
+  label="Ouvrir le dossier"
+  variant="primary"
+  size="md"
+  (clicked)="openOpenConfirmation()"
+/>
 
   </div>
+  <app-confirmation-dialog
+  [visible]="showOpenConfirmation()"
+  title="Confirmer l'ouverture"
+  message="Voulez-vous vraiment ouvrir ce dossier de recouvrement ?"
+  [itemTitle]="selectedCase()"
+  [itemName]="filteredCases().find(item => item.reference === selectedCase())?.beneficiaire ?? ''"
+  [itemMeta]="'Dossiers filtrés : ' + filteredCases().length"
+  confirmLabel="Ouvrir le dossier"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmOpenDossier()"
+  (cancelled)="cancelOpenConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

@@ -146,12 +146,27 @@
     />
 
     <app-button
-      label="Enregistrer le paiement"
-      variant="primary"
-      size="md"
-      (clicked)="savePayment()"
-    />
+  label="Enregistrer le paiement"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement du paiement"
+  message="Voulez-vous vraiment enregistrer ce paiement pour le dossier sélectionné ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Échéance : ' + selectedEcheance()"
+  [itemMeta]="'Montant : ' + montant() + ' DT · Mode : ' + selectedMode() + ' · Type : ' + selectedRemboursement() + ' · Référence : ' + reference()"
+  confirmLabel="Enregistrer le paiement"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSavePayment()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

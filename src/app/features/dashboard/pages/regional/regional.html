@@ -1,0 +1,123 @@
+<div class="regional-page">
+
+  <!-- HEADER -->
+  <app-page-header
+    title="Indicateurs par gouvernorat"
+    description="1.2 · Indicateurs du gouvernorat sélectionné et comparaison territoriale"
+  />
+
+  <!-- INFORMATION ALERT -->
+  <app-info-alert
+    title="Données de démonstration"
+    message="Jeu fictif arrêté au 01/11/2026 · données présentées par gouvernorat."
+    type="info"
+  />
+
+ 
+
+ <!-- PÉRIMÈTRE D'ANALYSE -->
+<app-card>
+  <app-summary-header
+    title="Périmètre d’analyse"
+    description="Les indicateurs ci-dessous portent sur le gouvernorat sélectionné. Le tableau compare les quatre gouvernorats du jeu fictif."
+  />
+
+  <div class="analysis-filters">
+    <app-select-field
+      label="Gouvernorat"
+      [value]="selectedGovernorate()"
+      [options]="governorateOptions"
+      (valueChange)="selectedGovernorate.set($event)"
+    />
+
+    <app-select-field
+      label="Période"
+      [value]="selectedPeriod()"
+      [options]="periodOptions"
+      (valueChange)="selectedPeriod.set($event)"
+    />
+  </div>
+</app-card>
+
+  <!-- STATUS INDICATORS -->
+  <section class="regional-section">
+
+    <app-summary-header
+      title="Dossiers par statut"
+    />
+
+    <div class="status-grid">
+
+      @for (stat of statusIndicators(); track stat.label) {
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+          [percentage]="(stat.value / totalDossiers()) * 100"
+          [total]="totalDossiers()"
+        />
+      }
+
+    </div>
+
+  </section>
+
+  <!-- FINANCIAL INDICATORS -->
+  <section class="regional-section">
+
+    <app-summary-header
+      title="Indicateurs financiers"
+    />
+
+    <div class="financial-grid">
+
+      @for (stat of financialIndicators(); track stat.label) {
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+        />
+      }
+
+    </div>
+
+  </section>
+
+  <app-info-note
+  message="Taux de recouvrement = montants remboursés ÷ montants exigibles au 01/11/2026 × 100. Le dénominateur est le montant arrivé à échéance, et non le montant approuvé."
+/>
+
+  <!-- DELEGATION TABLE -->
+  <app-card>
+
+    <app-summary-header
+      title="Répartition par délégation"
+      description="Détail des dossiers par délégation du gouvernorat sélectionné."
+    />
+
+    <div class="table-container">
+
+      <app-data-table
+        [columns]="delegationColumns"
+        [rows]="delegationRows()"
+        [enableSorting]="false"
+        emptyMessage="Aucune délégation disponible."
+      />
+
+    </div>
+
+    <app-info-note
+  message="Montants exigibles utilisés au dénominateur :
+Sfax : 120 000 DT
+Tunis : 160 000 DT
+Sousse : 100 000 DT
+Kairouan : 100 000 DT
+Total : 480 000 DT"
+/>
+
+<app-info-note
+  message="Le taux global est pondéré par les montants exigibles : 360 000 ÷ 480 000 = 75 %, et non la moyenne simple des taux."
+/>
+
+  </app-card>
+
+
+</div>

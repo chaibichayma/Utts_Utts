@@ -9,6 +9,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FunderRecord {
   id: number;
@@ -26,7 +27,8 @@ interface FunderRecord {
     AppButton,
     DataTable,
     FormField,
-    SummaryHeader
+    SummaryHeader,
+    ConfirmationDialog
   ],
   templateUrl: './funders.html',
   styleUrl: './funders.css'
@@ -145,6 +147,22 @@ export class Funders {
     this.labelFr.set('');
     this.labelAr.set('');
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveFunder(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveFunder();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // =====================================
   // ANNULER

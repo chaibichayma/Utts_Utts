@@ -135,12 +135,27 @@
     />
 
     <app-button
-      label="Enregistrer la visite"
-      variant="primary"
-      size="md"
-      (clicked)="saveVisit()"
-    />
+  label="Enregistrer la visite"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement de la visite"
+  message="Voulez-vous vraiment enregistrer le compte rendu de cette visite ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Statut : ' + selectedStatus() + ' · Avancement : ' + progressPercentage() + ' %'"
+  [itemMeta]="'Date de réalisation : ' + realizationDate() + ' · Recommandation : ' + selectedRecommendation()"
+  confirmLabel="Enregistrer la visite"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveVisit()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

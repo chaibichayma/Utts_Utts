@@ -82,13 +82,27 @@
     />
 
     <app-button
-      label="Retourner le dossier"
-      variant="primary"
-      size="md"
-      (clicked)="returnDossier()"
-    />
-
+  label="Retourner le dossier"
+  variant="primary"
+  size="md"
+  (clicked)="openReturnConfirmation()"
+/>
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showReturnConfirmation()"
+  title="Confirmer le retour du dossier"
+  message="Voulez-vous vraiment retourner ce dossier pour complément ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Motif : ' + reasonFR()"
+  [itemMeta]="'السبب : ' + reasonAR()"
+  confirmLabel="Retourner le dossier"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmReturnDossier()"
+  (cancelled)="cancelReturnConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

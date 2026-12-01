@@ -15,6 +15,7 @@ import { FormSection } from '../../../../shared/components/form-section/form-sec
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { InfoAlert } from '../../../../shared/components/info-alert/info-alert';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ModificationDossier {
   reference: string;
@@ -48,6 +49,7 @@ interface ModificationRequest {
     SummaryHeader,
     PageHeader,
     InfoAlert,
+    ConfirmationDialog,
   ],
   templateUrl: './financing-modifications.html',
   styleUrl: './financing-modifications.css',
@@ -189,6 +191,21 @@ export class FinancingModifications {
     '/financing/modifications',
     request.dossierReference
   ]);
+}
+
+readonly showSubmitConfirmation = signal(false);
+
+openSubmitConfirmation(): void {
+  this.showSubmitConfirmation.set(true);
+}
+
+confirmSubmitRequest(): void {
+  this.showSubmitConfirmation.set(false);
+  this.submitRequest();
+}
+
+cancelSubmitConfirmation(): void {
+  this.showSubmitConfirmation.set(false);
 }
 
 

@@ -9,6 +9,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface UnpaidItem {
   id: number;
@@ -33,6 +34,7 @@ interface UnpaidItem {
     SelectField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './unpaid.html',
   styleUrl: './unpaid.css',
@@ -245,6 +247,21 @@ export class Unpaid {
     resteDu: item.resteDu,
   }))
 );
+
+readonly showReminderConfirmation = signal(false);
+
+openReminderConfirmation(): void {
+  this.showReminderConfirmation.set(true);
+}
+
+confirmLaunchReminder(): void {
+  this.showReminderConfirmation.set(false);
+  this.launchReminder();
+}
+
+cancelReminderConfirmation(): void {
+  this.showReminderConfirmation.set(false);
+}
 
   // ========================================
   // ACTIONS

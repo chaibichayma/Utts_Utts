@@ -13,6 +13,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { AppCard } from '../../../../shared/components/app-card/app-card';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FinancingDossier {
   reference: string;
@@ -49,6 +50,7 @@ interface AttachedGuarantor {
     FormField,
     AppCard,
     SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './financing-guarantors.html',
   styleUrl: './financing-guarantors.css',
@@ -141,6 +143,28 @@ export class FinancingGuarantors {
       dossier => dossier.reference === this.selectedDossier()
     )
   );
+
+  // CONFIRMATION DE RATTACHEMENT
+readonly showAttachConfirmation = signal(false);
+
+readonly selectedGuarantorDetails = computed(() =>
+  this.availableGuarantors().find(
+    item => item.cin === this.selectedGuarantor()
+  )
+);
+
+openAttachConfirmation(): void {
+  this.showAttachConfirmation.set(true);
+}
+
+confirmAttachGuarantor(): void {
+  this.showAttachConfirmation.set(false);
+  this.attachGuarantor();
+}
+
+cancelAttachConfirmation(): void {
+  this.showAttachConfirmation.set(false);
+}
 
   // Colonnes du tableau
   readonly columns: TableColumn[] = [

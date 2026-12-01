@@ -73,11 +73,26 @@
     />
 
     <app-button
-      label="Exporter l'historique"
-      variant="primary"
-      size="md"
-      (clicked)="exportHistory()"
-    />
+  label="Exporter l'historique"
+  variant="primary"
+  size="md"
+  (clicked)="openExportConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showExportConfirmation()"
+  title="Confirmer l'exportation"
+  message="Voulez-vous vraiment exporter l'historique des changements de statut de ce dossier au format CSV ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Statut actuel : ' + currentStatus()"
+  [itemMeta]="'Nombre de changements : ' + historyRows().length"
+  confirmLabel="Exporter"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmExportHistory()"
+  (cancelled)="cancelExportConfirmation()"
+>
+</app-confirmation-dialog>
 </main>

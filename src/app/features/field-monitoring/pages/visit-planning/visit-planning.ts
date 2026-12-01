@@ -9,6 +9,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { FormField } from '../../../../shared/components/form-field/form-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface VisitDossier {
   id: number;
@@ -38,6 +39,7 @@ interface PlannedVisit {
     DataTable,
     SelectField,
     FormField,
+    ConfirmationDialog,
   ],
   templateUrl: './visit-planning.html',
   styleUrl: './visit-planning.css',
@@ -141,6 +143,21 @@ export class VisitPlanning {
 
 updateDateValue(value: string): void {
   this.plannedDate.set(value);
+}
+
+readonly showPlanConfirmation = signal(false);
+
+openPlanConfirmation(): void {
+  this.showPlanConfirmation.set(true);
+}
+
+confirmPlanVisit(): void {
+  this.showPlanConfirmation.set(false);
+  this.planVisit();
+}
+
+cancelPlanConfirmation(): void {
+  this.showPlanConfirmation.set(false);
 }
 
 updateStatusValue(value: string): void {

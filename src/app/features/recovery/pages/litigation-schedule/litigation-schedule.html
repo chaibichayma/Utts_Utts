@@ -114,12 +114,30 @@
     />
 
     <app-button
-      label="Ajouter l'échéance"
-      variant="primary"
-      size="md"
-      (clicked)="addInstallment()"
-    />
+  label="Ajouter l'échéance"
+  variant="primary"
+  size="md"
+  (clicked)="openAddConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showAddConfirmation()"
+  title="Confirmer l'ajout"
+  message="Voulez-vous vraiment ajouter cette échéance à l'échéancier du contentieux ?"
+  [itemTitle]="'Échéance N° ' + numero().padStart(2, '0')"
+  [itemName]="selectedLitigation()"
+  [itemMeta]="'Date : ' + dateEcheance() +
+    ' · Montant dû : ' + montantDu() + ' DT' +
+    ' · Frais d’huissier : ' + fraisHuissier() + ' DT' +
+    ' · Montant payé : ' + montantPaye() + ' DT'"
+  confirmLabel="Ajouter"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmAddInstallment()"
+  (cancelled)="cancelAddConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

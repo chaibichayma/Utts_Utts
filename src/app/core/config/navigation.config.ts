@@ -7,12 +7,20 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   icon: 'chart-pie',
   children: [
     {
-      label: 'Indicateurs globaux',
+      label: 'Vue globale',
       route: '/dashboard'
     },
     {
-      label: 'Indicateurs par gouvernorat',
+      label: 'Vue régionale',
       route: '/dashboard/governorates'
+    },
+    {
+      label: 'Indicateurs globaux',
+      route: '/dashboard/indicators'
+    },
+    {
+      label: 'Indicateurs par gouvernorat',
+      route: '/dashboard/governorates-details'
     },
     {
       label: 'Alertes et relances',
@@ -103,6 +111,10 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
       label: 'Liste et recherche des dossiers',
       icon: 'search',
       route: '/financing/applicants'
+    },
+    {
+      label: 'Recherche par CIN',
+      route: '/financing/applicants/cin-search'
     },
     {
       label: 'Garants du dossier',
@@ -334,6 +346,10 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     {
       label: 'Paramètres système',
       route: '/administration/settings',
+    },
+    {
+      label: 'Journal d’audit',
+      route: '/administration/audit-log',
     },
   ],
 },

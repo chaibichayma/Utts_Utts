@@ -12,6 +12,7 @@ import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ReturnedDossier {
   reference: string;
@@ -33,6 +34,7 @@ interface ReturnedDossier {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './return-study.html',
   styleUrl: './return-study.css',
@@ -109,6 +111,21 @@ export class ReturnStudy {
       status: 'Retourné',
     },
   ]);
+
+  readonly showReturnConfirmation = signal(false);
+
+openReturnConfirmation(): void {
+  this.showReturnConfirmation.set(true);
+}
+
+confirmReturnDossier(): void {
+  this.showReturnConfirmation.set(false);
+  this.returnDossier();
+}
+
+cancelReturnConfirmation(): void {
+  this.showReturnConfirmation.set(false);
+}
 
   // MODIFICATION DU DOSSIER
   onDossierChange(value: string): void {

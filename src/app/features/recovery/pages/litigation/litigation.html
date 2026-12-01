@@ -135,12 +135,29 @@
     />
 
     <app-button
-      label="Enregistrer le contentieux"
-      variant="primary"
-      size="md"
-      (clicked)="saveLitigation()"
-    />
+  label="Enregistrer le contentieux"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce contentieux ?"
+  [itemTitle]="selectedDossier().split(' · ')[0]"
+  [itemName]="selectedDossier().split(' · ')[1] ?? ''"
+  [itemMeta]="'Montant total : ' + montantTotal().toLocaleString('fr-FR') +
+    ' DT · Date : ' + datePassage() +
+    ' · Mode : ' + selectedModePaiement()"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveLitigation()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

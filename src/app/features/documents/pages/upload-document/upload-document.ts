@@ -11,6 +11,7 @@ import { FormSection } from '../../../../shared/components/form-section/form-sec
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { ReadonlyField } from '../../../../shared/components/readonly-field/readonly-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface DocumentRecord {
   id: number;
@@ -33,6 +34,7 @@ interface DocumentRecord {
     FormField,
     SelectField,
     ReadonlyField,
+    ConfirmationDialog,
   ],
   templateUrl: './upload-document.html',
   styleUrl: './upload-document.css',
@@ -205,6 +207,25 @@ updateDocumentTypeValue(value: string): void {
 
     return 'Dossier';
   }
+
+  // ========================================
+// CONFIRMATION DÉPÔT DU DOCUMENT
+// ========================================
+
+readonly showDepositConfirmation = signal(false);
+
+openDepositConfirmation(): void {
+  this.showDepositConfirmation.set(true);
+}
+
+confirmDepositDocument(): void {
+  this.showDepositConfirmation.set(false);
+  this.depositDocument();
+}
+
+cancelDepositConfirmation(): void {
+  this.showDepositConfirmation.set(false);
+}
 
   depositDocument(): void {
     if (!this.selectedFile()) {

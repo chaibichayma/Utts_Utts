@@ -10,6 +10,7 @@ import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface PermissionAction {
   code: string;
@@ -36,7 +37,8 @@ interface ProfilePermissions {
     DataTable,
     FormField,
     SelectField,
-    SummaryHeader
+    SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './permissions.html',
   styleUrl: './permissions.css'
@@ -172,6 +174,25 @@ export class Permissions {
   updateActionCode(value: string): void {
     this.actionCode.set(value);
   }
+
+  // =====================================
+// CONFIRMATION ATTRIBUTION DU DROIT
+// =====================================
+
+readonly showGrantConfirmation = signal(false);
+
+openGrantConfirmation(): void {
+  this.showGrantConfirmation.set(true);
+}
+
+confirmGrantRight(): void {
+  this.showGrantConfirmation.set(false);
+  this.grantRight();
+}
+
+cancelGrantConfirmation(): void {
+  this.showGrantConfirmation.set(false);
+}
 
   updateActionDescription(value: string): void {
     this.actionDescription.set(value);

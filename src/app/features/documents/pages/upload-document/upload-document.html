@@ -119,12 +119,33 @@
     />
 
     <app-button
-      label="Déposer le document"
-      variant="primary"
-      size="md"
-      (clicked)="depositDocument()"
-    />
+  label="Déposer le document"
+  variant="primary"
+  size="md"
+  (clicked)="openDepositConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showDepositConfirmation()"
+  title="Confirmer le dépôt"
+  message="Voulez-vous vraiment déposer ce document dans le dossier sélectionné ?"
+  [itemTitle]="fileName()"
+  [itemName]="selectedDossier()"
+  [itemMeta]="'Type : ' + selectedDocumentType() +
+    ' · Rattachement : ' +
+    (selectedLitigation() !== 'Aucun'
+      ? selectedLitigation()
+      : selectedDocumentType() === 'PV de visite'
+        ? 'Visite du ' + selectedVisit()
+        : 'Dossier')"
+  confirmLabel="Déposer le document"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmDepositDocument()"
+  (cancelled)="cancelDepositConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

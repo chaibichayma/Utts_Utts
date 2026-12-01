@@ -116,25 +116,43 @@ export const routes: Routes = [
       // TABLEAU DE BORD
       // =====================================
 
-      // Indicateurs par gouvernorat
-      {
-        path: 'dashboard/governorates',
-        loadComponent: () =>
-          import('./features/dashboard/pages/dashboard/dashboard')
-            .then(m => m.Dashboard),
-        data: { dashboardMode: 'governorate' },
-        title: 'Indicateurs par gouvernorat | UTSS',
-      },
+     // Vue régionale : inchangée
+  {
+    path: 'dashboard/governorates',
+    loadComponent: () =>
+      import('./features/dashboard/pages/dashboard/dashboard')
+        .then(m => m.Dashboard),
+    data: { dashboardMode: 'governorate' },
+    title: 'Vue régionale | UTSS',
+  },
 
-      // Indicateurs globaux
-      {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/pages/dashboard/dashboard')
-            .then(m => m.Dashboard),
-        data: { dashboardMode: 'global' },
-        title: 'Tableau de bord | UTSS',
-      },
+  // Indicateurs globaux : inchangée
+  {
+    path: 'dashboard/indicators',
+    loadComponent: () =>
+      import('./features/dashboard/pages/dashboard/global-indicators/global-indicators')
+        .then(m => m.GlobalIndicators),
+    title: 'Indicateurs globaux | UTSS',
+  },
+
+  // Indicateurs par gouvernorat : nouvelle route
+  {
+    path: 'dashboard/governorates-details',
+    loadComponent: () =>
+      import('./features/dashboard/pages/regional/regional')
+        .then(m => m.Regional),
+    title: 'Indicateurs par gouvernorat | UTSS',
+  },
+
+  // Vue globale : inchangée
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./features/dashboard/pages/dashboard/dashboard')
+        .then(m => m.Dashboard),
+    data: { dashboardMode: 'global' },
+    title: 'Tableau de bord | UTSS',
+  },
 
       // =====================================
       // FINANCEMENT
@@ -606,6 +624,47 @@ export const routes: Routes = [
       .then(m => m.Localities)
 },
 
+{
+  path: 'administration/project-catalogs',
+  loadComponent: () =>
+    import('./features/administration/pages/project-catalogs/project-catalogs')
+      .then(m => m.ProjectCatalogs)
+},
+
+{
+  path: 'administration/financing-catalogs',
+  loadComponent: () =>
+    import('./features/administration/pages/financing-catalogs/financing-catalogs')
+      .then(m => m.FinancingCatalogs)
+},
+
+{
+  path: 'administration/settings',
+  loadComponent: () =>
+    import('./features/administration/pages/settings/settings')
+      .then(m => m.Settings)
+},
+
+{
+  path: 'administration/audit-log',
+  loadComponent: () =>
+    import('./features/administration/pages/audit-log/audit-log')
+      .then(m => m.AuditLog)
+},
+
+{
+  path: 'documents/list',
+  loadComponent: () =>
+    import('./features/documents/pages/list/documents-list')
+      .then(m => m.DocumentsList)
+},
+
+{
+  path: 'financing/applicants/cin-search',
+  loadComponent: () =>
+    import('./features/financing/pages/search-cin/search-cin')
+      .then(m => m.SearchCin)
+},
 
 
 

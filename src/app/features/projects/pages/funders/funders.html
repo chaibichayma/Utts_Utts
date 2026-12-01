@@ -85,12 +85,27 @@
     />
 
     <app-button
-      label="Enregistrer le bailleur"
-      variant="primary"
-      size="md"
-      (clicked)="saveFunder()"
-    />
+  label="Enregistrer le bailleur"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce bailleur de fonds ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="labelAr() ? 'Libellé arabe : ' + labelAr() : 'Libellé arabe non renseigné'"
+  confirmLabel="Enregistrer le bailleur"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveFunder()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

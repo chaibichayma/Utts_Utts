@@ -116,12 +116,26 @@
     />
 
     <app-button
-      label="Créer la campagne"
-      variant="primary"
-      size="md"
-      (clicked)="createCampaign()"
-    />
+  label="Créer la campagne"
+  variant="primary"
+  size="md"
+  (clicked)="openCreateConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showCreateConfirmation()"
+  title="Confirmer la création"
+  message="Voulez-vous vraiment créer cette campagne ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="'Période : ' + startDate() + ' au ' + endDate()"
+  confirmLabel="Créer la campagne"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmCreateCampaign()"
+  (cancelled)="cancelCreateConfirmation()"
+/>
 
 </main>

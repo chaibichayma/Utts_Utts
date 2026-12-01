@@ -1,0 +1,72 @@
+
+<app-page-header
+  title="Paramètres système"
+  description="Paramètres de configuration (clé et valeur)."
+/>
+
+<!-- FORMULAIRE PARAMÈTRE -->
+<app-card>
+  <app-summary-header
+    title="Paramètre"
+    description="L'identifiant est unique ; la valeur peut être un texte long."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Identifiant"
+      [value]="form().identifier"
+      placeholder="Ex : notification.rappel.jours"
+      (valueChange)="updateField('identifier', $event)"
+    />
+
+    <app-form-field
+      label="Valeur"
+      [value]="form().value"
+      placeholder="Saisir une valeur"
+      (valueChange)="updateField('value', $event)"
+    />
+
+    <div class="full-width">
+      <app-form-field
+        label="Description"
+        [value]="form().description"
+        placeholder="Description du paramètre"
+        (valueChange)="updateField('description', $event)"
+      />
+    </div>
+
+  </div>
+</app-card>
+
+<!-- TABLEAU DES PARAMÈTRES -->
+<app-card>
+  <app-summary-header
+    title="Paramètres existants"
+    [description]="settings().length + ' paramètres.'"
+  />
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="settings()"
+    [enableSorting]="false"
+    emptyMessage="Aucun paramètre enregistré."
+  />
+</app-card>
+
+<!-- ACTIONS -->
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+    label="Enregistrer le paramètre"
+    variant="primary"
+    (clicked)="save()"
+  />
+
+</div>

@@ -122,12 +122,27 @@
     />
 
     <app-button
-      label="Ajouter le champ"
-      variant="primary"
-      size="md"
-      (clicked)="addField()"
-    />
+  label="Ajouter le champ"
+  variant="primary"
+  size="md"
+  (clicked)="openAddConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showAddConfirmation()"
+  title="Confirmer l'ajout"
+  message="Voulez-vous vraiment ajouter ce champ à la campagne sélectionnée ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="'Campagne : ' + selectedCampaign() + ' · Type : ' + selectedType()"
+  confirmLabel="Ajouter le champ"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmAddField()"
+  (cancelled)="cancelAddConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

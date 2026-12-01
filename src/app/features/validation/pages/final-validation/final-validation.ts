@@ -10,6 +10,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { ReadonlyField } from '../../../../shared/components/readonly-field/readonly-field';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-final-validation',
@@ -19,6 +20,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
     InfoAlert,
     AppCard,
     SummaryHeader,
+    ConfirmationDialog,
     SelectField,
     FormField,
     ReadonlyField,
@@ -95,6 +97,21 @@ export class FinalValidation {
     this.commentAR.set(value);
   }
 
+  readonly showValidationConfirmation = signal(false);
+
+openValidationConfirmation(): void {
+  this.showValidationConfirmation.set(true);
+}
+
+confirmValidation(): void {
+  this.showValidationConfirmation.set(false);
+  this.validateDossier();
+}
+
+cancelValidationConfirmation(): void {
+  this.showValidationConfirmation.set(false);
+}
+
   // ANNULER
   cancel(): void {
     this.router.navigateByUrl('/validation');
@@ -102,29 +119,21 @@ export class FinalValidation {
 
   // VALIDER
   validateDossier(): void {
-    if (
-      !this.approvedAmount().trim() ||
-      !this.validationDate() ||
-      !this.commentFR().trim() ||
-      !this.commentAR().trim()
-    ) {
-      alert('Veuillez compléter tous les champs obligatoires.');
-      return;
-    }
-
-    if (Number(this.approvedAmount().replace(/\s/g, '')) <= 0) {
-      alert('Le montant approuvé doit être supérieur à zéro.');
-      return;
-    }
-
-    const confirmed = confirm(
-      `Confirmer la validation finale du dossier ${this.selectedDossier()} ?`
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
-    alert('Le dossier a été validé avec succès.');
+  if (
+    !this.approvedAmount().trim() ||
+    !this.validationDate() ||
+    !this.commentFR().trim() ||
+    !this.commentAR().trim()
+  ) {
+    alert('Veuillez compléter tous les champs obligatoires.');
+    return;
   }
+
+  if (Number(this.approvedAmount().replace(/\s/g, '')) <= 0) {
+    alert('Le montant approuvé doit être supérieur à zéro.');
+    return;
+  }
+
+  alert('Le dossier a été validé avec succès.');
+}
 }

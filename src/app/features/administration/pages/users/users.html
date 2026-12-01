@@ -132,12 +132,29 @@
     />
 
     <app-button
-      label="Créer le compte"
-      variant="primary"
-      size="md"
-      (clicked)="createUser()"
-    />
+  label="Créer le compte"
+  variant="primary"
+  size="md"
+  (clicked)="openCreateConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showCreateConfirmation()"
+  title="Confirmer la création du compte"
+  message="Voulez-vous vraiment créer ce compte utilisateur ?"
+  [itemTitle]="firstName() + ' ' + lastName()"
+  [itemName]="login()"
+  [itemMeta]="'Profil : ' + selectedProfile() +
+    ' · Gouvernorat : ' + selectedGovernorate() +
+    ' · Statut : ' + (isActive() ? 'Actif' : 'Inactif')"
+  confirmLabel="Créer le compte"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmCreateUser()"
+  (cancelled)="cancelCreateConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

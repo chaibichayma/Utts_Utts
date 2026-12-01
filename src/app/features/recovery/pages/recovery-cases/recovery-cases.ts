@@ -6,6 +6,7 @@ import { SummaryHeader } from '../../../../shared/components/summary-header/summ
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface RecoveryCase {
   reference: string;
@@ -34,7 +35,8 @@ interface HistoryAction {
     SummaryHeader,
     SelectField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './recovery-cases.html',
   styleUrl: './recovery-cases.css'
@@ -179,6 +181,25 @@ export class RecoveryCases {
   openDossier(): void {
     alert(`Dossier sélectionné : ${this.selectedCase()}`);
   }
+  
+  // ========================================
+// CONFIRMATION OUVERTURE DU DOSSIER
+// ========================================
+
+readonly showOpenConfirmation = signal(false);
+
+openOpenConfirmation(): void {
+  this.showOpenConfirmation.set(true);
+}
+
+confirmOpenDossier(): void {
+  this.showOpenConfirmation.set(false);
+  this.openDossier();
+}
+
+cancelOpenConfirmation(): void {
+  this.showOpenConfirmation.set(false);
+}
 
   cancel(): void {
     this.selectedGovernorate.set('Sfax');

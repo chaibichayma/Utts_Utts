@@ -77,12 +77,27 @@
     />
 
     <app-button
-      label="Enregistrer le budget"
-      variant="primary"
-      size="md"
-      (clicked)="saveBudget()"
-    />
+  label="Enregistrer le budget"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce budget pour la campagne sélectionnée ?"
+  [itemTitle]="selectedFundingLine()"
+  [itemName]="selectedCampaign()"
+  [itemMeta]="'Montant global : ' + formattedAmount + ' DT'"
+  confirmLabel="Enregistrer le budget"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveBudget()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

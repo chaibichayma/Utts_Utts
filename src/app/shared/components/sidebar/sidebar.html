@@ -1,15 +1,35 @@
+
+<!-- Bouton hamburger : visible sur mobile -->
+<button
+  type="button"
+  class="mobile-menu-button"
+  (click)="toggleMobileSidebar()"
+  [attr.aria-label]="mobileOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+  [attr.aria-expanded]="mobileOpen()"
+>
+  {{ mobileOpen() ? '✕' : '☰' }}
+</button>
+
+<!-- Fond sombre sur mobile -->
+@if (mobileOpen()) {
+  <div
+    class="sidebar-overlay"
+    (click)="closeMobileSidebar()"
+  ></div>
+}
+
 <aside
   class="sidebar"
   [class.sidebar-collapsed]="collapsed()"
+  [class.sidebar-mobile-open]="mobileOpen()"
 >
-
   <div class="sidebar-brand">
 
     <img
-  src="/assets/logo_application.jpeg"
-  alt="Logo UTSS"
-  class="brand-logo"
-/>
+      src="/assets/logo_application.jpeg"
+      alt="Logo UTSS"
+      class="brand-logo"
+    />
 
     @if (!collapsed()) {
       <p class="brand-name">
@@ -19,15 +39,17 @@
 
   </div>
 
-  <nav class="sidebar-navigation" aria-label="Navigation principale">
-
+  <nav
+    class="sidebar-navigation"
+    aria-label="Navigation principale"
+    (click)="closeMobileSidebar()"
+  >
     @for (item of navigationItems; track item.label) {
       <app-sidebar-item
         [item]="item"
         [collapsed]="collapsed()"
       />
     }
-
   </nav>
 
   <div class="sidebar-bottom">
@@ -48,5 +70,4 @@
     </button>
 
   </div>
-
 </aside>

@@ -10,6 +10,7 @@ import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FundingLineRecord {
   id: number;
@@ -29,7 +30,8 @@ interface FundingLineRecord {
     DataTable,
     SelectField,
     FormField,
-    SummaryHeader
+    SummaryHeader,
+    ConfirmationDialog
   ],
   templateUrl: './funding-lines.html',
   styleUrl: './funding-lines.css'
@@ -164,6 +166,22 @@ export class FundingLines {
     this.labelFr.set('');
     this.labelAr.set('');
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveFundingLine(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveFundingLine();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // =====================================
   // ANNULER

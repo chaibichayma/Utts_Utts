@@ -86,12 +86,27 @@
     />
 
     <app-button
-      label="Lancer une relance"
-      variant="primary"
-      size="md"
-      (clicked)="launchReminder()"
-    />
+  label="Lancer une relance"
+  variant="primary"
+  size="md"
+  (clicked)="openReminderConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showReminderConfirmation()"
+  title="Confirmer le lancement des relances"
+  message="Voulez-vous vraiment lancer les relances pour les impayés correspondant aux filtres sélectionnés ?"
+  itemTitle="Relance des impayés"
+  [itemName]="'Campagne : ' + selectedCampaign()"
+  [itemMeta]="'Type : ' + selectedType() + ' · Statut : ' + selectedStatus() + ' · Nombre d’impayés : ' + unpaidCount() + ' · Total restant dû : ' + totalRemaining().toLocaleString('fr-FR') + ' DT'"
+  confirmLabel="Lancer les relances"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmLaunchReminder()"
+  (cancelled)="cancelReminderConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

@@ -14,6 +14,7 @@ import { ReadonlyField } from '../../../../shared/components/readonly-field/read
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { AppCard } from '../../../../shared/components/app-card/app-card';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FinancingDossier {
   reference: string;
@@ -44,6 +45,7 @@ interface FinancingLine {
     FormField,
     AppCard,
     SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './financing-distribution.html',
   styleUrl: './financing-distribution.css',
@@ -157,6 +159,22 @@ export class FinancingDistribution {
 
   onLineChange(value: string): void {
   this.selectedLine.set(value);
+}
+
+// CONFIRMATION D'AJOUT
+readonly showAddConfirmation = signal(false);
+
+openAddConfirmation(): void {
+  this.showAddConfirmation.set(true);
+}
+
+confirmAddLine(): void {
+  this.showAddConfirmation.set(false);
+  this.addLine();
+}
+
+cancelAddConfirmation(): void {
+  this.showAddConfirmation.set(false);
 }
 
 

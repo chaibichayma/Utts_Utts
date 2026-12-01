@@ -63,9 +63,24 @@
   />
 
   <app-button
-    label="Enregistrer"
-    variant="primary"
-    (clicked)="save()"
-  />
+  label="Enregistrer"
+  variant="primary"
+  (clicked)="openSaveConfirmation()"
+/>
 
 </div>
+
+<app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment ajouter cette délégation ?"
+  [itemTitle]="form().labelFr"
+  [itemName]="form().labelAr"
+  [itemMeta]="'Gouvernorat : ' + form().governorate"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSave()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>

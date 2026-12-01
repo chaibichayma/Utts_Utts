@@ -122,13 +122,28 @@
     />
 
     <app-button
-      label="Valider le dossier"
-      variant="primary"
-      size="md"
-      (clicked)="validateDossier()"
-    />
+  label="Valider le dossier"
+  variant="primary"
+  size="md"
+  (clicked)="openValidationConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showValidationConfirmation()"
+  title="Confirmer la validation finale"
+  message="Voulez-vous vraiment valider définitivement ce dossier ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Décision : ' + selectedDecision()"
+  [itemMeta]="'Montant approuvé : ' + approvedAmount() + ' DT · Date : ' + validationDate()"
+  confirmLabel="Valider le dossier"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmValidation()"
+  (cancelled)="cancelValidationConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

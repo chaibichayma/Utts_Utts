@@ -11,6 +11,7 @@ import { FormSection } from '../../../../shared/components/form-section/form-sec
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { ToggleField } from '../../../../shared/components/toggle-field/toggle-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface UserRecord {
   id: number;
@@ -33,6 +34,7 @@ interface UserRecord {
   FormField,
   SelectField,
   ToggleField,
+  ConfirmationDialog,
   ],
   templateUrl: './users.html',
   styleUrl: './users.css',
@@ -192,6 +194,25 @@ updatePhoneValue(value: string): void {
 
 updateGovernorateValue(value: string): void {
   this.selectedGovernorate.set(value);
+}
+
+// ========================================
+// CONFIRMATION CRÉATION DU COMPTE
+// ========================================
+
+readonly showCreateConfirmation = signal(false);
+
+openCreateConfirmation(): void {
+  this.showCreateConfirmation.set(true);
+}
+
+confirmCreateUser(): void {
+  this.showCreateConfirmation.set(false);
+  this.createUser();
+}
+
+cancelCreateConfirmation(): void {
+  this.showCreateConfirmation.set(false);
 }
 
 updateActiveValue(value: boolean): void {

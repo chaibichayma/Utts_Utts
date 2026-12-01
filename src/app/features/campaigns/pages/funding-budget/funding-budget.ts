@@ -8,6 +8,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface FundingBudgetRecord {
   ligneFinancement: string;
@@ -26,7 +27,8 @@ interface FundingBudgetRecord {
     SelectField,
     FormField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './funding-budget.html',
   styleUrl: './funding-budget.css'
@@ -117,6 +119,26 @@ export class FundingBudget {
       montantGlobal: budget.montantGlobal
     }))
   );
+
+  // CONFIRMATION D'ENREGISTREMENT
+showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveBudget(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveBudget();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
+
+get formattedAmount(): string {
+  return Number(this.globalAmount()).toLocaleString('fr-FR');
+}
 
   // ÉVÉNEMENTS
   onCampaignChange(value: string): void {

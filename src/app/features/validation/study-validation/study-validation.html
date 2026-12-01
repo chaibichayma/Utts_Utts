@@ -95,13 +95,28 @@
     />
 
     <app-button
-      label="Enregistrer la décision"
-      variant="primary"
-      size="md"
-      (clicked)="saveDecision()"
-    />
+  label="Enregistrer la décision"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer la décision"
+  message="Voulez-vous vraiment enregistrer cette décision pour le dossier sélectionné ?"
+  [itemTitle]="selectedDossier()"
+  [itemName]="'Décision : ' + selectedDecision()"
+  [itemMeta]="'Montant proposé : ' + proposedAmount()"
+  confirmLabel="Enregistrer la décision"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveDecision()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

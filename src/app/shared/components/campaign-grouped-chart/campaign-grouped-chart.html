@@ -1,0 +1,127 @@
+<div class="campaign-chart">
+
+  <!-- LÉGENDE -->
+  <div class="chart-legend">
+
+    <span
+      class="legend-color requested"
+      [style.background]="requestedColor()"
+    ></span>
+
+    <span
+      class="legend-color approved"
+      [style.background]="approvedColor()"
+    ></span>
+
+    <span
+      class="legend-color reimbursed"
+      [style.background]="reimbursedColor()"
+    ></span>
+
+  </div>
+
+  <!-- GRAPHIQUE -->
+  <div class="chart-content">
+
+    @for (campaign of campaigns(); track campaign.label) {
+
+      <div class="campaign-group">
+
+        <div class="campaign-bars">
+
+          <!-- DEMANDÉS -->
+          <div class="bar-column">
+
+            <strong class="bar-value">
+              {{ campaign.requested }}
+            </strong>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.height.%]="getBarHeight(campaign.requested)"
+                [style.background]="requestedColor()"
+              ></div>
+            </div>
+
+          </div>
+
+          <!-- APPROUVÉS -->
+          <div class="bar-column">
+
+            <strong class="bar-value">
+              {{ campaign.approved }}
+            </strong>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.height.%]="getBarHeight(campaign.approved)"
+                [style.background]="approvedColor()"
+              ></div>
+            </div>
+
+          </div>
+
+          <!-- REMBOURSÉS -->
+          <div class="bar-column">
+
+            <strong class="bar-value">
+              {{ campaign.reimbursed }}
+            </strong>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.height.%]="getBarHeight(campaign.reimbursed)"
+                [style.background]="reimbursedColor()"
+              ></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- NOM DE LA CAMPAGNE -->
+        <span class="campaign-label">
+          {{ campaign.label }}
+        </span>
+
+      </div>
+
+    }
+
+    @if (campaigns().length === 0) {
+      <p class="empty-message">
+        Aucune donnée disponible.
+      </p>
+    }
+
+  </div>
+
+  <!-- RÉCAPITULATIF FINANCIER -->
+  <div class="financial-summary">
+
+    <div class="financial-summary-row">
+      <span>Demandés</span>
+      <strong>{{ requestedTotal() }}</strong>
+    </div>
+
+    <div class="financial-summary-row">
+      <span>Approuvés</span>
+      <strong>{{ approvedTotal() }}</strong>
+    </div>
+
+    <div class="financial-summary-row">
+      <span>Remboursés</span>
+      <strong>{{ reimbursedTotal() }}</strong>
+    </div>
+
+  </div>
+
+  <!-- NOTE EXPLICATIVE -->
+  <app-info-note
+    [message]="infoMessage()"
+  />
+
+</div>

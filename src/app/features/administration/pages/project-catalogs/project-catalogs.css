@@ -1,0 +1,68 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 14px;
+  color: #263b32;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Formulaires */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid app-form-field,
+.form-grid app-select-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tableau */
+app-data-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+/* Boutons */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  padding-bottom: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :host {
+    gap: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+}

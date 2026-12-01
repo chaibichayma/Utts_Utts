@@ -231,13 +231,28 @@
     />
 
     <app-button
-      label="Enregistrer les modifications"
-      variant="primary"
-      size="md"
-      (clicked)="save()"
-    />
+  label="Enregistrer les modifications"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer les modifications"
+  message="Voulez-vous vraiment enregistrer les modifications apportées à cette fiche garant ?"
+  [itemTitle]="guarantorName()"
+  [itemName]="'CIN : ' + form().cin"
+  [itemMeta]="'Téléphone : ' + (form().phone || 'Non renseigné') + ' · Gouvernorat : ' + form().governorate"
+  confirmLabel="Enregistrer les modifications"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSave()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

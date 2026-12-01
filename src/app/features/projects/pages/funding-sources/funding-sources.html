@@ -150,12 +150,26 @@
     />
 
     <app-button
-      label="Enregistrer la source"
-      variant="primary"
-      size="md"
-      (clicked)="saveSource()"
-    />
+  label="Enregistrer la source"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer cette source de financement ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="'Type : ' + type() + ' · Origine : ' + origin()"
+  confirmLabel="Enregistrer la source"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveSource()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

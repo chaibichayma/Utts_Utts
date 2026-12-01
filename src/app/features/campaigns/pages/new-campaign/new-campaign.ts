@@ -7,6 +7,7 @@ import { SummaryHeader } from '../../../../shared/components/summary-header/summ
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-new-campaign',
@@ -17,7 +18,8 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
     SummaryHeader,
     SelectField,
     FormField,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './new-campaign.html',
   styleUrl: './new-campaign.css'
@@ -80,6 +82,22 @@ export class NewCampaign {
   onCodeChange(value: string): void {
     this.code.set(value);
   }
+
+  // CONFIRMATION DE CRÉATION
+showCreateConfirmation = signal(false);
+
+openCreateConfirmation(): void {
+  this.showCreateConfirmation.set(true);
+}
+
+confirmCreateCampaign(): void {
+  this.showCreateConfirmation.set(false);
+  this.createCampaign();
+}
+
+cancelCreateConfirmation(): void {
+  this.showCreateConfirmation.set(false);
+}
 
   onStatusChange(value: string): void {
     this.selectedStatus.set(value);

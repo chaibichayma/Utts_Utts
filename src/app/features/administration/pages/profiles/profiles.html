@@ -64,12 +64,27 @@
     />
 
     <app-button
-      label="Enregistrer le profil"
-      variant="primary"
-      size="md"
-      (clicked)="saveProfile()"
-    />
+  label="Enregistrer le profil"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce nouveau profil ?"
+  [itemTitle]="label()"
+  [itemName]="'Nombre de profils actuels : ' + profileCount()"
+  itemMeta="Droits attribués : Aucun droit attribué"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveProfile()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

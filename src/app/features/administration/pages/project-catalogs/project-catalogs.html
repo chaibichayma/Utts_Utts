@@ -1,0 +1,144 @@
+
+<app-page-header
+  title="Nomenclatures du projet"
+  description="Secteurs d'activité, spécialités, axes d'intervention."
+/>
+
+<!-- SECTEUR D'ACTIVITÉ -->
+<app-card>
+  <app-summary-header
+    title="Secteur d'activité"
+    description="Libellé en français et en arabe."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="sectorForm().labelFr"
+      placeholder="Nom du secteur en français"
+      (valueChange)="updateSectorField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="sectorForm().labelAr"
+      placeholder="اسم القطاع بالعربية"
+      direction="rtl"
+      (valueChange)="updateSectorField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- SPÉCIALITÉ -->
+<app-card>
+  <app-summary-header
+    title="Spécialité"
+    description="Rattachée à un secteur d'activité."
+  />
+
+  <div class="form-grid">
+
+    <div class="full-width">
+      <app-select-field
+        label="Secteur d'activité"
+        [value]="specialtyForm().sector"
+        [options]="sectorOptions()"
+        placeholder="Sélectionner un secteur"
+        (valueChange)="updateSpecialtySector($event)"
+      />
+    </div>
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="specialtyForm().labelFr"
+      placeholder="Nom de la spécialité en français"
+      (valueChange)="updateSpecialtyField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="specialtyForm().labelAr"
+      placeholder="اسم التخصص بالعربية"
+      direction="rtl"
+      (valueChange)="updateSpecialtyField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- AXE D'INTERVENTION -->
+<app-card>
+  <app-summary-header
+    title="Axe d'intervention"
+    description="Libellé en français et en arabe."
+  />
+
+  <div class="form-grid">
+
+    <app-form-field
+      label="Libellé - FR"
+      [value]="axisForm().labelFr"
+      placeholder="Nom de l'axe en français"
+      (valueChange)="updateAxisField('labelFr', $event)"
+    />
+
+    <app-form-field
+      label="Libellé - AR"
+      [value]="axisForm().labelAr"
+      placeholder="اسم محور التدخل"
+      direction="rtl"
+      (valueChange)="updateAxisField('labelAr', $event)"
+    />
+
+  </div>
+</app-card>
+
+<!-- TABLEAU DES SPÉCIALITÉS -->
+<app-card>
+  <app-summary-header
+    [title]="'Spécialités du secteur ' + specialtyForm().sector"
+    [description]="filteredSpecialties().length + ' spécialités.'"
+  />
+
+  <app-data-table
+    [columns]="specialtyColumns"
+    [rows]="filteredSpecialties()"
+    [enableSorting]="false"
+    emptyMessage="Aucune spécialité enregistrée pour ce secteur."
+  />
+</app-card>
+
+<!-- ACTIONS -->
+<div class="form-actions">
+
+  <app-button
+    label="Annuler"
+    variant="outline"
+    (clicked)="cancel()"
+  />
+
+  <app-button
+  label="Enregistrer"
+  variant="primary"
+  (clicked)="openSaveConfirmation()"
+/>
+
+</div>
+
+<app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer les éléments renseignés dans les catalogues ?"
+  itemTitle="Mise à jour des catalogues"
+  [itemName]="'Secteur : ' + (sectorForm().labelFr || 'Non renseigné')"
+  [itemMeta]="'Spécialité : ' + (specialtyForm().labelFr || 'Non renseignée') +
+    ' · Axe : ' + (axisForm().labelFr || 'Non renseigné')"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSave()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>

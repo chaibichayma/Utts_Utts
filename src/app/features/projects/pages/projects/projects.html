@@ -113,12 +113,27 @@
     />
 
     <app-button
-      label="Enregistrer le projet"
-      variant="primary"
-      size="md"
-      (clicked)="saveProject()"
-    />
+  label="Enregistrer le projet"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer ce projet ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="'Source : ' + selectedSource() + ' · Période : ' + startDate() + ' au ' + endDate()"
+  confirmLabel="Enregistrer le projet"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveProject()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

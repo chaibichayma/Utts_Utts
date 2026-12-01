@@ -9,6 +9,7 @@ import { DataTable } from '../../../../../shared/components/data-table/data-tabl
 import { AppButton } from '../../../../../shared/components/app-button/app-button';
 
 import { TableColumn } from '../../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface Governorate {
   code: string;
@@ -25,7 +26,8 @@ interface Governorate {
     AppCard,
     FormField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './governorates.html',
   styleUrl: './governorates.css'
@@ -94,6 +96,25 @@ export class Governorates {
 
     this.cancel();
   }
+
+  // =====================================
+// CONFIRMATION ENREGISTREMENT
+// =====================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSave(): void {
+  this.showSaveConfirmation.set(false);
+  this.save();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // Réinitialiser le formulaire
   cancel(): void {

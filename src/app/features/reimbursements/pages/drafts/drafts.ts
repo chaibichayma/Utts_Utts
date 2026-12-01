@@ -10,6 +10,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface Installment {
   id: number;
@@ -30,6 +31,7 @@ interface Installment {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './drafts.html',
   styleUrl: './drafts.css',
@@ -214,6 +216,21 @@ export class Drafts {
       String(Number(this.numero()) + 1).padStart(2, '0')
     );
   }
+
+  readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveInstallment(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveInstallment();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // ========================================
   // ANNULER

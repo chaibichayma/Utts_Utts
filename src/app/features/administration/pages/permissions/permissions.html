@@ -101,12 +101,28 @@
     />
 
     <app-button
-      label="Accorder le droit"
-      variant="primary"
-      size="md"
-      (clicked)="grantRight()"
-    />
+  label="Accorder le droit"
+  variant="primary"
+  size="md"
+  (clicked)="openGrantConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showGrantConfirmation()"
+  title="Confirmer l'attribution du droit"
+  message="Voulez-vous vraiment accorder ce droit au profil sélectionné ?"
+  [itemTitle]="selectedAction()"
+  [itemName]="selectedProfile()"
+  [itemMeta]="'Description : ' +
+    (actions().find(action => action.code === selectedAction())?.description ?? 'Action non sélectionnée')"
+  confirmLabel="Accorder le droit"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmGrantRight()"
+  (cancelled)="cancelGrantConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

@@ -7,6 +7,7 @@ import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { InfoAlert } from '../../../../shared/components/info-alert/info-alert';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
 import { ReadonlyField } from '../../../../shared/components/readonly-field/readonly-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ApprovedDossier {
   id: number;
@@ -26,6 +27,7 @@ interface ApprovedDossier {
     InfoAlert,
     SelectField,
     ReadonlyField,
+    ConfirmationDialog,
   ],
   templateUrl: './generate-convention.html',
   styleUrl: './generate-convention.css',
@@ -72,6 +74,21 @@ export class GenerateConvention {
   readonly beneficiary = computed(
     () => this.selectedDossier().beneficiary
   );
+
+  readonly showGenerateConfirmation = signal(false);
+
+openGenerateConfirmation(): void {
+  this.showGenerateConfirmation.set(true);
+}
+
+confirmGenerateConvention(): void {
+  this.showGenerateConfirmation.set(false);
+  this.generateConvention();
+}
+
+cancelGenerateConfirmation(): void {
+  this.showGenerateConfirmation.set(false);
+}
 
 
 

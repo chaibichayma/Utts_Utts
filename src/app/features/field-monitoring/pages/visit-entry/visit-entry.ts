@@ -9,6 +9,7 @@ import { ReadonlyField } from '../../../../shared/components/readonly-field/read
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-visit-entry',
@@ -21,6 +22,7 @@ import { SummaryHeader } from '../../../../shared/components/summary-header/summ
     FormField,
     AppButton,
     SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './visit-entry.html',
   styleUrl: './visit-entry.css',
@@ -133,6 +135,21 @@ export class VisitEntry {
   cancel(): void {
     this.router.navigateByUrl('/field-monitoring/planning');
   }
+
+  readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveVisit(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveVisit();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // ENREGISTRER
 

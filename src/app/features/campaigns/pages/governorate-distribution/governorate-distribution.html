@@ -94,12 +94,27 @@
     />
 
     <app-button
-      label="Enregistrer la ventilation"
-      variant="primary"
-      size="md"
-      (clicked)="saveDistribution()"
-    />
+  label="Enregistrer la ventilation"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer cette ventilation budgétaire ?"
+  [itemTitle]="selectedGovernorate()"
+  [itemName]="selectedCampaign()"
+  [itemMeta]="'Ligne de financement : ' + selectedFundingLine() + ' · Montant affecté : ' + formattedAmount + ' DT'"
+  confirmLabel="Enregistrer la ventilation"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveDistribution()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

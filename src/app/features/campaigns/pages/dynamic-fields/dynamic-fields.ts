@@ -9,6 +9,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { ToggleField } from '../../../../shared/components/toggle-field/toggle-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface DynamicField {
   ordre: number;
@@ -31,7 +32,8 @@ interface DynamicField {
     FormField,
     DataTable,
     AppButton,
-    ToggleField
+    ToggleField,
+    ConfirmationDialog,
   ],
   templateUrl: './dynamic-fields.html',
   styleUrl: './dynamic-fields.css'
@@ -134,6 +136,22 @@ export class DynamicFields {
       obligatoire: field.obligatoire
     }))
   );
+
+  // CONFIRMATION D'AJOUT
+showAddConfirmation = signal(false);
+
+openAddConfirmation(): void {
+  this.showAddConfirmation.set(true);
+}
+
+confirmAddField(): void {
+  this.showAddConfirmation.set(false);
+  this.addField();
+}
+
+cancelAddConfirmation(): void {
+  this.showAddConfirmation.set(false);
+}
 
   // ÉVÉNEMENTS
   onCampaignChange(value: string): void {

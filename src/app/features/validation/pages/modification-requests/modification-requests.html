@@ -89,12 +89,27 @@
     />
 
     <app-button
-      label="Enregistrer la décision"
-      variant="primary"
-      size="md"
-      (clicked)="saveDecision()"
-    />
+  label="Enregistrer la décision"
+  variant="primary"
+  size="md"
+  (clicked)="openDecisionConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showDecisionConfirmation()"
+  title="Confirmer la décision"
+  message="Voulez-vous vraiment enregistrer votre décision concernant cette demande de modification ?"
+  [itemTitle]="selectedRequest()?.dossier ?? ''"
+  [itemName]="selectedRequest()?.demandeur ?? ''"
+  [itemMeta]="'Champ : ' + (selectedRequest()?.champ ?? '') + ' · Décision : ' + selectedDecision()"
+  confirmLabel="Confirmer la décision"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveDecision()"
+  (cancelled)="cancelDecisionConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

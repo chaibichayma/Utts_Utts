@@ -13,11 +13,7 @@ export class StatusBadge {
   readonly statusClass = computed(() => {
     switch (this.status().toLowerCase().trim()) {
 
-      // Vert : statuts positifs
       case 'accordé':
-      case 'gouvernorat : sfax':
-      case 'ouverte':
-      case 'ouvert':
       case 'validé':
       case 'validée':
       case 'confirmé':
@@ -32,19 +28,18 @@ export class StatusBadge {
       case 'payée':
         return 'success';
 
-      // Orange : statuts en attente
-      case 'en attente':
       case 'en étude':
+        return 'info';
+
+      case 'en attente':
       case 'brouillon':
       case 'reportée':
       case 'à confirmer':
       case 'planifié':
       case 'en cours':
-      case 'recouvrement':
       case 'partielle':
         return 'warning';
 
-      // Rouge : statuts problématiques
       case 'refusé':
       case 'refusée':
       case 'rejeté':
@@ -56,10 +51,19 @@ export class StatusBadge {
       case 'en retard':
         return 'danger';
 
-      case 'sans effet':
-        return 'pink';
+      case 'retourné':
+      case 'retournée':
+        return 'returned';
 
-      // Gris/bleu : statuts clôturés ou inactifs
+      case 'recouvrement':
+        return 'recovery';
+
+      case 'saisi':
+        return 'submitted';
+
+      case 'suivi':
+        return 'followed';
+
       case 'clôturé':
       case 'clôturée':
       case 'inactive':
@@ -70,9 +74,8 @@ export class StatusBadge {
       case 'à venir':
         return 'neutral';
 
-
-      case 'suivi':
-        return 'followed';
+      case 'sans effet':
+        return 'pink';
 
       case 'envoyé':
         return 'sent';

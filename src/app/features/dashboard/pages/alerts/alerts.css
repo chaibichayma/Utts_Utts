@@ -107,3 +107,8 @@
     gap: 8px;
   }
 }
+
+.filters-grid app-select-field,
+.filters-grid app-form-field {
+  align-self: stretch;
+}

@@ -10,6 +10,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { TableColumn } from '../../../../core/models/financing.model';
 import { SummaryHeader } from '../../../../shared/components/summary-header/summary-header';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface ForeignDonation {
   id: number;
@@ -30,6 +31,7 @@ interface ForeignDonation {
     SelectField,
     FormField,
     SummaryHeader,
+    ConfirmationDialog,
   ],
   templateUrl: './foreign-donations.html',
   styleUrl: './foreign-donations.css',
@@ -114,6 +116,25 @@ export class ForeignDonations {
         this.selectedDossier().split(' · ')[0]
     )
   );
+
+  // ========================================
+// CONFIRMATION ENREGISTREMENT DU DON
+// ========================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveDonation(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveDonation();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   readonly totalDonations = computed(() =>
     this.dossierDonations().reduce(

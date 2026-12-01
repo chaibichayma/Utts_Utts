@@ -10,6 +10,7 @@ import { ReadonlyField } from '../../../../shared/components/readonly-field/read
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface LitigationRecord {
   dossier: string;
@@ -32,7 +33,8 @@ interface LitigationRecord {
     ReadonlyField,
     FormField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './litigation.html',
   styleUrl: './litigation.css'
@@ -167,6 +169,25 @@ export class Litigation {
   onStatutChange(value: string): void {
     this.selectedStatut.set(value);
   }
+  
+  // ========================================
+// CONFIRMATION ENREGISTREMENT CONTENTIEUX
+// ========================================
+
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveLitigation(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveLitigation();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   // ENREGISTRER
   saveLitigation(): void {

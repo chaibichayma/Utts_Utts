@@ -94,12 +94,27 @@
     />
 
     <app-button
-      label="Enregistrer la ligne"
-      variant="primary"
-      size="md"
-      (clicked)="saveFundingLine()"
-    />
+  label="Enregistrer la ligne"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer cette ligne de financement ?"
+  [itemTitle]="labelFr()"
+  [itemName]="code()"
+  [itemMeta]="'Type : ' + selectedType()"
+  confirmLabel="Enregistrer la ligne"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveFundingLine()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

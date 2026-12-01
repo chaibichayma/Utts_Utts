@@ -8,6 +8,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface LitigationInstallment {
   numero: string;
@@ -28,7 +29,8 @@ interface LitigationInstallment {
     SelectField,
     FormField,
     DataTable,
-    AppButton
+    AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './litigation-schedule.html',
   styleUrl: './litigation-schedule.css'
@@ -201,6 +203,25 @@ export class LitigationSchedule {
   onStatutChange(value: string): void {
     this.selectedStatut.set(value);
   }
+
+  // ========================================
+// CONFIRMATION AJOUT ÉCHÉANCE
+// ========================================
+
+readonly showAddConfirmation = signal(false);
+
+openAddConfirmation(): void {
+  this.showAddConfirmation.set(true);
+}
+
+confirmAddInstallment(): void {
+  this.showAddConfirmation.set(false);
+  this.addInstallment();
+}
+
+cancelAddConfirmation(): void {
+  this.showAddConfirmation.set(false);
+}
 
   // AJOUTER UNE ÉCHÉANCE
   addInstallment(): void {

@@ -102,14 +102,29 @@
       (clicked)="cancel()"
     />
 
-    <app-button
-      label="Ajouter le participant"
-      variant="primary"
-      size="md"
-      (clicked)="addParticipant()"
-    />
+   <app-button
+  label="Ajouter le participant"
+  variant="primary"
+  size="md"
+  (clicked)="openAddConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showAddConfirmation()"
+  title="Confirmer l'ajout du participant"
+  message="Voulez-vous vraiment ajouter ce participant à la liste de la visite ?"
+  [itemTitle]="selectedParticipant()"
+  [itemName]="'Visite : ' + selectedVisit()"
+  [itemMeta]="'Recommandation : ' + recommendationFR()"
+  confirmLabel="Ajouter le participant"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmAddParticipant()"
+  (cancelled)="cancelAddConfirmation()"
+>
+</app-confirmation-dialog>
 
 
 </main>

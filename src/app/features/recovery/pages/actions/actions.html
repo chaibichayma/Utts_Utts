@@ -136,12 +136,29 @@
     />
 
     <app-button
-      label="Enregistrer l'action"
-      variant="primary"
-      size="md"
-      (clicked)="saveAction()"
-    />
+  label="Enregistrer l'action"
+  variant="primary"
+  size="md"
+  (clicked)="openSaveConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showSaveConfirmation()"
+  title="Confirmer l'enregistrement"
+  message="Voulez-vous vraiment enregistrer cette action de recouvrement ?"
+  [itemTitle]="selectedTypeAction()"
+  [itemName]="selectedDossier()"
+  [itemMeta]="'Échéance : ' + selectedEcheance().split(' · ')[0] +
+    ' · Date : ' + dateAction() +
+    ' · Frais d’huissier : ' + fraisHuissier() + ' DT'"
+  confirmLabel="Enregistrer"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmSaveAction()"
+  (cancelled)="cancelSaveConfirmation()"
+>
+</app-confirmation-dialog>
 
 </main>

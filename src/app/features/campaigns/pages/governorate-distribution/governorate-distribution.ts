@@ -8,6 +8,7 @@ import { SelectField } from '../../../../shared/components/select-field/select-f
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface GovernorateAllocation {
   governorat: string;
@@ -21,6 +22,7 @@ interface GovernorateAllocation {
   standalone: true,
   imports: [
     PageHeader,
+    ConfirmationDialog,
     AppCard,
     SummaryHeader,
     SelectField,
@@ -193,6 +195,27 @@ export class GovernorateDistribution {
   onAmountChange(value: string): void {
     this.allocatedAmount.set(value);
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSaveDistribution(): void {
+  this.showSaveConfirmation.set(false);
+  this.saveDistribution();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
+
+// FORMATAGE DU MONTANT
+get formattedAmount(): string {
+  return Number(this.allocatedAmount()).toLocaleString('fr-FR');
+}
 
   private updateAmountFromSelection(): void {
     const existing = this.campaignAllocations().find(

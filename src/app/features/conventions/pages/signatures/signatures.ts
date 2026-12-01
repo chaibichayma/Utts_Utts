@@ -10,6 +10,7 @@ import { FormField } from '../../../../shared/components/form-field/form-field';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { AppButton } from '../../../../shared/components/app-button/app-button';
 import { TableColumn } from '../../../../core/models/financing.model';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface Convention {
   id: number;
@@ -33,6 +34,7 @@ interface Convention {
     FormField,
     DataTable,
     AppButton,
+    ConfirmationDialog,
   ],
   templateUrl: './signatures.html',
   styleUrl: './signatures.css',
@@ -155,6 +157,21 @@ export class Signatures {
 
     this.selectedConvention.set(convention.numero);
   }
+
+  readonly showSignatureConfirmation = signal(false);
+
+openSignatureConfirmation(): void {
+  this.showSignatureConfirmation.set(true);
+}
+
+confirmSaveSignature(): void {
+  this.showSignatureConfirmation.set(false);
+  this.saveSignature();
+}
+
+cancelSignatureConfirmation(): void {
+  this.showSignatureConfirmation.set(false);
+}
 
   onDateChange(value: string): void {
     this.signatureDate.set(value);

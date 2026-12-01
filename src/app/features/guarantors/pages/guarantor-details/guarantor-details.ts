@@ -11,6 +11,7 @@ import { PageHeader } from '../../../../shared/components/page-header/page-heade
 import { FormSection } from '../../../../shared/components/form-section/form-section';
 import { FormField } from '../../../../shared/components/form-field/form-field';
 import { SelectField } from '../../../../shared/components/select-field/select-field';
+import { ConfirmationDialog } from '../../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 interface GuarantorDetailsData {
   cin: string;
@@ -59,7 +60,8 @@ interface GuaranteedDossier {
     PageHeader,
     FormSection,
     FormField,
-    SelectField
+    SelectField,
+    ConfirmationDialog,
   ],
   templateUrl: './guarantor-details.html',
   styleUrl: './guarantor-details.css',
@@ -237,6 +239,22 @@ export class GuarantorDetails {
   cancel(): void {
     this.router.navigate(['/guarantors']);
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSave(): void {
+  this.showSaveConfirmation.set(false);
+  this.save();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   save(): void {
     console.log('Fiche garant à enregistrer :', {

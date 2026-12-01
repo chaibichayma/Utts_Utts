@@ -1,0 +1,159 @@
+<div class="global-indicators-page">
+
+  <!-- HEADER -->
+  <app-page-header
+    title="Indicateurs globaux"
+    description="1.1 · Vue consolidée des dossiers, des financements et du recouvrement."
+  />
+
+  <app-info-alert
+  title="Données de démonstration"
+  message="Jeu fictif arrêté au 01/11/2026 · montants en dinars tunisiens (DT)."
+  type="info"
+/>
+
+  <!-- INFORMATION ALERT -->
+  <!-- Insérer ici ton composant app-info-alert -->
+
+  <!-- FILTERS -->
+  <div class="filters-grid">
+
+    <app-select-field
+      label=""
+      [options]="periodOptions"
+      [value]="selectedPeriod()"
+      (valueChange)="onPeriodChange($event)"
+    />
+
+    <app-select-field
+      label=""
+      [options]="scopeOptions"
+      [value]="selectedScope()"
+      (valueChange)="onScopeChange($event)"
+    />
+
+  </div>
+
+  <!-- STATUS INDICATORS -->
+  <section class="indicators-section">
+
+    <div class="section-heading">
+      <app-summary-header
+        title="Dossiers par statut"
+      />
+
+      <span class="section-total">
+        {{ totalDossiers }} dossiers · 9 statuts
+      </span>
+    </div>
+
+    <div class="status-grid">
+      @for (stat of statusIndicators; track stat.label) {
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+          [percentage]="stat.percentage ?? 0"
+          [total]="stat.total ?? 0"
+        />
+      }
+    </div>
+
+  </section>
+
+  <!-- FINANCIAL INDICATORS -->
+  <section class="indicators-section">
+
+    <app-summary-header
+      title="Indicateurs financiers"
+    />
+
+    <div class="financial-grid">
+      @for (stat of financialIndicators; track stat.label) {
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+        />
+      }
+    </div>
+
+  </section>
+
+  <!-- INFORMATION NOTE -->
+<app-info-note
+  message="Taux de recouvrement = montants remboursés ÷ montants exigibles au 01/11/2026 × 100. Le dénominateur est le montant arrivé à échéance, et non le montant approuvé."
+/>
+<!-- ANALYSE DES DOSSIERS ET DES CAMPAGNES -->
+
+<div class="analysis-grid">
+
+  <!-- RÉPARTITION PAR STATUT -->
+  <!-- RÉPARTITION DES DOSSIERS PAR STATUT -->
+<app-card>
+
+  <app-summary-header
+    title="Répartition des dossiers par statut"
+    description="1 200 dossiers · un seul statut par dossier"
+  />
+
+  <div class="status-distribution">
+
+    @for (stat of statusDistribution; track stat.label) {
+
+      <div class="status-item">
+
+        <!-- BADGE ET VALEUR -->
+        <div class="status-item-header">
+
+          <app-status-badge
+            [status]="stat.label"
+          />
+
+          <strong class="status-value">
+            {{ stat.value }}
+          </strong>
+
+        </div>
+
+        <!-- BARRE DE PROGRESSION -->
+        <app-repayment-progress
+          [value]="(stat.value / maxStatusValue) * 100"
+          [barColor]="stat.color"
+          size="compact"
+          [showHeader]="false"
+        />
+
+      </div>
+
+    }
+
+  </div>
+
+  <div class="chart-footer">
+    Échelle commune : 0 à 240 dossiers.
+  </div>
+
+</app-card>
+
+  <!-- MONTANTS PAR CAMPAGNE -->
+  <app-chart-card
+  title="Montants par campagne"
+  subtitle="Cumul au 01/11/2026 · en milliers de DT (kDT)"
+  minHeight="240px"
+>
+
+  <app-campaign-grouped-chart
+    [campaigns]="campaigns"
+    [maxValue]="550"
+  />
+
+  
+  
+
+</app-chart-card>
+
+</div>
+
+  <!-- INFORMATION NOTE -->
+  <!-- Insérer ici ton composant app-info-note -->
+
+</div>

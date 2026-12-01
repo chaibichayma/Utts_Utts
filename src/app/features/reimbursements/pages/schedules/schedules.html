@@ -74,12 +74,27 @@
     />
 
     <app-button
-      label="Générer l'échéancier"
-      variant="primary"
-      size="md"
-      (clicked)="generateSchedule()"
-    />
+  label="Générer l'échéancier"
+  variant="primary"
+  size="md"
+  (clicked)="openGenerateConfirmation()"
+/>
 
   </div>
+
+  <app-confirmation-dialog
+  [visible]="showGenerateConfirmation()"
+  title="Confirmer la génération de l'échéancier"
+  message="Voulez-vous vraiment générer l'échéancier de remboursement pour ce dossier ?"
+  [itemTitle]="selectedDossier().reference"
+  [itemName]="selectedDossier().beneficiary"
+  [itemMeta]="'Montant à rembourser : ' + formatAmount(selectedDossier().reimbursableAmount) + ' DT · Nombre d’échéances : ' + installmentCount() + ' · Première échéance : ' + firstRepaymentMonth()"
+  confirmLabel="Générer l'échéancier"
+  cancelLabel="Annuler"
+  variant="primary"
+  (confirmed)="confirmGenerateSchedule()"
+  (cancelled)="cancelGenerateConfirmation()"
+>
+</app-confirmation-dialog>
 
 </div>

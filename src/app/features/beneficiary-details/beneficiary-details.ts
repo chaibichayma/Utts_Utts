@@ -17,6 +17,7 @@ import { FormField } from '../../shared/components/form-field/form-field';
 import { TextareaField } from '../../shared/components/textarea-field/textarea-field';
 import { InfoAlert } from '../../shared/components/info-alert/info-alert';
 import { AppCard } from '../../shared/components/app-card/app-card';
+import { ConfirmationDialog } from '../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-beneficiary-details',
@@ -33,6 +34,7 @@ import { AppCard } from '../../shared/components/app-card/app-card';
     SelectField,
     InfoAlert,
     AppCard,
+    ConfirmationDialog,
   ],
   templateUrl: './beneficiary-details.html',
   styleUrl: './beneficiary-details.css',
@@ -175,6 +177,22 @@ export class BeneficiaryDetails {
   cancel(): void {
     this.router.navigate(['/beneficiaries']);
   }
+
+  // CONFIRMATION D'ENREGISTREMENT
+readonly showSaveConfirmation = signal(false);
+
+openSaveConfirmation(): void {
+  this.showSaveConfirmation.set(true);
+}
+
+confirmSave(): void {
+  this.showSaveConfirmation.set(false);
+  this.save();
+}
+
+cancelSaveConfirmation(): void {
+  this.showSaveConfirmation.set(false);
+}
 
   save(): void {
     const data = {
